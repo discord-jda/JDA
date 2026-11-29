@@ -63,7 +63,7 @@ public class MemberPresenceImpl {
             }
             this.clientStatus = new EnumMap<>(ClientType.class);
         }
-        if (clientStatus == OnlineStatus.OFFLINE) {
+        if (clientStatus == null || clientStatus == OnlineStatus.OFFLINE) {
             this.clientStatus.remove(type);
         } else {
             this.clientStatus.put(type, clientStatus);
