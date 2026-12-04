@@ -147,7 +147,7 @@ public interface MenuActionItem extends ActionComponent, OverflowMenuGroupChildC
 
     @Nonnull
     @CheckReturnValue
-    MenuActionItem withUrl(@Nullable String url);
+    MenuActionItem withUrl(@Nonnull String url);
 
     @Nonnull
     @CheckReturnValue

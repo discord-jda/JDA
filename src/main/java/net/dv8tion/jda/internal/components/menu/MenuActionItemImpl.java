@@ -156,7 +156,7 @@ public class MenuActionItemImpl extends AbstractComponentImpl
 
     @Nonnull
     @Override
-    public MenuActionItem withUrl(@Nullable String url) {
+    public MenuActionItem withUrl(@Nonnull String url) {
         Checks.notBlank(url, "URL");
         Checks.notLonger(url, URL_MAX_LENGTH, "URL");
         return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled);
