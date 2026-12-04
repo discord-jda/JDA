@@ -53,13 +53,16 @@ public interface MenuActionItemInteraction extends ComponentInteraction {
     MenuActionItem getItem();
 
     /**
-     * Update the overflow menu item with a new instance.
+     * Update the menu item with a new instance.
      *
      * <p>If this interaction is already acknowledged this will use {@link #getHook()}
      * and otherwise {@link #editComponents(Collection)} directly to acknowledge the interaction.
      *
      * @param  newItem
-     *         The new item to use, or null to remove this item from the message entirely
+     *         The new item to use, or null to remove this item from its original parent
+     *
+     * @throws IllegalArgumentException
+     *         If the item was removed and was the only item from its original parent.
      *
      * @return {@link RestAction}
      */

@@ -35,7 +35,8 @@ public interface IReplaceable {
      *         The {@link ComponentReplacer} to apply
      *
      * @throws IllegalArgumentException
-     *         If {@code null} is provided
+     *         If {@code null} is provided,
+     *         or a new component can no longer be built due to an incompatible change
      *
      * @return The new, updated component
      *
