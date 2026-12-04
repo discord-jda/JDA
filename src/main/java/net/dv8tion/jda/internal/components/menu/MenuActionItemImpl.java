@@ -77,6 +77,18 @@ public class MenuActionItemImpl extends AbstractComponentImpl
 
     public static MenuActionItem validated(
             Style style, String customId, String label, Emoji emoji, String description, String url) {
+        Checks.notBlank(label, "Label");
+        Checks.notLonger(label, LABEL_MAX_LENGTH, "Label");
+        if (description != null) {
+            Checks.notBlank(description, "Description");
+            Checks.notLonger(description, DESCRIPTION_MAX_LENGTH, "Description");
+        }
+
+        return new MenuActionItemImpl(-1, style, customId, label, emoji, description, url, false)
+                .checkStyleAndRelated();
+    }
+
+    private MenuActionItem checkStyleAndRelated() {
         switch (style) {
             case UNKNOWN:
                 throw new IllegalArgumentException("Cannot create a MenuActionItem of UNKNOWN style");
@@ -96,14 +108,7 @@ public class MenuActionItemImpl extends AbstractComponentImpl
                 break;
         }
 
-        Checks.notBlank(label, "Label");
-        Checks.notLonger(label, LABEL_MAX_LENGTH, "Label");
-        if (description != null) {
-            Checks.notBlank(description, "Description");
-            Checks.notLonger(description, DESCRIPTION_MAX_LENGTH, "Description");
-        }
-
-        return new MenuActionItemImpl(-1, style, customId, label, emoji, description, url, false);
+        return this;
     }
 
     @Nonnull
@@ -124,7 +129,8 @@ public class MenuActionItemImpl extends AbstractComponentImpl
     public MenuActionItem withCustomId(@Nonnull String customId) {
         Checks.notBlank(customId, "Custom ID");
         Checks.notLonger(customId, CUSTOM_ID_MAX_LENGTH, "Custom ID");
-        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled);
+        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled)
+                .checkStyleAndRelated();
     }
 
     @Nonnull
@@ -144,7 +150,8 @@ public class MenuActionItemImpl extends AbstractComponentImpl
                         || (this.style == Style.DEFAULT && style == Style.DANGER)
                         || (this.style == Style.DANGER && style == Style.DEFAULT),
                 "Items can only be switched from and to DEFAULT/DANGER");
-        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled);
+        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled)
+                .checkStyleAndRelated();
     }
 
     @Nonnull
@@ -160,7 +167,8 @@ public class MenuActionItemImpl extends AbstractComponentImpl
     public MenuActionItem withUrl(@Nonnull String url) {
         Checks.notBlank(url, "URL");
         Checks.notLonger(url, URL_MAX_LENGTH, "URL");
-        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled);
+        return new MenuActionItemImpl(uniqueId, style, customId, label, emoji, description, url, disabled)
+                .checkStyleAndRelated();
     }
 
     @Nonnull
