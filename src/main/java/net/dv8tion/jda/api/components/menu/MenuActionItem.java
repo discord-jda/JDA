@@ -158,18 +158,6 @@ public interface MenuActionItem extends ActionComponent, OverflowMenuGroupChildC
     MenuActionItem withDescription(@Nullable String description);
 
     @Nonnull
-    @CheckReturnValue
-    MenuActionItem asDefault(@Nonnull String customId);
-
-    @Nonnull
-    @CheckReturnValue
-    MenuActionItem asDanger(@Nonnull String customId);
-
-    @Nonnull
-    @CheckReturnValue
-    MenuActionItem asLink(@Nonnull String url);
-
-    @Nonnull
     Style getStyle();
 
     @Nonnull

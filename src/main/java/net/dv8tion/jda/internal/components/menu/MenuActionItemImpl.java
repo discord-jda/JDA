@@ -180,30 +180,6 @@ public class MenuActionItemImpl extends AbstractComponentImpl
 
     @Nonnull
     @Override
-    public MenuActionItem asDefault(@Nonnull String customId) {
-        Checks.notBlank(customId, "Custom ID");
-        Checks.notLonger(customId, CUSTOM_ID_MAX_LENGTH, "Custom ID");
-        return new MenuActionItemImpl(uniqueId, Style.DEFAULT, customId, label, emoji, description, null, disabled);
-    }
-
-    @Nonnull
-    @Override
-    public MenuActionItem asDanger(@Nonnull String customId) {
-        Checks.notBlank(customId, "Custom ID");
-        Checks.notLonger(customId, CUSTOM_ID_MAX_LENGTH, "Custom ID");
-        return new MenuActionItemImpl(uniqueId, Style.DANGER, customId, label, emoji, description, null, disabled);
-    }
-
-    @Nonnull
-    @Override
-    public MenuActionItem asLink(@Nonnull String url) {
-        Checks.notBlank(url, "URL");
-        Checks.notLonger(url, URL_MAX_LENGTH, "URL");
-        return new MenuActionItemImpl(uniqueId, style, null, label, emoji, description, url, disabled);
-    }
-
-    @Nonnull
-    @Override
     public Style getStyle() {
         return style;
     }
