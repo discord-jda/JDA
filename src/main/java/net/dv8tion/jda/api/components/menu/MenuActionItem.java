@@ -314,7 +314,7 @@ public interface MenuActionItem extends ActionComponent, OverflowMenuGroupChildC
      *         The style to use
      *
      * @throws IllegalArgumentException
-     *         If the provided style is {@code null}
+     *         If the provided style is {@code null} or the new style is incompatible
      *
      * @return The new, updated instance
      */
@@ -361,9 +361,6 @@ public interface MenuActionItem extends ActionComponent, OverflowMenuGroupChildC
      * @param  emoji
      *         The emoji to use, can be {@code null}
      *
-     * @throws IllegalArgumentException
-     *         If the provided emoji is {@code null}
-     *
      * @return The new, updated instance
      */
     @Nonnull
@@ -404,7 +401,7 @@ public interface MenuActionItem extends ActionComponent, OverflowMenuGroupChildC
     /**
      * The URL targeted displayed by this item, if it is a link.
      *
-     * @return The label or {@code null}
+     * @return The URL or {@code null}
      */
     @Nullable
     String getUrl();

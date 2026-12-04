@@ -78,6 +78,7 @@ public interface OverflowMenuGroup {
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If {@code null} is passed</li>
+     *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
      *         </ul>
      *
@@ -130,7 +131,8 @@ public interface OverflowMenuGroup {
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If the label is blank or longer than {@value #LABEL_MAX_LENGTH} characters</li>
-     *             <li>If the components is or contains {@code null}</li>
+     *             <li>If the collection is or contains {@code null}</li>
+     *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
      *         </ul>
      *
@@ -172,7 +174,7 @@ public interface OverflowMenuGroup {
      *         The new components to use
      *
      * @throws IllegalArgumentException
-     *         If the provided components is or contains {@code null}, or if there is more than {@value #MAX_COMPONENTS}.
+     *         If the provided components is or contains {@code null}, if it is empty, or if there is more than {@value #MAX_COMPONENTS} components.
      *
      * @return The new, updated instance
      */
@@ -189,7 +191,7 @@ public interface OverflowMenuGroup {
      *         The other new components to use
      *
      * @throws IllegalArgumentException
-     *         If the provided components is or contains {@code null}, or if there is more than {@value #MAX_COMPONENTS}.
+     *         If the provided components is or contains {@code null}, or if there is more than {@value #MAX_COMPONENTS} components.
      *
      * @return The new, updated instance
      */

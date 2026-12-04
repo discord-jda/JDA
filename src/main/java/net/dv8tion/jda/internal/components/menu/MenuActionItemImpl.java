@@ -136,6 +136,7 @@ public class MenuActionItemImpl extends AbstractComponentImpl
     @Nonnull
     @Override
     public MenuActionItem withStyle(@Nonnull Style style) {
+        Checks.notNull(style, "Style");
         Checks.check(style != Style.UNKNOWN, "Cannot create an MenuActionItem of UNKNOWN style");
         // Allow T => T || DEFAULT <=> DANGER, nothing else
         Checks.check(

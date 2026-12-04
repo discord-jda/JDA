@@ -100,6 +100,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If {@code null} is passed</li>
+     *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value #MAX_GROUPS} groups</li>
      *         </ul>
      *
@@ -153,7 +154,8 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If the label is blank or longer than {@value OverflowMenuGroup#LABEL_MAX_LENGTH} characters</li>
-     *             <li>If the components is or contains {@code null}</li>
+     *             <li>If the collection is or contains {@code null}</li>
+     *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
      *         </ul>
      *
@@ -199,6 +201,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If {@code null} is passed</li>
+     *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
      *         </ul>
      *
@@ -227,7 +230,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *         The new groups to use
      *
      * @throws IllegalArgumentException
-     *         If the provided groups is or contains {@code null}, or if there is more than {@value #MAX_GROUPS}.
+     *         If the provided groups is or contains {@code null}, if it is empty, or if there is more than {@value #MAX_GROUPS} groups.
      *
      * @return The new, updated instance
      */
@@ -244,7 +247,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *         The other new group to use
      *
      * @throws IllegalArgumentException
-     *         If the provided groups is or contains {@code null}, or if there is more than {@value #MAX_GROUPS}.
+     *         If the provided groups is or contains {@code null}, or if there is more than {@value #MAX_GROUPS} groups.
      *
      * @return The new, updated instance
      */
