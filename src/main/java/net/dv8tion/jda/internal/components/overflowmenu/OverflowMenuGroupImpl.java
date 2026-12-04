@@ -85,7 +85,7 @@ public class OverflowMenuGroupImpl implements OverflowMenuGroup, SerializableDat
     @Nonnull
     @Override
     public DataObject toData() {
-        final DataObject json = DataObject.empty().put("components", DataArray.fromCollection(components));
+        DataObject json = DataObject.empty().put("components", DataArray.fromCollection(components));
         if (label != null) {
             json.put("label", label);
         }

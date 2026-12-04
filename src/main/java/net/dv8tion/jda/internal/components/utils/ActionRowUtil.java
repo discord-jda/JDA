@@ -49,7 +49,9 @@ public class ActionRowUtil {
     }
 
     public static void checkMixedComponents(Set<Component.Type> types) {
-        if (types.size() == 1) return;
+        if (types.size() == 1) {
+            return;
+        }
 
         // NOTE: These checks aren't in a single loop
         // to avoid different exceptions when the Set has a different iteration order
@@ -67,7 +69,9 @@ public class ActionRowUtil {
             Set<Component.Type> compatibleTypes = COMPATIBILITIES.getOrDefault(type, Collections.emptySet());
 
             for (Component.Type siblingType : types) {
-                if (type == siblingType) continue;
+                if (type == siblingType) {
+                    continue;
+                }
                 if (!compatibleTypes.contains(siblingType)) {
                     throw new IllegalArgumentException("Action rows containing " + type + " cannot also contain "
                             + siblingType + "! Complete row: " + types);
