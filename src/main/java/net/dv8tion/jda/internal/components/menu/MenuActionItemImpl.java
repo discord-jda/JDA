@@ -82,6 +82,7 @@ public class MenuActionItemImpl extends AbstractComponentImpl
                 throw new IllegalArgumentException("Cannot create a MenuActionItem of UNKNOWN style");
             case DEFAULT:
             case DANGER:
+                Checks.notBlank(customId, "Custom ID");
                 Checks.notLonger(customId, CUSTOM_ID_MAX_LENGTH, "Custom ID");
                 Checks.check(
                         url == null,
@@ -89,13 +90,16 @@ public class MenuActionItemImpl extends AbstractComponentImpl
                         style.name().toLowerCase(Locale.ROOT));
                 break;
             case LINK:
+                Checks.notBlank(url, "URL");
                 Checks.notLonger(url, URL_MAX_LENGTH, "URL");
                 Checks.check(customId == null, "Cannot set a custom ID on a link-styled MenuActionItem");
                 break;
         }
 
+        Checks.notBlank(label, "Label");
         Checks.notLonger(label, LABEL_MAX_LENGTH, "Label");
         if (description != null) {
+            Checks.notBlank(description, "Description");
             Checks.notLonger(description, DESCRIPTION_MAX_LENGTH, "Description");
         }
 
