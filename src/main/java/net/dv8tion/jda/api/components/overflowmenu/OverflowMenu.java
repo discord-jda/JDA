@@ -32,6 +32,7 @@ import java.util.List;
 
 import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 public interface OverflowMenu extends Component, IReplaceable, ActionRowChildComponent, SectionAccessoryComponent {
     int MAX_GROUPS = 8;
@@ -56,7 +57,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
     @Nonnull
     @CheckReturnValue
     static OverflowMenu ofSingleGroup(
-            @Nonnull String label,
+            @Nullable String label,
             @Nonnull OverflowMenuGroupChildComponent component,
             @Nonnull OverflowMenuGroupChildComponent... components) {
         return of(Collections.singleton(OverflowMenuGroup.of(label, component, components)));
@@ -65,7 +66,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
     @Nonnull
     @CheckReturnValue
     static OverflowMenu ofSingleGroup(
-            @Nonnull String label, @Nonnull Collection<? extends OverflowMenuGroupChildComponent> components) {
+            @Nullable String label, @Nonnull Collection<? extends OverflowMenuGroupChildComponent> components) {
         return of(Collections.singleton(OverflowMenuGroup.of(label, components)));
     }
 
