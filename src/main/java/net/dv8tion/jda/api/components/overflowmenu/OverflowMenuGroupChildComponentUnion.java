@@ -42,7 +42,7 @@ public interface OverflowMenuGroupChildComponentUnion extends IComponentUnion {
      * MenuActionItem item2 = (MenuActionItem) union;
      *}
      *
-     * You can use {@link #getType()} to see if the component is of type {@link Component.Type#OVERFLOW_MENU_ITEM} to validate
+     * You can use {@link #getType()} to see if the component is of type {@link Component.Type#MENU_ACTION_ITEM} to validate
      * whether you can call this method in addition to normal instanceof checks: <code>component instanceof MenuActionItem</code>
      *
      * @throws IllegalStateException

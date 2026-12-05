@@ -135,7 +135,7 @@ public interface Component {
         CHECKBOX_GROUP(22, false, true),
         CHECKBOX(23, false, true),
         OVERFLOW_MENU(25, true, false),
-        OVERFLOW_MENU_ITEM(26, true, false),
+        MENU_ACTION_ITEM(26, true, false),
         ;
 
         private final int key;

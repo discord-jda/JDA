@@ -85,7 +85,7 @@ public class ActionRowTest extends AbstractSnapshotTest {
                     RADIO_GROUP,
                     CHECKBOX_GROUP,
                     CHECKBOX,
-                    OVERFLOW_MENU_ITEM -> {}
+                    MENU_ACTION_ITEM -> {}
             case BUTTON -> {
                 assertThatIllegalArgumentException().isThrownBy(() -> ActionRow.of(EXAMPLE_BUTTON, EXAMPLE_MENU));
                 assertThatNoException().isThrownBy(() -> ActionRow.of(EXAMPLE_BUTTON, EXAMPLE_BUTTON));

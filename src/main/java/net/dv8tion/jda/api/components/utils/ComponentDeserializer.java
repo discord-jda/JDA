@@ -304,7 +304,7 @@ public class ComponentDeserializer {
                 return new CheckboxImpl(data);
             case OVERFLOW_MENU:
                 return new OverflowMenuImpl(this, data);
-            case OVERFLOW_MENU_ITEM:
+            case MENU_ACTION_ITEM:
                 return new MenuActionItemImpl(data);
             default:
                 return new UnknownComponentImpl(data);

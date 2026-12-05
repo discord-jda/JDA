@@ -135,7 +135,7 @@ public class InteractionCreateHandler extends SocketHandler {
                 api.handleEvent(new EntitySelectInteractionEvent(
                         api, responseNumber, new EntitySelectInteractionImpl(api, content)));
                 break;
-            case OVERFLOW_MENU_ITEM:
+            case MENU_ACTION_ITEM:
                 api.handleEvent(new MenuActionItemInteractionEvent(
                         api, responseNumber, new MenuActionItemInteractionImpl(api, content)));
                 break;

@@ -42,7 +42,7 @@ public class MenuActionItemInteractionImpl extends ComponentInteractionImpl impl
     @Nonnull
     @Override
     public Component.Type getComponentType() {
-        return Component.Type.OVERFLOW_MENU_ITEM;
+        return Component.Type.MENU_ACTION_ITEM;
     }
 
     @Nonnull

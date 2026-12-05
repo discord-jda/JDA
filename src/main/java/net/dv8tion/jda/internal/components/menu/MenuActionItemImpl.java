@@ -114,7 +114,7 @@ public class MenuActionItemImpl extends AbstractComponentImpl
     @Nonnull
     @Override
     public Type getType() {
-        return Type.OVERFLOW_MENU_ITEM;
+        return Type.MENU_ACTION_ITEM;
     }
 
     @Nonnull

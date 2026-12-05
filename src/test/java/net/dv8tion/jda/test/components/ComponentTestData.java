@@ -98,7 +98,7 @@ public class ComponentTestData {
                         .build();
             case CHECKBOX -> Checkbox.of("checkbox");
             case OVERFLOW_MENU -> OverflowMenu.ofSingleGroup(MenuActionItem.ofDefault("customId", "label"));
-            case OVERFLOW_MENU_ITEM -> MenuActionItem.ofDefault("customId", "label");
+            case MENU_ACTION_ITEM -> MenuActionItem.ofDefault("customId", "label");
         };
     }
 
