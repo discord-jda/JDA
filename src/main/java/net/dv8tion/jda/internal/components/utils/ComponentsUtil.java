@@ -21,8 +21,10 @@ import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.ResolvedMedia;
 import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
+import net.dv8tion.jda.api.components.selections.SelectMenu;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 import net.dv8tion.jda.api.components.utils.ComponentIterator;
 import net.dv8tion.jda.api.utils.FileUpload;
@@ -131,7 +133,10 @@ public class ComponentsUtil {
     @Nonnull
     public static List<? extends Component> getIllegalV1Components(
             @Nonnull Collection<? extends Component> components) {
-        return components.stream().filter(c -> !(c instanceof ActionRow)).collect(Collectors.toList());
+        return ComponentIterator.createStream(components)
+                // Keep anything that's not a row/button/select menu, those would be V2 components
+                .filter(c -> !(c instanceof ActionRow) && !(c instanceof Button) && !(c instanceof SelectMenu))
+                .collect(Collectors.toList());
     }
 
     public static boolean hasIllegalV1Components(@Nonnull Collection<? extends Component> components) {
