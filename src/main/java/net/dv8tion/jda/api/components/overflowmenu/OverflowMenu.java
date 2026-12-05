@@ -23,6 +23,7 @@ import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
 import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponent;
+import net.dv8tion.jda.api.utils.messages.MessageRequest;
 import net.dv8tion.jda.internal.components.overflowmenu.OverflowMenuImpl;
 import net.dv8tion.jda.internal.utils.Checks;
 import net.dv8tion.jda.internal.utils.Helpers;
@@ -40,6 +41,8 @@ import javax.annotation.Nullable;
  * Small button-looking component with three dots, displays a pop-up with items when clicked.
  *
  * <p>They can be added in an {@link ActionRow}, or in a {@link Section} as an accessory.
+ *
+ * <p><b>Requirements:</b> {@linkplain MessageRequest#useComponentsV2() Components V2} needs to be enabled!
  *
  * <h2>Example</h2>
  *
