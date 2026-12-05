@@ -315,7 +315,7 @@ public class MessageCreateBuilder extends AbstractMessageBuilder<MessageCreateDa
         List<? extends Component> illegalV1Components = ComponentsUtil.getIllegalV1Components(components);
         if (!illegalV1Components.isEmpty()) {
             throw new IllegalStateException(
-                    "Cannot build message with components other than ActionRow while using components V1, see #useComponentsV2, provided: "
+                    "Cannot build message with components other than ActionRow, Button, and SelectMenu while using components V1, see #useComponentsV2, provided: "
                             + illegalV1Components);
         }
 
