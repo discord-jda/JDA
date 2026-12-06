@@ -73,13 +73,8 @@ public class OverflowMenuImpl extends AbstractComponentImpl
     public OverflowMenu replace(@Nonnull ComponentReplacer replacer) {
         List<OverflowMenuGroup> newGroups = new ArrayList<>(groups.size());
         for (OverflowMenuGroup group : groups) {
-            newGroups.add(OverflowMenuGroup.of(
-                    group.getLabel(),
-                    ComponentsUtil.doReplace(
-                            OverflowMenuGroupChildComponent.class,
-                            group.getComponents(),
-                            replacer,
-                            Function.identity())));
+            newGroups.add(group.withComponents(ComponentsUtil.doReplace(
+                    OverflowMenuGroupChildComponent.class, group.getComponents(), replacer, Function.identity())));
         }
 
         return new OverflowMenuImpl(uniqueId, newGroups);
