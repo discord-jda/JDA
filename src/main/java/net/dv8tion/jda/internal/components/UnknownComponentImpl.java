@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.ModalTopLevelComponentUnion;
 import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
+import net.dv8tion.jda.api.components.label.LabelChildComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionContentComponentUnion;
 import net.dv8tion.jda.api.utils.data.DataObject;
@@ -36,7 +37,8 @@ public class UnknownComponentImpl extends AbstractComponentImpl
                 ActionRowChildComponentUnion,
                 SectionContentComponentUnion,
                 SectionAccessoryComponentUnion,
-                ContainerChildComponentUnion {
+                ContainerChildComponentUnion,
+                LabelChildComponentUnion {
     private final DataObject data;
 
     public UnknownComponentImpl(DataObject data) {
