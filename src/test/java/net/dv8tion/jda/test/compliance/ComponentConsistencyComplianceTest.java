@@ -23,13 +23,18 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 import net.dv8tion.jda.api.components.Component;
+import net.dv8tion.jda.api.components.IComponentUnion;
+import net.dv8tion.jda.internal.components.UnknownComponentImpl;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static org.assertj.core.api.Assertions.*;
 
 public class ComponentConsistencyComplianceTest {
     @Test
@@ -104,5 +109,28 @@ public class ComponentConsistencyComplianceTest {
                                 && m.getRawParameterTypes().equals(method.getRawParameterTypes()));
             }
         };
+    }
+
+    @Test
+    void unknownComponentImplImplementsAllUnions() {
+        var expectedUnionNames =
+                SourceSets.getApiClasses()
+                        .getPackage("net.dv8tion.jda.api.components")
+                        .getClassesInPackageTree()
+                        .stream()
+                        .filter(c -> c.getSimpleName().endsWith("Union"))
+                        .map(JavaClass::getFullName)
+                        .toList();
+
+        var currentUnionNames = Arrays.stream(UnknownComponentImpl.class.getInterfaces())
+                .filter(c -> c.getSimpleName().endsWith("Union"))
+                .map(Class::getName)
+                .toList();
+
+        var missingUnions = new ArrayList<>(expectedUnionNames);
+        missingUnions.remove(IComponentUnion.class.getName()); // Inherited
+        missingUnions.removeAll(currentUnionNames);
+
+        assertThat(missingUnions).isEmpty();
     }
 }
