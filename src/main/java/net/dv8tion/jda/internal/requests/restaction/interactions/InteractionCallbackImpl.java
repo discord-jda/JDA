@@ -84,44 +84,43 @@ public abstract class InteractionCallbackImpl<T> extends RestActionImpl<T> imple
     // Here we intercept calls to queue/submit/complete to prevent double ack/reply scenarios with a
     // better error message than discord provides
 
-    // This is an exception factory method that only returns an exception if we would have to throw
-    // it or fail in another way.
-    // note that interaction.ack() is already synchronized so this is actually thread-safe!
-    protected final IllegalStateException tryAck() {
-        // true => we already called this before => this will never succeed!
-        return interaction.ack()
-                ? new IllegalStateException(
-                        "This interaction has already been acknowledged or replied to. You can only reply or acknowledge an interaction once!")
-                : null; // null indicates we were successful, no exception means we can't fail :)
-    }
-
     @Override
     public final void queue(Consumer<? super T> success, Consumer<? super Throwable> failure) {
-        IllegalStateException exception = tryAck();
-        if (exception != null) {
-            if (failure != null) {
-                // if the failure callback throws that will just bubble up, which is acceptable
-                failure.accept(exception);
-            } else {
-                RestAction.getDefaultFailure().accept(exception);
+        synchronized (interaction) {
+            if (interaction.isAcknowledged()) {
+                if (failure != null) {
+                    // if the failure callback throws that will just bubble up, which is acceptable
+                    failure.accept(ackException());
+                } else {
+                    RestAction.getDefaultFailure().accept(ackException());
+                }
+                return;
             }
-            return;
+            super.queue(success, failure);
+            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
+            interaction.ack();
         }
-
-        super.queue(success, failure);
     }
 
     @Nonnull
     @Override
     public final CompletableFuture<T> submit(boolean shouldQueue) {
-        IllegalStateException exception = tryAck();
-        if (exception != null) {
-            CompletableFuture<T> future = new CompletableFuture<>();
-            future.completeExceptionally(exception);
-            return future;
+        synchronized (interaction) {
+            if (interaction.isAcknowledged()) {
+                CompletableFuture<T> future = new CompletableFuture<>();
+                future.completeExceptionally(ackException());
+                return future;
+            }
+            CompletableFuture<T> value = super.submit(shouldQueue);
+            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
+            interaction.ack();
+            return value;
         }
+    }
 
-        return super.submit(shouldQueue);
+    private static IllegalStateException ackException() {
+        return new IllegalStateException(
+                "This interaction has already been acknowledged or replied to. You can only reply or acknowledge an interaction once!");
     }
 
     // Here we handle the interaction hook, which awaits the signal that the interaction was

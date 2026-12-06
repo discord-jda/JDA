@@ -125,10 +125,8 @@ public class InteractionImpl implements Interaction {
     public synchronized void releaseHook(boolean success) {}
 
     // Ensures that one cannot acknowledge an interaction twice
-    public synchronized boolean ack() {
-        boolean wasAck = isAck;
+    public synchronized void ack() {
         this.isAck = true;
-        return wasAck;
     }
 
     @Override
