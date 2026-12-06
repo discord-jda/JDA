@@ -16,7 +16,9 @@
 
 package net.dv8tion.jda.api.components.overflowmenu;
 
+import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.internal.components.overflowmenu.OverflowMenuGroupImpl;
+import net.dv8tion.jda.internal.components.utils.ComponentsUtil;
 import net.dv8tion.jda.internal.utils.Checks;
 import net.dv8tion.jda.internal.utils.Helpers;
 import org.jetbrains.annotations.Unmodifiable;
@@ -57,6 +59,7 @@ public interface OverflowMenuGroup {
      *         <ul>
      *             <li>If {@code null} is passed</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new group
@@ -80,6 +83,7 @@ public interface OverflowMenuGroup {
      *             <li>If {@code null} is passed</li>
      *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new group
@@ -105,6 +109,7 @@ public interface OverflowMenuGroup {
      *             <li>If the label is blank or longer than {@value #LABEL_MAX_LENGTH} characters</li>
      *             <li>If the components is or contains {@code null}</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new group
@@ -134,6 +139,7 @@ public interface OverflowMenuGroup {
      *             <li>If the collection is or contains {@code null}</li>
      *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value #MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new group
@@ -149,7 +155,8 @@ public interface OverflowMenuGroup {
         Checks.notEmpty(components, "Components");
         Checks.noneNull(components, "Components");
         Checks.checkMaxSize(components, "Overflow menu groups can contain at most %d components", MAX_COMPONENTS);
-        return new OverflowMenuGroupImpl(label, components);
+        return new OverflowMenuGroupImpl(
+                label, ComponentsUtil.membersToUnion(components, OverflowMenuGroupChildComponentUnion.class));
     }
 
     /**
@@ -220,5 +227,5 @@ public interface OverflowMenuGroup {
      */
     @Nonnull
     @Unmodifiable
-    List<OverflowMenuGroupChildComponent> getComponents();
+    List<OverflowMenuGroupChildComponentUnion> getComponents();
 }

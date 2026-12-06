@@ -18,10 +18,12 @@ package net.dv8tion.jda.internal.components.overflowmenu;
 
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroup;
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroupChildComponent;
+import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroupChildComponentUnion;
 import net.dv8tion.jda.api.components.utils.ComponentDeserializer;
 import net.dv8tion.jda.api.utils.data.DataArray;
 import net.dv8tion.jda.api.utils.data.DataObject;
 import net.dv8tion.jda.api.utils.data.SerializableData;
+import net.dv8tion.jda.internal.components.utils.ComponentsUtil;
 import net.dv8tion.jda.internal.utils.Checks;
 import net.dv8tion.jda.internal.utils.EntityString;
 import net.dv8tion.jda.internal.utils.Helpers;
@@ -36,17 +38,17 @@ import javax.annotation.Nullable;
 
 public class OverflowMenuGroupImpl implements OverflowMenuGroup, SerializableData {
     private final String label;
-    private final List<OverflowMenuGroupChildComponent> components;
+    private final List<OverflowMenuGroupChildComponentUnion> components;
 
     public OverflowMenuGroupImpl(ComponentDeserializer deserializer, DataObject object) {
         this(
                 object.getString("label", null),
                 object.getArray("components").stream(DataArray::getObject)
-                        .map(o -> deserializer.deserializeAs(OverflowMenuGroupChildComponent.class, o))
+                        .map(o -> deserializer.deserializeAs(OverflowMenuGroupChildComponentUnion.class, o))
                         .collect(Collectors.toList()));
     }
 
-    public OverflowMenuGroupImpl(String label, Collection<? extends OverflowMenuGroupChildComponent> components) {
+    public OverflowMenuGroupImpl(String label, Collection<OverflowMenuGroupChildComponentUnion> components) {
         this.label = label;
         this.components = Helpers.copyAsUnmodifiableList(components);
     }
@@ -67,7 +69,8 @@ public class OverflowMenuGroupImpl implements OverflowMenuGroup, SerializableDat
         Checks.notEmpty(components, "Components");
         Checks.noneNull(components, "Components");
         Checks.checkMaxSize(components, "Overflow menu groups can contain at most %d components", MAX_COMPONENTS);
-        return new OverflowMenuGroupImpl(label, components);
+        return new OverflowMenuGroupImpl(
+                label, ComponentsUtil.membersToUnion(components, OverflowMenuGroupChildComponentUnion.class));
     }
 
     @Nullable
@@ -78,7 +81,7 @@ public class OverflowMenuGroupImpl implements OverflowMenuGroup, SerializableDat
 
     @Nonnull
     @Override
-    public List<OverflowMenuGroupChildComponent> getComponents() {
+    public List<OverflowMenuGroupChildComponentUnion> getComponents() {
         return components;
     }
 

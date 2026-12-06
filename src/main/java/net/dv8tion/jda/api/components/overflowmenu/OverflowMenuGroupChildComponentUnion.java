@@ -30,7 +30,7 @@ import javax.annotation.Nonnull;
  *     <li>{@link UnknownComponent}, detectable via {@link #isUnknownComponent()}</li>
  * </ul>
  */
-public interface OverflowMenuGroupChildComponentUnion extends IComponentUnion {
+public interface OverflowMenuGroupChildComponentUnion extends OverflowMenuGroupChildComponent, IComponentUnion {
     /**
      * Casts this union to a {@link MenuActionItem}.
      * This method exists for developer discoverability.

@@ -17,6 +17,7 @@
 package net.dv8tion.jda.api.components.overflowmenu;
 
 import net.dv8tion.jda.api.components.Component;
+import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponent;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
@@ -133,6 +134,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *             <li>If the label is blank or longer than {@value OverflowMenuGroup#LABEL_MAX_LENGTH} characters</li>
      *             <li>If the components is or contains {@code null}</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new overflow menu
@@ -160,6 +162,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *             <li>If the collection is or contains {@code null}</li>
      *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new overflow menu
@@ -183,6 +186,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *         <ul>
      *             <li>If {@code null} is passed</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new overflow menu
@@ -206,6 +210,7 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
      *             <li>If {@code null} is passed</li>
      *             <li>If the collection is empty</li>
      *             <li>If there is more than {@value OverflowMenuGroup#MAX_COMPONENTS} components</li>
+     *             <li>If one of the components is {@linkplain IComponentUnion#isUnknownComponent() unknown}</li>
      *         </ul>
      *
      * @return The new overflow menu
