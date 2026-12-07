@@ -109,13 +109,13 @@ public interface VoiceChannelMixin<T extends VoiceChannelMixin<T>>
             if (voiceState.isDeafened()) {
                 throw new IllegalStateException("You cannot send sound effects while you are deafened");
             }
-            if (voiceState.isMuted()) {
-                throw new IllegalStateException("You cannot send sound effects while you are muted");
+            if (voiceState.isGuildMuted()) {
+                throw new IllegalStateException("You cannot send sound effects while you are guild-muted");
             }
         }
 
         // Send
-        DataObject data = DataObject.empty().put("sound_id", getId());
+        DataObject data = DataObject.empty().put("sound_id", sound.getId());
         if (sourceGuildId != null) {
             data.put("source_guild_id", sourceGuildId);
         }
