@@ -18,6 +18,7 @@ package net.dv8tion.jda.api.components.separator;
 
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponent;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.utils.messages.MessageRequest;
 import net.dv8tion.jda.internal.components.separator.SeparatorImpl;
@@ -31,7 +32,8 @@ import javax.annotation.Nonnull;
  *
  * <p><b>Requirements:</b> {@linkplain MessageRequest#useComponentsV2() Components V2} needs to be enabled!
  */
-public interface Separator extends Component, MessageTopLevelComponent, ContainerChildComponent {
+public interface Separator
+        extends Component, MessageTopLevelComponent, ContainerChildComponent, CollapsibleItemChildComponent {
     /**
      * Constructs a new, visible {@link Separator} from the given content.
      * <br>This is equivalent to {@code create(true, spacing)}.

@@ -20,6 +20,7 @@ import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.collapsible.Collapsible;
 import net.dv8tion.jda.api.components.filedisplay.FileDisplay;
 import net.dv8tion.jda.api.components.mediagallery.MediaGallery;
 import net.dv8tion.jda.api.components.section.Section;
@@ -37,6 +38,7 @@ import javax.annotation.Nonnull;
  *     <li>{@link MediaGallery}</li>
  *     <li>{@link Separator}</li>
  *     <li>{@link FileDisplay}</li>
+ *     <li>{@link Collapsible}</li>
  *     <li>{@link UnknownComponent}, detectable via {@link #isUnknownComponent()}</li>
  * </ul>
  */
@@ -172,6 +174,28 @@ public interface ContainerChildComponentUnion extends ContainerChildComponent, I
      */
     @Nonnull
     FileDisplay asFileDisplay();
+
+    /**
+     * Casts this union to a {@link Collapsible}.
+     * This method exists for developer discoverability.
+     *
+     * <p>Note: This is effectively equivalent to using the cast operator:
+     * {@snippet lang="java":
+     * //These are the same!
+     * Collapsible collapsible = union.asCollapsible();
+     * Collapsible collapsible2 = (Collapsible) union;
+     * }
+     *
+     * You can use {@link #getType()} to see if the component is of type {@link Component.Type#COLLAPSIBLE} to validate
+     * whether you can call this method in addition to normal instanceof checks: <code>component instanceof Collapsible</code>
+     *
+     * @throws IllegalStateException
+     *         If the component represented by this union is not actually a {@link Collapsible}.
+     *
+     * @return The component as a {@link Collapsible}
+     */
+    @Nonnull
+    Collapsible asCollapsible();
 
     @Nonnull
     @Override

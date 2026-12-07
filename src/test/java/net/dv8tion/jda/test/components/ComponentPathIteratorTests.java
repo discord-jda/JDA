@@ -18,9 +18,12 @@ package net.dv8tion.jda.test.components;
 
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.collapsible.Collapsible;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItem;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.utils.ComponentIterator;
+import net.dv8tion.jda.api.components.utils.ComponentPathIterator;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
@@ -73,6 +76,14 @@ public class ComponentPathIteratorTests {
                     ComponentIterator.createStream(Collections.singleton(container))
                             .toList();
                     verify(container, times(1)).getComponents();
+                }
+                case COLLAPSIBLE -> {
+                    var item = mock(CollapsibleItem.class);
+                    var collapsible = spy(Collapsible.of(item));
+                    ComponentPathIterator.createStream("root", Collections.singleton(collapsible))
+                            .toList();
+                    verify(collapsible, times(1)).getItems();
+                    verify(item, times(1)).getComponents();
                 }
                 default ->
                     fail(

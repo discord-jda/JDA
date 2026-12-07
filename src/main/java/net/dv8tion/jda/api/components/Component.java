@@ -134,6 +134,7 @@ public interface Component {
         RADIO_GROUP(21, false, true),
         CHECKBOX_GROUP(22, false, true),
         CHECKBOX(23, false, true),
+        COLLAPSIBLE(24, true, false),
         ;
 
         private final int key;

@@ -22,6 +22,8 @@ import net.dv8tion.jda.api.components.attachmentupload.AttachmentUpload;
 import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.components.checkbox.Checkbox;
 import net.dv8tion.jda.api.components.checkboxgroup.CheckboxGroup;
+import net.dv8tion.jda.api.components.collapsible.Collapsible;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItem;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.filedisplay.FileDisplay;
 import net.dv8tion.jda.api.components.label.Label;
@@ -95,6 +97,7 @@ public class ComponentTestData {
                         .addOption("label", "value")
                         .build();
             case CHECKBOX -> Checkbox.of("checkbox");
+            case COLLAPSIBLE -> Collapsible.of(CollapsibleItem.of("label", TextDisplay.of("Hello, World!")));
         };
     }
 

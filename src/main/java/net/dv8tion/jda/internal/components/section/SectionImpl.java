@@ -17,6 +17,7 @@
 package net.dv8tion.jda.internal.components.section;
 
 import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.section.*;
@@ -40,7 +41,10 @@ import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
 
 public class SectionImpl extends AbstractComponentImpl
-        implements Section, MessageTopLevelComponentUnion, ContainerChildComponentUnion {
+        implements Section,
+                MessageTopLevelComponentUnion,
+                ContainerChildComponentUnion,
+                CollapsibleItemChildComponentUnion {
     private final int uniqueId;
     private final List<SectionContentComponentUnion> components;
     private final SectionAccessoryComponentUnion accessory;
