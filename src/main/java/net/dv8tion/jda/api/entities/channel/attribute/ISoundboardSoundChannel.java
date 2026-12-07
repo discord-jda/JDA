@@ -63,7 +63,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
@@ -105,7 +105,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
