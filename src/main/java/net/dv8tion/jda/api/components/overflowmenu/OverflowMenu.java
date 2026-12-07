@@ -268,9 +268,9 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
     }
 
     /**
-     * The <b>unmodifiable</b> list of groups in this overflow menu.
+     * The <b>immutable</b> list of groups in this overflow menu.
      *
-     * @return Unmodifiable list of groups
+     * @return Immutable {@link List} of {@link OverflowMenuGroup}
      */
     @Nonnull
     @Unmodifiable

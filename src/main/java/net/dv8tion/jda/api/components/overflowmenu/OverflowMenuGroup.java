@@ -221,9 +221,9 @@ public interface OverflowMenuGroup {
     String getLabel();
 
     /**
-     * The <b>unmodifiable</b> list of components in this group.
+     * The <b>immutable</b> list of components in this group.
      *
-     * @return Unmodifiable list of child components
+     * @return Immutable {@link List} of {@link OverflowMenuGroupChildComponentUnion}
      */
     @Nonnull
     @Unmodifiable
