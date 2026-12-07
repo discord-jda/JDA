@@ -221,6 +221,24 @@ public interface OverflowMenu extends Component, IReplaceable, ActionRowChildCom
         return of(Collections.singleton(OverflowMenuGroup.of(components)));
     }
 
+    @Override
+    default boolean isMessageCompatible() {
+        if (!getType().isMessageCompatible()) {
+            return false;
+        }
+
+        return getGroups().stream().flatMap(g -> g.getComponents().stream()).allMatch(Component::isMessageCompatible);
+    }
+
+    @Override
+    default boolean isModalCompatible() {
+        if (!getType().isModalCompatible()) {
+            return false;
+        }
+
+        return getGroups().stream().flatMap(g -> g.getComponents().stream()).allMatch(Component::isModalCompatible);
+    }
+
     @Nonnull
     @Override
     @CheckReturnValue
