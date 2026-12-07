@@ -126,7 +126,7 @@ public interface SoundboardSound extends SoundboardSoundSnowflake {
      *         <ul>
      *             <li>If the sound is not {@link #isAvailable() available}</li>
      *             <li>If the bot is not connected to the specified channel</li>
-     *             <li>If the bot is deafened or suppressed in the target guild</li>
+     *             <li>If the bot is deafened, guild-muted or suppressed in the target guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If the provided channel is {@linkplain net.dv8tion.jda.api.entities.detached.IDetachableEntity#isDetached() detached}
