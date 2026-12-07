@@ -109,9 +109,6 @@ public interface VoiceChannelMixin<T extends VoiceChannelMixin<T>>
             if (voiceState.isDeafened()) {
                 throw new IllegalStateException("You cannot send sound effects while you are deafened");
             }
-            if (voiceState.isMuted()) {
-                throw new IllegalStateException("You cannot send sound effects while you are muted");
-            }
         }
 
         // Send
