@@ -21,6 +21,7 @@ import com.google.errorprone.annotations.FormatString;
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.ModalTopLevelComponent;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponent;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.components.section.SectionContentComponent;
 import net.dv8tion.jda.api.entities.Message;
@@ -45,7 +46,8 @@ public interface TextDisplay
                 MessageTopLevelComponent,
                 ModalTopLevelComponent,
                 ContainerChildComponent,
-                SectionContentComponent {
+                SectionContentComponent,
+                CollapsibleItemChildComponent {
     /**
      * Constructs a new {@link TextDisplay} from the given content.
      *

@@ -1,0 +1,10 @@
+[ {
+  "items" : [ {
+    "components" : [ {
+      "content" : "Hello, World!",
+      "type" : 10
+    } ],
+    "label" : "label"
+  } ],
+  "type" : 24
+} ]

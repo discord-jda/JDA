@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.attribute.IDisableable;
 import net.dv8tion.jda.api.components.buttons.Button;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponent;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
@@ -40,7 +41,12 @@ import javax.annotation.Nonnull;
  *
  * @see ActionRowChildComponent
  */
-public interface ActionRow extends MessageTopLevelComponent, ContainerChildComponent, IReplaceable, IDisableable {
+public interface ActionRow
+        extends MessageTopLevelComponent,
+                ContainerChildComponent,
+                CollapsibleItemChildComponent,
+                IReplaceable,
+                IDisableable {
     /**
      * Create one row of {@link ActionRowChildComponent components}.
      * <br>You cannot currently mix different types of components and each type has its own maximum defined by {@link #getMaxAllowed(Type)}.

@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponentUnion;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.utils.ComponentDeserializer;
@@ -41,7 +42,10 @@ import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
 
 public class ActionRowImpl extends AbstractComponentImpl
-        implements ActionRow, MessageTopLevelComponentUnion, ContainerChildComponentUnion {
+        implements ActionRow,
+                MessageTopLevelComponentUnion,
+                ContainerChildComponentUnion,
+                CollapsibleItemChildComponentUnion {
     private final int uniqueId;
     private final List<ActionRowChildComponentUnion> components;
 

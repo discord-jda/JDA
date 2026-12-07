@@ -4,6 +4,7 @@
   "CHANNEL_SELECT" : 1,
   "CHECKBOX" : 0,
   "CHECKBOX_GROUP" : 0,
+  "COLLAPSIBLE" : 0,
   "CONTAINER" : 0,
   "FILE_DISPLAY" : 0,
   "FILE_UPLOAD" : 0,

@@ -17,6 +17,7 @@
 package net.dv8tion.jda.internal.components.mediagallery;
 
 import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.mediagallery.MediaGallery;
 import net.dv8tion.jda.api.components.mediagallery.MediaGalleryItem;
@@ -37,7 +38,11 @@ import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 
 public class MediaGalleryImpl extends AbstractComponentImpl
-        implements MediaGallery, MessageTopLevelComponentUnion, ContainerChildComponentUnion, FileContainerMixin {
+        implements MediaGallery,
+                MessageTopLevelComponentUnion,
+                ContainerChildComponentUnion,
+                CollapsibleItemChildComponentUnion,
+                FileContainerMixin {
     private final int uniqueId;
     private final List<MediaGalleryItem> items;
 

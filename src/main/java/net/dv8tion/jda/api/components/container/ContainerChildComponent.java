@@ -18,6 +18,7 @@ package net.dv8tion.jda.api.components.container;
 
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.collapsible.Collapsible;
 import net.dv8tion.jda.api.components.filedisplay.FileDisplay;
 import net.dv8tion.jda.api.components.mediagallery.MediaGallery;
 import net.dv8tion.jda.api.components.section.Section;
@@ -35,6 +36,7 @@ import javax.annotation.Nonnull;
  *     <li>{@link MediaGallery}</li>
  *     <li>{@link Separator}</li>
  *     <li>{@link FileDisplay}</li>
+ *     <li>{@link Collapsible}</li>
  * </ul>
  */
 public interface ContainerChildComponent extends Component {
