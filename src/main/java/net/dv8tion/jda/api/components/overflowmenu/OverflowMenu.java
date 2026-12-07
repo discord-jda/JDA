@@ -27,6 +27,7 @@ import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponent;
 import net.dv8tion.jda.api.utils.messages.MessageRequest;
 import net.dv8tion.jda.internal.components.overflowmenu.OverflowMenuImpl;
+import net.dv8tion.jda.internal.components.utils.ComponentsUtil;
 import net.dv8tion.jda.internal.utils.Checks;
 import net.dv8tion.jda.internal.utils.Helpers;
 import org.jetbrains.annotations.Unmodifiable;
@@ -228,7 +229,7 @@ public interface OverflowMenu extends ActionRowChildComponent, SectionAccessoryC
             return false;
         }
 
-        return getGroups().stream().flatMap(g -> g.getComponents().stream()).allMatch(Component::isMessageCompatible);
+        return ComponentsUtil.createChildrenStream(this).allMatch(Component::isMessageCompatible);
     }
 
     @Override
@@ -237,7 +238,7 @@ public interface OverflowMenu extends ActionRowChildComponent, SectionAccessoryC
             return false;
         }
 
-        return getGroups().stream().flatMap(g -> g.getComponents().stream()).allMatch(Component::isModalCompatible);
+        return ComponentsUtil.createChildrenStream(this).allMatch(Component::isModalCompatible);
     }
 
     @Nonnull
@@ -247,8 +248,7 @@ public interface OverflowMenu extends ActionRowChildComponent, SectionAccessoryC
 
     @Override
     default boolean isDisabled() {
-        return getGroups().stream()
-                .flatMap(g -> g.getComponents().stream())
+        return ComponentsUtil.createChildrenStream(this)
                 .filter(IDisableable.class::isInstance)
                 .map(IDisableable.class::cast)
                 .allMatch(IDisableable::isDisabled);
@@ -256,8 +256,7 @@ public interface OverflowMenu extends ActionRowChildComponent, SectionAccessoryC
 
     @Override
     default boolean isEnabled() {
-        return getGroups().stream()
-                .flatMap(g -> g.getComponents().stream())
+        return ComponentsUtil.createChildrenStream(this)
                 .filter(IDisableable.class::isInstance)
                 .map(IDisableable.class::cast)
                 .allMatch(IDisableable::isEnabled);

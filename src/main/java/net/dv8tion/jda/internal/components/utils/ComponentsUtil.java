@@ -31,6 +31,7 @@ import net.dv8tion.jda.internal.utils.Helpers;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -168,5 +169,11 @@ public class ComponentsUtil {
             // User-managed attachment
             return url;
         }
+    }
+
+    @Nonnull
+    @SuppressWarnings("ReferenceEquality") // We purposefully remove the caller component from the stream
+    public static Stream<Component> createChildrenStream(@Nonnull Component self) {
+        return ComponentIterator.createStream(Collections.singleton(self)).filter(c -> c != self);
     }
 }
