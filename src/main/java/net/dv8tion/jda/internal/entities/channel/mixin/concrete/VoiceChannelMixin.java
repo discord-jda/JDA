@@ -115,7 +115,7 @@ public interface VoiceChannelMixin<T extends VoiceChannelMixin<T>>
         }
 
         // Send
-        DataObject data = DataObject.empty().put("sound_id", getId());
+        DataObject data = DataObject.empty().put("sound_id", sound.getId());
         if (sourceGuildId != null) {
             data.put("source_guild_id", sourceGuildId);
         }
