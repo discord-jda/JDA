@@ -154,6 +154,19 @@ public enum ActionType {
     CHANNEL_OVERRIDE_DELETE(15, TargetType.CHANNEL),
 
     /**
+     * An Administrator reordered one or more {@link GuildChannel GuildChannels}.
+     *
+     * <p>Discord merges reorders by the same user in quick succession into one entry.
+     * These entries have no changes and no specific target, so {@link AuditLogEntry#getTargetIdLong()} is {@code 0}.
+     *
+     * <p><b>Possible Options</b><br>
+     * <ul>
+     *     <li>{@link AuditLogOption#COUNT} The number of position updates</li>
+     * </ul>
+     */
+    CHANNEL_POSITION_UPDATE(16, TargetType.CHANNEL),
+
+    /**
      * An Administrator has kicked a member.
      */
     KICK(20, TargetType.MEMBER),
@@ -270,6 +283,19 @@ public enum ActionType {
      * </ul>
      */
     ROLE_DELETE(32, TargetType.ROLE),
+
+    /**
+     * An Administrator reordered one or more {@link net.dv8tion.jda.api.entities.Role Roles}.
+     *
+     * <p>Discord merges reorders by the same user in quick succession into one entry.
+     * These entries have no changes and no specific target, so {@link AuditLogEntry#getTargetIdLong()} is {@code 0}.
+     *
+     * <p><b>Possible Options</b><br>
+     * <ul>
+     *     <li>{@link AuditLogOption#COUNT} The number of position updates</li>
+     * </ul>
+     */
+    ROLE_POSITION_UPDATE(33, TargetType.ROLE),
 
     /**
      * Someone has created an {@link net.dv8tion.jda.api.entities.Invite Invite}.

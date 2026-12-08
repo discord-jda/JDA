@@ -36,8 +36,10 @@ public enum AuditLogOption {
      *     <li>{@link ActionType#MESSAGE_BULK_DELETE}</li>
      *     <li>{@link ActionType#MEMBER_VOICE_KICK}</li>
      *     <li>{@link ActionType#MEMBER_VOICE_MOVE}</li>
+     *     <li>{@link ActionType#CHANNEL_POSITION_UPDATE}</li>
+     *     <li>{@link ActionType#ROLE_POSITION_UPDATE}</li>
      * </ul>
-     * describing the amount of targeted entities.
+     * describing the amount of targeted entities, or the number of position updates.
      * <br>Use with {@link Integer#parseInt(String)}.
      *
      * <p>Expected type: <b>String</b>
