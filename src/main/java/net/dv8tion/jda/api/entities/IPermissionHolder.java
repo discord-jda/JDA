@@ -59,6 +59,9 @@ public interface IPermissionHolder extends ISnowflake {
      * due to the GuildChannel's {@link net.dv8tion.jda.api.entities.PermissionOverride PermissionOverrides}.
      * <br><u>Changes to the returned set do not affect this entity directly.</u>
      *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@link Permission#VOICE_SET_STATUS} will not be included if {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
+     *
      * @param  channel
      *         The {@link GuildChannel GuildChannel} of which to get Permissions for
      *
@@ -96,6 +99,9 @@ public interface IPermissionHolder extends ISnowflake {
      * <br>Permissions returned by this may be different from {@link #getPermissionsExplicit()}
      * due to the GuildChannel's {@link net.dv8tion.jda.api.entities.PermissionOverride PermissionOverrides}.
      * <br><u>Changes to the returned set do not affect this entity directly.</u>
+     *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@link Permission#VOICE_SET_STATUS} will not be included if {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
      *
      * @param  channel
      *         The {@link GuildChannel GuildChannel} of which to get Permissions for
@@ -153,6 +159,10 @@ public interface IPermissionHolder extends ISnowflake {
     /**
      * Checks whether or not this PermissionHolder has the given {@link net.dv8tion.jda.api.Permission Permissions} in the specified GuildChannel.
      *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@code false} will be returned if a permission is {@link Permission#VOICE_SET_STATUS VOICE_SET_STATUS}
+     * and {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
+     *
      * @param  channel
      *         The {@link GuildChannel GuildChannel} in which to check.
      * @param  permissions
@@ -176,6 +186,10 @@ public interface IPermissionHolder extends ISnowflake {
     /**
      * Checks whether or not this PermissionHolder has the {@link net.dv8tion.jda.api.Permission Permissions} in the provided
      * {@code Collection<Permission>} in the specified GuildChannel.
+     *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@code false} will be returned if a permission is {@link Permission#VOICE_SET_STATUS VOICE_SET_STATUS}
+     * and {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
      *
      * @param  channel
      *         The {@link GuildChannel GuildChannel} in which to check.
