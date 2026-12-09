@@ -140,6 +140,12 @@ public class SectionImpl extends AbstractComponentImpl
                 replacer,
                 newAccessories -> newAccessories.isEmpty() ? null : newAccessories.get(0));
 
+        if (newContent.isEmpty()) {
+            throw new IllegalArgumentException("Cannot make a new section with no content components!");
+        } else if (newAccessory == null) {
+            throw new IllegalArgumentException("Cannot remove a section's accessory!");
+        }
+
         return validated(newAccessory, newContent, uniqueId);
     }
 
