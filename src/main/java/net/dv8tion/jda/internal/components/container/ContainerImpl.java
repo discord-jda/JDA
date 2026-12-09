@@ -33,6 +33,7 @@ import net.dv8tion.jda.internal.utils.Helpers;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
@@ -130,11 +131,14 @@ public class ContainerImpl extends AbstractComponentImpl implements Container, M
     public Container replace(@Nonnull ComponentReplacer replacer) {
         Checks.notNull(replacer, "ComponentReplacer");
 
-        return ComponentsUtil.doReplace(
-                ContainerChildComponent.class,
-                getComponents(),
-                replacer,
-                components -> validated(uniqueId, components, spoiler, accentColor));
+        List<ContainerChildComponentUnion> newComponents =
+                ComponentsUtil.doReplace(ContainerChildComponent.class, getComponents(), replacer, Function.identity());
+
+        if (newComponents.isEmpty()) {
+            throw new IllegalArgumentException("Cannot make a new container with no components!");
+        }
+
+        return validated(uniqueId, newComponents, spoiler, accentColor);
     }
 
     @Nonnull
