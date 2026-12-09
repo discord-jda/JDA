@@ -19,6 +19,7 @@ package net.dv8tion.jda.test.compliance;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.core.domain.JavaModifier;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
@@ -32,6 +33,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 
 public class ComponentConsistencyComplianceTest {
     @Test
@@ -168,6 +170,41 @@ public class ComponentConsistencyComplianceTest {
                     if (item.tryGetMethod(castMethodName).isEmpty()) {
                         events.add(SimpleConditionEvent.violated(
                                 item, item.getFullName() + ": Missing '" + castMethodName + "'"));
+                    }
+                }
+            }
+        };
+    }
+
+    @Test
+    void testAllComponentGettersReturnUnions() {
+        // It is intended that this tests all packages, not just components
+        methods()
+                .that()
+                .arePublic()
+                .and()
+                .doNotHaveModifier(JavaModifier.SYNTHETIC)
+                .and(doNotReturnThemselves())
+                .should(returnUnionIfCounterPartExists())
+                .check(SourceSets.getApiClasses());
+    }
+
+    private DescribedPredicate<JavaMethod> doNotReturnThemselves() {
+        return DescribedPredicate.describe(
+                "do not return themselves", m -> !m.getRawReturnType().equals(m.getOwner()));
+    }
+
+    private ArchCondition<JavaMethod> returnUnionIfCounterPartExists() {
+        return new ArchCondition<>("return union if counterpart exists") {
+            @Override
+            public void check(JavaMethod item, ConditionEvents events) {
+                var allInvolvedRawTypes = item.getReturnType().getAllInvolvedRawTypes();
+                for (JavaClass type : allInvolvedRawTypes) {
+                    if (SourceSets.getApiClasses().contain(type.getFullName() + "Union")) {
+                        events.add(SimpleConditionEvent.violated(
+                                item,
+                                "%s: Return type should swap '%s' for '%sUnion'"
+                                        .formatted(item.getFullName(), type.getSimpleName(), type.getSimpleName())));
                     }
                 }
             }
