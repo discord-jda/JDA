@@ -34,6 +34,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -124,6 +125,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public MessageEditBuilder mentionRepliedUser(boolean mention) {
         super.mentionRepliedUser(mention);
         configuredFields |= MENTIONS;
@@ -132,6 +134,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public MessageEditBuilder setAllowedMentions(@Nullable Collection<Message.MentionType> allowedMentions) {
         super.setAllowedMentions(allowedMentions);
         configuredFields |= MENTIONS;
@@ -140,6 +143,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public MessageEditBuilder mention(@Nonnull Collection<? extends IMentionable> mentions) {
         super.mention(mentions);
         configuredFields |= MENTIONS;
@@ -148,6 +152,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public MessageEditBuilder mentionUsers(@Nonnull Collection<String> userIds) {
         super.mentionUsers(userIds);
         configuredFields |= MENTIONS;
@@ -156,6 +161,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public MessageEditBuilder mentionRoles(@Nonnull Collection<String> roleIds) {
         super.mentionRoles(roleIds);
         configuredFields |= MENTIONS;

@@ -66,24 +66,28 @@ import javax.annotation.Nullable;
 public interface StringSelectMenu extends SelectMenu {
     @Nonnull
     @Override
+    @CheckReturnValue
     default StringSelectMenu asDisabled() {
         return (StringSelectMenu) SelectMenu.super.asDisabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default StringSelectMenu asEnabled() {
         return (StringSelectMenu) SelectMenu.super.asEnabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default StringSelectMenu withDisabled(boolean disabled) {
         return createCopy().setDisabled(disabled).build();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     StringSelectMenu withUniqueId(int uniqueId);
 
     /**

@@ -55,6 +55,7 @@ public interface IDisableable extends Component {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     IDisableable withUniqueId(int uniqueId);
 
     /**

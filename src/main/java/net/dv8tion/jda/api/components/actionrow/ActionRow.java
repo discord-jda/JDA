@@ -250,12 +250,14 @@ public interface ActionRow extends MessageTopLevelComponent, ContainerChildCompo
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default ActionRow asDisabled() {
         return (ActionRow) IDisableable.super.asDisabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default ActionRow asEnabled() {
         return (ActionRow) IDisableable.super.asEnabled();
     }

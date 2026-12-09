@@ -29,6 +29,7 @@ import javax.annotation.Nonnull;
 public interface ActionComponent extends IDisableable, ICustomId {
     @Nonnull
     @Override
+    @CheckReturnValue
     ActionComponent withUniqueId(int uniqueId);
 
     /**
