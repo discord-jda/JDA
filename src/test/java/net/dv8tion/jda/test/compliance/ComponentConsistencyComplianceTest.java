@@ -23,6 +23,8 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 import net.dv8tion.jda.api.components.Component;
+import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
+import net.dv8tion.jda.api.components.replacer.IReplaceable;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -102,6 +104,32 @@ public class ComponentConsistencyComplianceTest {
                         .flatMap(c -> c.getMethods().stream())
                         .noneMatch(m -> m.getName().equals(method.getName())
                                 && m.getRawParameterTypes().equals(method.getRawParameterTypes()));
+            }
+        };
+    }
+
+    @Test
+    void testIReplaceableReplaceIsOverridden() {
+        classes()
+                .that()
+                .areAssignableTo(IReplaceable.class)
+                .and()
+                .doNotHaveFullyQualifiedName(IReplaceable.class.getName())
+                .should(overrideReplaceMethod())
+                .check(SourceSets.getApiClasses());
+    }
+
+    private ArchCondition<JavaClass> overrideReplaceMethod() {
+        return new ArchCondition<>("Override replace method") {
+            @Override
+            public void check(JavaClass item, ConditionEvents events) {
+                var replaceMethod = item.tryGetMethod("replace", ComponentReplacer.class);
+                if (replaceMethod.isEmpty()) {
+                    events.add(SimpleConditionEvent.violated(item, item.getName() + ": Missing 'replace' override"));
+                } else if (!replaceMethod.get().getRawReturnType().equals(item)) {
+                    events.add(SimpleConditionEvent.violated(
+                            item, item.getName() + ": 'replace' override should return self"));
+                }
             }
         };
     }
