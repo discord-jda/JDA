@@ -24,6 +24,7 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 import net.dv8tion.jda.api.components.Component;
+import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
 import org.junit.jupiter.api.Test;
@@ -205,6 +206,45 @@ public class ComponentConsistencyComplianceTest {
                                 item,
                                 "%s: Return type should swap '%s' for '%sUnion'"
                                         .formatted(item.getFullName(), type.getSimpleName(), type.getSimpleName())));
+                    }
+                }
+            }
+        };
+    }
+
+    // For example, ButtonImpl needs to implement ActionRowChildComponentUnion and SectionAccessoryComponentUnion
+    // as Button extends ActionRowChildComponent and SectionAccessoryComponent
+    @Test
+    void testComponentImplImplementsExpectedUnions() {
+        classes()
+                .that()
+                .resideInAPackage("net.dv8tion.jda.internal.components..")
+                .and()
+                .areAssignableTo(IComponentUnion.class)
+                .should(implementExpectedUnions())
+                // We check internal classes, not API
+                .check(SourceSets.getAllClasses());
+    }
+
+    private ArchCondition<JavaClass> implementExpectedUnions() {
+        return new ArchCondition<>("implement expected unions") {
+            @Override
+            public void check(JavaClass item, ConditionEvents events) {
+                // 'item' is an internal component
+
+                // For all interfaces, check if there exists a Union counterpart in the API,
+                // and that it exists in that same list
+                var superInterfaces = item.getAllRawInterfaces();
+                for (JavaClass superInterface : superInterfaces) {
+                    var unionName = superInterface.getFullName() + "Union";
+                    if (!SourceSets.getApiClasses().contain(unionName)) {
+                        continue;
+                    }
+
+                    // A union counterpart exists, make sure the component implements it
+                    if (!item.isAssignableTo(unionName)) {
+                        events.add(SimpleConditionEvent.violated(
+                                item, item.getFullName() + ": Should implement " + unionName));
                     }
                 }
             }
