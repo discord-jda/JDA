@@ -133,4 +133,44 @@ public class ComponentConsistencyComplianceTest {
             }
         };
     }
+
+    @Test
+    void testAllUnionCastsArePresent() {
+        classes()
+                .that()
+                .resideInAPackage("net.dv8tion.jda.api.components..")
+                .and()
+                .haveSimpleNameEndingWith("Union")
+                .and()
+                .doNotHaveSimpleName("IComponentUnion")
+                .should(implementAllUnionCasts())
+                .check(SourceSets.getApiClasses());
+    }
+
+    private ArchCondition<JavaClass> implementAllUnionCasts() {
+        return new ArchCondition<>("implement all union casts") {
+            @Override
+            public void check(JavaClass item, ConditionEvents events) {
+                // 'item' is a union type
+
+                // Find all classes implementing the union's parent (e.g. all implementors of ContainerChildComponent)
+                var parentName = item.getFullName().replace("Union", "");
+                var expectedComponentTypes =
+                        SourceSets.getApiClasses().get(parentName).getSubclasses();
+                expectedComponentTypes.remove(item);
+                // We want to remove components which have subtypes (in the API package), like SelectMenu
+                expectedComponentTypes.removeIf(c -> c.getSubclasses().stream()
+                        .anyMatch(c2 -> c2.getPackageName().contains(".api.")));
+
+                // Then check all casts are present
+                for (JavaClass expectedComponentType : expectedComponentTypes) {
+                    var castMethodName = "as" + expectedComponentType.getSimpleName();
+                    if (item.tryGetMethod(castMethodName).isEmpty()) {
+                        events.add(SimpleConditionEvent.violated(
+                                item, item.getFullName() + ": Missing '" + castMethodName + "'"));
+                    }
+                }
+            }
+        };
+    }
 }
