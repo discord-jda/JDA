@@ -18,6 +18,7 @@ package net.dv8tion.jda.test.compliance;
 
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.core.domain.JavaModifier;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
@@ -29,7 +30,9 @@ import net.dv8tion.jda.api.utils.IOFunction;
 import org.jetbrains.annotations.Contract;
 import org.junit.jupiter.api.Test;
 
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 import javax.annotation.CheckForNull;
 import javax.annotation.CheckReturnValue;
@@ -181,5 +184,107 @@ public class ArchUnitComplianceTest {
                                 method, parameter.getDescription() + " is not annotated with @Nonnull or @Nullable")));
             }
         };
+    }
+
+    @Test
+    void testCheckReturnValueConsistency() {
+        methods()
+                .that()
+                .arePublic()
+                .and()
+                .doNotHaveModifier(JavaModifier.SYNTHETIC)
+                .should(haveConsistentCheckReturnValue())
+                .check(SourceSets.getApiClasses());
+    }
+
+    private ArchCondition<JavaMethod> haveConsistentCheckReturnValue() {
+        return new ArchCondition<>("have consistent @CheckReturnValue") {
+            private static final Comparator<JavaClass> hierarchyComparator = (a, b) -> {
+                if (a.equals(b)) {
+                    return 0;
+                }
+
+                return a.isAssignableFrom(b.getFullName()) ? -1 : 1;
+            };
+
+            private final Set<JavaMethod> checkedBaseMethods = new HashSet<>();
+
+            @Override
+            public void check(JavaMethod method, ConditionEvents events) {
+                // method is public and not synthetic
+
+                // Find base method then look at all overrides for inconsistencies,
+                // except for methods in RestAction subtypes.
+                var baseMethod = method.getOwner().getAllClassesSelfIsAssignableTo().stream()
+                        .filter(c -> c.getPackageName().startsWith("net.dv8tion.jda.api"))
+                        .sorted(hierarchyComparator)
+                        .flatMap(c -> c.getMethods().stream())
+                        .filter(m -> !m.getModifiers().contains(JavaModifier.SYNTHETIC))
+                        .filter(m -> matchSignature(m, method))
+                        .findFirst()
+                        .orElseThrow();
+
+                if (!checkedBaseMethods.add(baseMethod)) {
+                    // Already checked
+                    return;
+                }
+
+                List<JavaMethod> overrides = baseMethod.getOwner().getAllSubclasses().stream()
+                        // RestActions have to be excluded for situations like
+                        // CommandCreateAction which extends SlashCommandData,
+                        // SlashCommandData doesn't need the annotation as the object is ready-to-use,
+                        // while rest actions still have to be submitted.
+                        .filter(c -> !c.isAssignableTo(RestAction.class))
+                        .filter(c -> c.getPackageName().startsWith("net.dv8tion.jda.api"))
+                        .flatMap(c -> c.getMethods().stream())
+                        .filter(m -> !m.getModifiers().contains(JavaModifier.SYNTHETIC))
+                        .filter(m -> matchSignature(m, baseMethod))
+                        .toList();
+
+                if (overrides.isEmpty()) {
+                    return;
+                }
+
+                // Check for a mismatch
+                boolean baseHasAnnotation = baseMethod.isAnnotatedWith(CheckReturnValue.class);
+                if (overrides.stream().anyMatch(m -> m.isAnnotatedWith(CheckReturnValue.class) != baseHasAnnotation)) {
+                    String overrideDetails = overrides.stream()
+                            .map(m -> "%s: %s"
+                                    .formatted(
+                                            formatCRVStatus(
+                                                    m.isAnnotatedWith(CheckReturnValue.class), baseHasAnnotation),
+                                            formatMethod(m)))
+                            .collect(Collectors.joining("\n\t- ", "\t- ", ""));
+
+                    events.add(SimpleConditionEvent.violated(
+                            method,
+                            "%s: Inconsistent @CheckReturnValue status:\n\t- [base]: %s\n%s"
+                                    .formatted(
+                                            formatCRVStatus(baseHasAnnotation, baseHasAnnotation),
+                                            formatMethod(baseMethod),
+                                            overrideDetails)));
+                }
+            }
+        };
+    }
+
+    private static boolean matchSignature(JavaMethod a, JavaMethod b) {
+        return a.getName().equals(b.getName()) && a.getRawParameterTypes().equals(b.getRawParameterTypes());
+    }
+
+    private static String formatMethod(JavaMethod m) {
+        return "%s (%s:%d)"
+                .formatted(
+                        m.getFullName(),
+                        m.getSourceCodeLocation().getSourceFileName(),
+                        m.getSourceCodeLocation().getLineNumber());
+    }
+
+    private static String formatCRVStatus(boolean b, boolean expected) {
+        return boldUnderlineIf(b ? "Present" : "Absent", b != expected);
+    }
+
+    private static String boldUnderlineIf(String str, boolean apply) {
+        return apply ? "\033[31;1;4m" + str + "\033[0m" : str;
     }
 }

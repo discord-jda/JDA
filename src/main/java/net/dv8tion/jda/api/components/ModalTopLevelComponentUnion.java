@@ -19,6 +19,7 @@ package net.dv8tion.jda.api.components;
 import net.dv8tion.jda.api.components.label.Label;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -76,5 +77,6 @@ public interface ModalTopLevelComponentUnion extends ModalTopLevelComponent, ICo
 
     @Nonnull
     @Override
+    @CheckReturnValue
     ModalTopLevelComponentUnion withUniqueId(int uniqueId);
 }

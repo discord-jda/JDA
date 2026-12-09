@@ -28,6 +28,7 @@ import net.dv8tion.jda.internal.utils.Checks;
 
 import java.util.*;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -80,6 +81,7 @@ public abstract class AbstractMessageBuilder<T, R extends AbstractMessageBuilder
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public R mentionRepliedUser(boolean mention) {
         mentions.mentionRepliedUser(mention);
         return (R) this;
@@ -87,6 +89,7 @@ public abstract class AbstractMessageBuilder<T, R extends AbstractMessageBuilder
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public R setAllowedMentions(@Nullable Collection<Message.MentionType> allowedMentions) {
         mentions.setAllowedMentions(allowedMentions);
         return (R) this;
@@ -94,6 +97,7 @@ public abstract class AbstractMessageBuilder<T, R extends AbstractMessageBuilder
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public R mention(@Nonnull Collection<? extends IMentionable> mentions) {
         this.mentions.mention(mentions);
         return (R) this;
@@ -101,6 +105,7 @@ public abstract class AbstractMessageBuilder<T, R extends AbstractMessageBuilder
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public R mentionUsers(@Nonnull Collection<String> userIds) {
         this.mentions.mentionUsers(userIds);
         return (R) this;
@@ -108,6 +113,7 @@ public abstract class AbstractMessageBuilder<T, R extends AbstractMessageBuilder
 
     @Nonnull
     @Override
+    @CheckReturnValue
     public R mentionRoles(@Nonnull Collection<String> roleIds) {
         this.mentions.mentionRoles(roleIds);
         return (R) this;

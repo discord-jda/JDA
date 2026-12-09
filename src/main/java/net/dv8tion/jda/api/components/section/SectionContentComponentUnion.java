@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -55,5 +56,6 @@ public interface SectionContentComponentUnion extends SectionContentComponent, I
 
     @Nonnull
     @Override
+    @CheckReturnValue
     SectionContentComponentUnion withUniqueId(int uniqueId);
 }

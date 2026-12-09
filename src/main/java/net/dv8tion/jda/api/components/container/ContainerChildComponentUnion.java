@@ -26,6 +26,7 @@ import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.separator.Separator;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -175,5 +176,6 @@ public interface ContainerChildComponentUnion extends ContainerChildComponent, I
 
     @Nonnull
     @Override
+    @CheckReturnValue
     ContainerChildComponentUnion withUniqueId(int uniqueId);
 }
