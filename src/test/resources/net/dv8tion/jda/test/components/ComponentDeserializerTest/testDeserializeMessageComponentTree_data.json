@@ -15,6 +15,7 @@
     "media" : {
       "url" : "attachment://logo.png"
     },
+    "size" : 0,
     "spoiler" : false,
     "type" : 11
   },
