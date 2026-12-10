@@ -1759,6 +1759,8 @@ public class EntityBuilder extends AbstractEntityBuilder {
             updateUser((UserImpl) user, author);
         }
 
+        User actor = jsonObject.optObject("actor").map(this::createUser).orElse(null);
+
         // Message Reference (Reply or Pin)
         Message referencedMessage = null;
         if (!jsonObject.isNull("referenced_message")) {
@@ -1848,6 +1850,7 @@ public class EntityBuilder extends AbstractEntityBuilder {
                 nonce,
                 user,
                 member,
+                actor,
                 activity,
                 poll,
                 editTime,
