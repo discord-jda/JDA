@@ -115,7 +115,12 @@ public interface CryptoAdapter {
                 packet.get(nonce, 0, nonceBytes);
                 byte[] output = decryptInternally(cipherText, associatedData, nonce);
 
-                decrypted.replace(ByteBuffer.wrap(output));
+                int length = output.length;
+                if ((associatedData[0] & 0x20) != 0 && length > 0) {
+                    length -= Math.min(output[length - 1] & 0xFF, length);
+                }
+
+                decrypted.replace(ByteBuffer.wrap(output, 0, length));
 
                 return true;
             } catch (Exception e) {
