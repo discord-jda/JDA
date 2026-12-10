@@ -1,0 +1,1 @@
+ColorPicker(custom_id=color-picker, required=true, default=null)

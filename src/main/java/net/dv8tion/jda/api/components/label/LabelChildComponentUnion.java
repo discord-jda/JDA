@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.attachmentupload.AttachmentUpload;
 import net.dv8tion.jda.api.components.checkbox.Checkbox;
 import net.dv8tion.jda.api.components.checkboxgroup.CheckboxGroup;
+import net.dv8tion.jda.api.components.colorpicker.ColorPicker;
 import net.dv8tion.jda.api.components.radiogroup.RadioGroup;
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu;
 import net.dv8tion.jda.api.components.selections.StringSelectMenu;
@@ -200,6 +201,28 @@ public interface LabelChildComponentUnion extends LabelChildComponent, IComponen
      */
     @Nonnull
     Checkbox asCheckbox();
+
+    /**
+     * Casts this union to a {@link ColorPicker}.
+     * This method exists for developer discoverability.
+     *
+     * <p>Note: This is effectively equivalent to using the cast operator:
+     * {@snippet lang="java":
+     * //These are the same!
+     * ColorPicker colorPicker = union.asColorPicker();
+     * ColorPicker colorPicker2 = (ColorPicker) union;
+     * }
+     *
+     * You can use {@link #getType()} to see if the component is of type {@link Component.Type#COLOR_PICKER} to validate
+     * whether you can call this method in addition to normal instanceof checks: <code>component instanceof ColorPicker</code>
+     *
+     * @throws IllegalStateException
+     *         If the component represented by this union is not actually a {@link ColorPicker}.
+     *
+     * @return The component as a {@link ColorPicker}
+     */
+    @Nonnull
+    ColorPicker asColorPicker();
 
     @Nonnull
     @Override

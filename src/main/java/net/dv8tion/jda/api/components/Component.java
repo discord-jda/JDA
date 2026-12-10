@@ -134,6 +134,7 @@ public interface Component {
         RADIO_GROUP(21, false, true),
         CHECKBOX_GROUP(22, false, true),
         CHECKBOX(23, false, true),
+        COLOR_PICKER(28, false, true),
         ;
 
         private final int key;
