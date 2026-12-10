@@ -392,6 +392,22 @@ public interface Message extends ISnowflake, Formattable {
     Member getMember();
 
     /**
+     * Returns the actor of this message. It is the user who triggered this message, but which is not the author.
+     *
+     * <h4>Currently known contexts</h4>
+     * <ul>
+     *     <li>{@link MessageType#GUILD_MEMBER_JOIN GUILD_MEMBER_JOIN}: The actor is the user who added the bot</li>
+     * </ul>
+     *
+     * Discord may support more contexts in the future, in which case the actor will be present,
+     * but the documentation need to be updated.
+     *
+     * @return Message actor, or {@code null} if unavailable
+     */
+    @Nullable
+    User getActor();
+
+    /**
      * Returns the approximate position of this message in a {@link ThreadChannel}.
      * <br>This can be used to estimate the relative position of a message in a thread, by comparing against {@link ThreadChannel#getTotalMessageCount()}.
      *
