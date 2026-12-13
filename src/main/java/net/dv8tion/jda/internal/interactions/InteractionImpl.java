@@ -34,6 +34,7 @@ import net.dv8tion.jda.internal.entities.MemberImpl;
 import net.dv8tion.jda.internal.utils.Helpers;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -125,8 +126,16 @@ public class InteractionImpl implements Interaction {
     public synchronized void releaseHook(boolean success) {}
 
     // Ensures that one cannot acknowledge an interaction twice
-    public synchronized void ack() {
-        this.isAck = true;
+    public synchronized <R> AckResult<R> tryAcknowledgeAfter(Supplier<R> action) {
+        if (!isAcknowledged()) {
+            R result = action.get();
+            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
+            this.isAck = true;
+            return new AckResult<>(result);
+        }
+
+        // Failure
+        return new AckResult<>();
     }
 
     @Override
@@ -212,5 +221,33 @@ public class InteractionImpl implements Interaction {
     @Nonnull
     public InteractionEntityBuilder getInteractionEntityBuilder() {
         return interactionEntityBuilder;
+    }
+
+    public static class AckResult<R> {
+        private final R result;
+        private final boolean success;
+
+        public AckResult() {
+            this.result = null;
+            this.success = false;
+        }
+
+        public AckResult(R result) {
+            this.result = result;
+            this.success = true;
+        }
+
+        public boolean isSuccess() {
+            return success;
+        }
+
+        @Nonnull
+        @SuppressWarnings("DataFlowIssue")
+        public R getResult() {
+            if (!success) {
+                throw new IllegalStateException("Interaction was not successfully acknowledged!");
+            }
+            return result;
+        }
     }
 }

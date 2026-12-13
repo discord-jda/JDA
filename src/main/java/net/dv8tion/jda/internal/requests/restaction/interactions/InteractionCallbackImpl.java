@@ -20,6 +20,7 @@ import net.dv8tion.jda.api.exceptions.ErrorResponseException;
 import net.dv8tion.jda.api.requests.*;
 import net.dv8tion.jda.api.requests.restaction.interactions.InteractionCallbackAction;
 import net.dv8tion.jda.internal.interactions.InteractionImpl;
+import net.dv8tion.jda.internal.interactions.InteractionImpl.AckResult;
 import net.dv8tion.jda.internal.requests.RestActionImpl;
 
 import java.util.concurrent.CompletableFuture;
@@ -86,36 +87,33 @@ public abstract class InteractionCallbackImpl<T> extends RestActionImpl<T> imple
 
     @Override
     public final void queue(Consumer<? super T> success, Consumer<? super Throwable> failure) {
-        synchronized (interaction) {
-            if (interaction.isAcknowledged()) {
-                if (failure != null) {
-                    // if the failure callback throws that will just bubble up, which is acceptable
-                    failure.accept(ackException());
-                } else {
-                    RestAction.getDefaultFailure().accept(ackException());
-                }
-                return;
-            }
+        AckResult<Void> ackResult = interaction.tryAcknowledgeAfter(() -> {
             super.queue(success, failure);
-            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
-            interaction.ack();
+            return null;
+        });
+
+        if (!ackResult.isSuccess()) {
+            if (failure != null) {
+                // if the failure callback throws that will just bubble up, which is acceptable
+                failure.accept(ackException());
+            } else {
+                RestAction.getDefaultFailure().accept(ackException());
+            }
         }
     }
 
     @Nonnull
     @Override
     public final CompletableFuture<T> submit(boolean shouldQueue) {
-        synchronized (interaction) {
-            if (interaction.isAcknowledged()) {
-                CompletableFuture<T> future = new CompletableFuture<>();
-                future.completeExceptionally(ackException());
-                return future;
-            }
-            CompletableFuture<T> value = super.submit(shouldQueue);
-            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
-            interaction.ack();
-            return value;
+        AckResult<CompletableFuture<T>> ackResult = interaction.tryAcknowledgeAfter(() -> super.submit(shouldQueue));
+
+        if (!ackResult.isSuccess()) {
+            CompletableFuture<T> future = new CompletableFuture<>();
+            future.completeExceptionally(ackException());
+            return future;
         }
+
+        return ackResult.getResult();
     }
 
     private static IllegalStateException ackException() {
