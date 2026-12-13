@@ -68,7 +68,7 @@ public class ComponentPathIteratorTests {
                     Section section = mock(Section.class);
                     when(section.getType()).thenReturn(type);
 
-                    var accessory = mock(SectionAccessoryComponentUnion.class);
+                    SectionAccessoryComponentUnion accessory = mock(SectionAccessoryComponentUnion.class);
                     when(section.getAccessory()).thenReturn(accessory);
 
                     ComponentPathIterator.createStream("root", Collections.singleton(section))
