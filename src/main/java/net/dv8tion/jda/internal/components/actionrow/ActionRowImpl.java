@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
@@ -121,11 +122,14 @@ public class ActionRowImpl extends AbstractComponentImpl
     public ActionRow replace(@Nonnull ComponentReplacer replacer) {
         Checks.notNull(replacer, "ComponentReplacer");
 
-        return ComponentsUtil.doReplace(
-                ActionRowChildComponent.class,
-                components,
-                replacer,
-                newComponents -> validated(newComponents, uniqueId));
+        List<ActionRowChildComponentUnion> newComponents =
+                ComponentsUtil.doReplace(ActionRowChildComponent.class, components, replacer, Function.identity());
+
+        if (newComponents.isEmpty()) {
+            throw new IllegalArgumentException("Cannot make a new action row with no components!");
+        }
+
+        return validated(newComponents, uniqueId);
     }
 
     @Nonnull

@@ -77,6 +77,9 @@ public interface SelectMenuInteraction<T, S extends SelectMenu> extends Componen
      * @param  newMenu
      *         The new select menu to use, or null to remove this menu from the message entirely
      *
+     * @throws IllegalArgumentException
+     *         If the new select menu is {@code null} and its original parent is now empty
+     *
      * @return {@link RestAction}
      */
     @Nonnull
