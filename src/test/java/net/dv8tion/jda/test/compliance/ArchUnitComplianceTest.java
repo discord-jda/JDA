@@ -16,6 +16,7 @@
 
 package net.dv8tion.jda.test.compliance;
 
+import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.domain.JavaModifier;
@@ -191,45 +192,44 @@ public class ArchUnitComplianceTest {
         methods()
                 .that()
                 .arePublic()
-                .and()
-                .doNotHaveModifier(JavaModifier.SYNTHETIC)
-                .should(haveConsistentCheckReturnValue())
+                .and(areBaseMethod())
+                .should(haveCheckReturnValueConsistentWithInheritors())
                 .check(SourceSets.getApiClasses());
     }
 
-    private ArchCondition<JavaMethod> haveConsistentCheckReturnValue() {
-        return new ArchCondition<>("have consistent @CheckReturnValue") {
-            private static final Comparator<JavaClass> hierarchyComparator = (a, b) -> {
-                if (a.equals(b)) {
-                    return 0;
-                }
+    private DescribedPredicate<JavaMethod> areBaseMethod() {
+        Comparator<JavaClass> hierarchyComparator = (a, b) -> {
+            if (a.equals(b)) {
+                return 0;
+            }
 
-                return a.isAssignableFrom(b.getFullName()) ? -1 : 1;
-            };
+            return a.isAssignableFrom(b.getFullName()) ? -1 : 1;
+        };
 
-            private final Set<JavaMethod> checkedBaseMethods = new HashSet<>();
+        return DescribedPredicate.describe("are base method", method -> {
+            Set<JavaClass> allSupertypes = method.getOwner().getAllClassesSelfIsAssignableTo();
+            return allSupertypes.stream()
+                    .sorted(hierarchyComparator)
+                    .flatMap(c -> c.getMethods().stream())
+                    .filter(m -> matchSignature(m, method))
+                    // As the stream is sorted by hierarchy, the first item is the base method
+                    .findFirst()
+                    // Only keep method if it is the base method
+                    .map(method::equals)
+                    // The hierarchy includes the original class,
+                    // so this never throws unless it can't match itself
+                    .orElseThrow();
+        });
+    }
 
+    private ArchCondition<JavaMethod> haveCheckReturnValueConsistentWithInheritors() {
+        return new ArchCondition<>("have @CheckReturnValue consistent with inheritors") {
             @Override
             public void check(JavaMethod method, ConditionEvents events) {
-                // method is public and not synthetic
+                // method is base method
 
-                // Find base method then look at all overrides for inconsistencies,
-                // except for methods in RestAction subtypes.
-                var baseMethod = method.getOwner().getAllClassesSelfIsAssignableTo().stream()
-                        .filter(c -> c.getPackageName().startsWith("net.dv8tion.jda.api"))
-                        .sorted(hierarchyComparator)
-                        .flatMap(c -> c.getMethods().stream())
-                        .filter(m -> !m.getModifiers().contains(JavaModifier.SYNTHETIC))
-                        .filter(m -> matchSignature(m, method))
-                        .findFirst()
-                        .orElseThrow();
-
-                if (!checkedBaseMethods.add(baseMethod)) {
-                    // Already checked
-                    return;
-                }
-
-                List<JavaMethod> overrides = baseMethod.getOwner().getAllSubclasses().stream()
+                // Look at all overrides for inconsistencies, except for methods in RestAction subtypes.
+                List<JavaMethod> overrides = method.getOwner().getAllSubclasses().stream()
                         // RestActions have to be excluded for situations like
                         // CommandCreateAction which extends SlashCommandData,
                         // SlashCommandData doesn't need the annotation as the object is ready-to-use,
@@ -238,7 +238,7 @@ public class ArchUnitComplianceTest {
                         .filter(c -> c.getPackageName().startsWith("net.dv8tion.jda.api"))
                         .flatMap(c -> c.getMethods().stream())
                         .filter(m -> !m.getModifiers().contains(JavaModifier.SYNTHETIC))
-                        .filter(m -> matchSignature(m, baseMethod))
+                        .filter(m -> matchSignature(m, method))
                         .toList();
 
                 if (overrides.isEmpty()) {
@@ -246,7 +246,7 @@ public class ArchUnitComplianceTest {
                 }
 
                 // Check for a mismatch
-                boolean baseHasAnnotation = baseMethod.isAnnotatedWith(CheckReturnValue.class);
+                boolean baseHasAnnotation = method.isAnnotatedWith(CheckReturnValue.class);
                 if (overrides.stream().anyMatch(m -> m.isAnnotatedWith(CheckReturnValue.class) != baseHasAnnotation)) {
                     String overrideDetails = overrides.stream()
                             .map(m -> "%s: %s"
@@ -261,7 +261,7 @@ public class ArchUnitComplianceTest {
                             "%s: Inconsistent @CheckReturnValue status:\n\t- [base]: %s\n%s"
                                     .formatted(
                                             formatCRVStatus(baseHasAnnotation, baseHasAnnotation),
-                                            formatMethod(baseMethod),
+                                            formatMethod(method),
                                             overrideDetails)));
                 }
             }
