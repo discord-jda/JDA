@@ -394,9 +394,9 @@ public interface Message extends ISnowflake, Formattable {
     /**
      * Returns the actor of this message. It is the user who triggered this message, but which is not the author.
      *
-     * <h4>Currently known contexts</h4>
+     * <p><b>Currently known contexts</b>
      * <ul>
-     *     <li>{@link MessageType#GUILD_MEMBER_JOIN GUILD_MEMBER_JOIN}: The actor is the user who added the bot</li>
+     *     <li>{@link MessageType#GUILD_MEMBER_JOIN GUILD_MEMBER_JOIN}: For bots, the actor is the user who added the bot</li>
      * </ul>
      *
      * Discord may support more contexts in the future, in which case the actor will be present,
