@@ -140,7 +140,7 @@ public class ResolvedMediaImpl implements ResolvedMedia {
 
     @Override
     public int hashCode() {
-        return Objects.hash(url);
+        return Objects.hashCode(url);
     }
 
     @Override
