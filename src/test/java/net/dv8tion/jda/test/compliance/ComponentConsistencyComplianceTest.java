@@ -113,7 +113,7 @@ public class ComponentConsistencyComplianceTest {
 
     @Test
     void unknownComponentImplImplementsAllUnions() {
-        var expectedUnionNames =
+        List<String> expectedUnionNames =
                 SourceSets.getApiClasses()
                         .getPackage("net.dv8tion.jda.api.components")
                         .getClassesInPackageTree()
@@ -122,12 +122,12 @@ public class ComponentConsistencyComplianceTest {
                         .map(JavaClass::getFullName)
                         .toList();
 
-        var currentUnionNames = Arrays.stream(UnknownComponentImpl.class.getInterfaces())
+        List<String> currentUnionNames = Arrays.stream(UnknownComponentImpl.class.getInterfaces())
                 .filter(c -> c.getSimpleName().endsWith("Union"))
                 .map(Class::getName)
                 .toList();
 
-        var missingUnions = new ArrayList<>(expectedUnionNames);
+        List<String> missingUnions = new ArrayList<>(expectedUnionNames);
         missingUnions.remove(IComponentUnion.class.getName()); // Inherited
         missingUnions.removeAll(currentUnionNames);
 
