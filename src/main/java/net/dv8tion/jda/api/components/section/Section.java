@@ -129,6 +129,7 @@ public interface Section extends MessageTopLevelComponent, ContainerChildCompone
 
     @Nonnull
     @Override
+    @CheckReturnValue
     Section replace(@Nonnull ComponentReplacer replacer);
 
     @Nonnull

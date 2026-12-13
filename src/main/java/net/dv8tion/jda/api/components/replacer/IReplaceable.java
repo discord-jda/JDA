@@ -18,6 +18,7 @@ package net.dv8tion.jda.api.components.replacer;
 
 import net.dv8tion.jda.api.components.Component;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -42,5 +43,6 @@ public interface IReplaceable {
      * @see ComponentReplacer
      */
     @Nonnull
+    @CheckReturnValue
     Component replace(@Nonnull ComponentReplacer replacer);
 }

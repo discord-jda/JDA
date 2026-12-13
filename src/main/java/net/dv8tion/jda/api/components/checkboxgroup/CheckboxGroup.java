@@ -26,6 +26,7 @@ import org.jetbrains.annotations.Unmodifiable;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -45,6 +46,7 @@ public interface CheckboxGroup extends ICustomId, LabelChildComponent {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     CheckboxGroup withUniqueId(int uniqueId);
 
     @Nonnull

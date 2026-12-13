@@ -107,6 +107,7 @@ public interface Container extends MessageTopLevelComponent, IReplaceable, IDisa
 
     @Nonnull
     @Override
+    @CheckReturnValue
     Container replace(@Nonnull ComponentReplacer replacer);
 
     @Nonnull

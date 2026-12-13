@@ -76,24 +76,28 @@ import javax.annotation.Nonnull;
 public interface EntitySelectMenu extends SelectMenu {
     @Nonnull
     @Override
+    @CheckReturnValue
     default EntitySelectMenu asDisabled() {
         return (EntitySelectMenu) SelectMenu.super.asDisabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default EntitySelectMenu asEnabled() {
         return (EntitySelectMenu) SelectMenu.super.asEnabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default EntitySelectMenu withDisabled(boolean disabled) {
         return createCopy().setDisabled(disabled).build();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     EntitySelectMenu withUniqueId(int uniqueId);
 
     /**
