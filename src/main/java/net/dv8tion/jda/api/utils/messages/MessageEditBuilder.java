@@ -355,7 +355,7 @@ public class MessageEditBuilder extends AbstractMessageBuilder<MessageEditData, 
             List<? extends Component> illegalComponents = ComponentsUtil.getIllegalV1Components(components);
             if (!illegalComponents.isEmpty()) {
                 throw new IllegalStateException(
-                        "Cannot build message with components other than ActionRow while using components V1, see #useComponentsV2, provided: "
+                        "Cannot build message requiring the components V2 flag without it being set, see #useComponentsV2, offenders: "
                                 + illegalComponents);
             }
         }
