@@ -23,6 +23,7 @@ import javax.annotation.Nonnull;
 
 class SourceSets {
     private static JavaClasses apiClasses;
+    private static JavaClasses allClasses;
 
     @Nonnull
     static synchronized JavaClasses getApiClasses() {
@@ -30,5 +31,13 @@ class SourceSets {
             apiClasses = new ClassFileImporter().importPackages("net.dv8tion.jda.api");
         }
         return apiClasses;
+    }
+
+    @Nonnull
+    static synchronized JavaClasses getAllClasses() {
+        if (allClasses == null) {
+            allClasses = new ClassFileImporter().importPackages("net.dv8tion.jda");
+        }
+        return allClasses;
     }
 }

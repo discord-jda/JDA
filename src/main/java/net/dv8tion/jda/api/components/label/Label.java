@@ -17,6 +17,7 @@
 package net.dv8tion.jda.api.components.label;
 
 import net.dv8tion.jda.api.components.ModalTopLevelComponent;
+import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
 import net.dv8tion.jda.internal.components.label.LabelImpl;
 
@@ -88,6 +89,11 @@ public interface Label extends ModalTopLevelComponent, IReplaceable {
     static Label of(@Nonnull String label, @Nonnull LabelChildComponent child) {
         return of(label, null, child);
     }
+
+    @Nonnull
+    @Override
+    @CheckReturnValue
+    Label replace(@Nonnull ComponentReplacer replacer);
 
     /**
      * Returns a copy of this Label with the provided label.
