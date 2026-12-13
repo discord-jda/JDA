@@ -91,7 +91,7 @@ public interface CheckboxGroup extends ICustomId, LabelChildComponent {
      *         The custom ID, can be used to pass data to handlers
      *
      * @throws IllegalArgumentException
-     *         If the ID is {@code null} or blank
+     *         If the ID is {@code null}, blank, or longer than {@value #CUSTOM_ID_MAX_LENGTH} characters
      *
      * @return The new builder
      */
@@ -129,7 +129,7 @@ public interface CheckboxGroup extends ICustomId, LabelChildComponent {
         protected boolean required = true;
 
         protected Builder(@Nonnull String customId) {
-            this.customId = customId;
+            setCustomId(customId);
         }
 
         /**
