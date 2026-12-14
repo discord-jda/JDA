@@ -61,6 +61,9 @@ public interface ButtonInteraction extends ComponentInteraction {
      * @param  newButton
      *         The new button to use, or null to remove this button from the message entirely
      *
+     * @throws IllegalArgumentException
+     *         If the new button is {@code null} and its original parent is now empty
+     *
      * @return {@link RestAction}
      */
     @Nonnull

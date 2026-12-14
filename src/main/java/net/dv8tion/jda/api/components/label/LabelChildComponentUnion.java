@@ -27,6 +27,7 @@ import net.dv8tion.jda.api.components.selections.EntitySelectMenu;
 import net.dv8tion.jda.api.components.selections.StringSelectMenu;
 import net.dv8tion.jda.api.components.textinput.TextInput;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -226,5 +227,6 @@ public interface LabelChildComponentUnion extends LabelChildComponent, IComponen
 
     @Nonnull
     @Override
+    @CheckReturnValue
     LabelChildComponentUnion withUniqueId(int uniqueId);
 }

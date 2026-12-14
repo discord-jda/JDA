@@ -388,6 +388,9 @@ public class PermissionUtil {
      * {@link net.dv8tion.jda.api.Permission Permissions} that this member can use in this {@link IPermissionContainer GuildChannel}.
      * <br>This functions very similarly to how {@link net.dv8tion.jda.api.entities.Role#getPermissionsRaw() Role.getPermissionsRaw()}.
      *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@link Permission#VOICE_SET_STATUS} will not be included if {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
+     *
      * @param  channel
      *         The {@link IPermissionContainer GuildChannel} being checked.
      * @param  member
@@ -464,7 +467,22 @@ public class PermissionUtil {
             permission &= viewChannel | Permission.MESSAGE_HISTORY.getRawValue();
         }
 
-        return hasAccess ? permission : 0;
+        if (hasAccess) {
+            return permission;
+        } else {
+            // https://docs.discord.com/developers/topics/permissions#implicit-permissions
+            long implicitPermissions = 0;
+
+            // One exception is SET_VOICE_CHANNEL_STATUS: a user who is already connected to a voice channel
+            // can still set its status without the CONNECT permission.
+            GuildVoiceState voiceState = member.getVoiceState();
+            if (voiceState != null && channel.equals(voiceState.getChannel())) {
+                implicitPermissions |= Permission.VOICE_SET_STATUS.getRawValue();
+            }
+
+            // Return only implicit permissions the member would have had.
+            return permission & implicitPermissions;
+        }
     }
 
     /**

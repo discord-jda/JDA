@@ -18,6 +18,7 @@ package net.dv8tion.jda.api.components.replacer;
 
 import net.dv8tion.jda.api.components.Component;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -35,12 +36,14 @@ public interface IReplaceable {
      *         The {@link ComponentReplacer} to apply
      *
      * @throws IllegalArgumentException
-     *         If {@code null} is provided
+     *         If {@code null} is provided,
+     *         or a new component can no longer be built due to an incompatible change
      *
      * @return The new, updated component
      *
      * @see ComponentReplacer
      */
     @Nonnull
+    @CheckReturnValue
     Component replace(@Nonnull ComponentReplacer replacer);
 }
