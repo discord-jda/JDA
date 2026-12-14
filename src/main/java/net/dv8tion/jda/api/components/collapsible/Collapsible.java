@@ -128,6 +128,7 @@ public interface Collapsible extends MessageTopLevelComponent, ContainerChildCom
 
     @Nonnull
     @Override
+    @CheckReturnValue
     Collapsible replace(@Nonnull ComponentReplacer replacer);
 
     @Nonnull
