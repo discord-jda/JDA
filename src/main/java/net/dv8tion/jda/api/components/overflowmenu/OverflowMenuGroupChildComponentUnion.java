@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.menu.MenuActionItem;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -55,5 +56,6 @@ public interface OverflowMenuGroupChildComponentUnion extends OverflowMenuGroupC
 
     @Nonnull
     @Override
+    @CheckReturnValue
     OverflowMenuGroupChildComponentUnion withUniqueId(int uniqueId);
 }
