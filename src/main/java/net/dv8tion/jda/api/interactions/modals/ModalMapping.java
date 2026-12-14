@@ -313,21 +313,26 @@ public class ModalMapping {
 
     /**
      * The {@link Color} representation of this component.
+     * <br>This will return {@code null} if no value was required and the user did not select one.
      *
      * <p>You can check if {@link #getType()} is equal to {@link Component.Type#COLOR_PICKER COLOR_PICKER} to see if this method can be used safely!
      *
      * @throws IllegalStateException
      *         If this ModalMapping cannot be represented as a Color
      *
-     * @return The {@link Color} representation of this component.
+     * @return The {@link Color} representation of this component, or {@code null}.
      */
-    @Nonnull
+    @Nullable
     public Color getAsColor() {
         if (type != Component.Type.COLOR_PICKER) {
             typeError("Color");
         }
 
-        return new Color(value.getInt("value"));
+        if (value.isNull("value")) {
+            return null;
+        } else {
+            return new Color(value.getInt("value"));
+        }
     }
 
     @Override
