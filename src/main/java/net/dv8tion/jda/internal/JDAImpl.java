@@ -1187,12 +1187,15 @@ public class JDAImpl implements JDA {
 
     @Nonnull
     @Override
-    public RestAction<Subscription> retrieveSubscriptionBySkuId(@Nonnull SkuSnowflake skuId, long subscriptionId) {
+    public RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, long subscriptionId, @Nonnull UserSnowflake user) {
         Checks.notNull(skuId, "SKU id");
+        Checks.notNull(user, "User");
+        Route.CompiledRoute route = Route.Sku.GET_SUBSCRIPTION
+                .compile(skuId.getId(), Long.toUnsignedString(subscriptionId))
+                .withQueryParams("user_id", user.getId());
         return new RestActionImpl<>(
-                this,
-                Route.Sku.GET_SUBSCRIPTION.compile(skuId.getId(), Long.toUnsignedString(subscriptionId)),
-                (response, request) -> getEntityBuilder().createSubscription(response.getObject()));
+                this, route, (response, request) -> getEntityBuilder().createSubscription(response.getObject()));
     }
 
     @Nonnull

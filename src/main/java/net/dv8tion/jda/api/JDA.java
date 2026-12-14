@@ -2052,6 +2052,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      *        The SKU id of the List where to find subscription
      * @param subscriptionId
      *        The String id of the subscription to retrieve
+     * @param user
+     *        The subscriber, Discord requires this for bots
      *
      * @throws IllegalArgumentException
      *         If null or an invalid snowflake is provided
@@ -2062,8 +2064,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
     @Nonnull
     @CheckReturnValue
     default RestAction<Subscription> retrieveSubscriptionBySkuId(
-            @Nonnull SkuSnowflake skuId, @Nonnull String subscriptionId) {
-        return retrieveSubscriptionBySkuId(skuId, MiscUtil.parseSnowflake(subscriptionId));
+            @Nonnull SkuSnowflake skuId, @Nonnull String subscriptionId, @Nonnull UserSnowflake user) {
+        return retrieveSubscriptionBySkuId(skuId, MiscUtil.parseSnowflake(subscriptionId), user);
     }
 
     /**
@@ -2073,6 +2075,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      *        The SKU id of the List where to find subscription
      * @param subscriptionId
      *        The id of the subscription to retrieve
+     * @param user
+     *        The subscriber, Discord requires this for bots
      *
      * @throws IllegalArgumentException
      *         If null is provided
@@ -2082,7 +2086,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      */
     @Nonnull
     @CheckReturnValue
-    RestAction<Subscription> retrieveSubscriptionBySkuId(@Nonnull SkuSnowflake skuId, long subscriptionId);
+    RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, long subscriptionId, @Nonnull UserSnowflake user);
 
     /**
      * Configures the required scopes applied to the {@link #getInviteUrl(Permission...)} and similar methods.
