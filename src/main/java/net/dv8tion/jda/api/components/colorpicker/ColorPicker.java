@@ -28,7 +28,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Component that lets users pick a color. Does not support alpha channel.
+ * Component that lets users pick a color. Does not support transparency.
  *
  * <p>Must be used inside {@link net.dv8tion.jda.api.components.label.Label Labels} only!
  *
@@ -96,7 +96,7 @@ public interface ColorPicker extends ICustomId, LabelChildComponent {
 
     /**
      * Creates a new instance with the provided default color.
-     * The Alpha channel will be stripped when sent.
+     * The transparency will be stripped when sent.
      *
      * @param  defaultColor
      *         The new default color, can be {@code null}
@@ -112,7 +112,7 @@ public interface ColorPicker extends ICustomId, LabelChildComponent {
 
     /**
      * Creates a new instance with the provided default color.
-     * The Alpha channel will be stripped when sent.
+     * The transparency will be stripped when sent.
      *
      * @param  defaultColor
      *         The new default color, can be {@code null}
