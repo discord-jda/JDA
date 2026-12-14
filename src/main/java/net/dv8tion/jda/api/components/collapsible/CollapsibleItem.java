@@ -31,7 +31,14 @@ import javax.annotation.Nullable;
 
 /**
  * Item of a {@link Collapsible} hosting {@link CollapsibleItemChildComponent CollapsibleItemChildComponents} that can be hidden by the user.
- * It has a label, an optional description, and can be collapsed or expanded by default.
+ * It has a label, an optional description, and can be set to be expanded when the message is first displayed.
+ *
+ * <p>Each item can be expanded/collapsed independently, multiple can be open at the same time,
+ * and their state is local to the user's client.
+ *
+ * <p>The label and description do not support Markdown and may be truncated in some cases.
+ *
+ * <p>The item does not count toward the component limit, but the components contained inside do.
  */
 public interface CollapsibleItem {
     /** The maximum length a collapsible item's label can be. */
@@ -157,7 +164,7 @@ public interface CollapsibleItem {
      * @param  description
      *         The description, can be {@code null}
      * @param  expanded
-     *         Whether the item should be expanded <em>by default</em>
+     *         Whether the item should be expanded <em>by default</em>, {@code false} by default
      * @param  components
      *         The components forming this item, limitless
      *
@@ -200,7 +207,7 @@ public interface CollapsibleItem {
      * @param  description
      *         The description, can be {@code null}
      * @param  expanded
-     *         Whether the item should be expanded <em>by default</em>
+     *         Whether the item should be expanded <em>by default</em>, {@code false} by default
      * @param  component
      *         The first component forming this item
      * @param  components
@@ -262,7 +269,7 @@ public interface CollapsibleItem {
      * Creates a new collapsible with the provided <em>default</em> expanded status.
      *
      * @param  expanded
-     *         Whether the new collapsible should be expanded by default
+     *         Whether the new collapsible should be expanded by default, {@code false} by default
      *
      * @return The new collapsible
      */

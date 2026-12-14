@@ -36,7 +36,10 @@ import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
- * Component hosting up to {@value #MAX_ITEMS} {@link CollapsibleItem} which can be opened or closed independently.
+ * Component hosting up to {@value #MAX_ITEMS} {@link CollapsibleItem}.
+ *
+ * <p>They can be placed in a {@link net.dv8tion.jda.api.entities.Message Message} or a {@link net.dv8tion.jda.api.components.container.Container Container},
+ * and cannot be nested.
  *
  * <p><b>Requirements:</b> {@linkplain MessageRequest#useComponentsV2() Components V2} needs to be enabled!
  *
