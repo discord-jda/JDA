@@ -22,6 +22,7 @@ import net.dv8tion.jda.api.components.overflowmenu.OverflowMenu;
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu;
 import net.dv8tion.jda.api.components.selections.StringSelectMenu;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -36,5 +37,6 @@ import javax.annotation.Nonnull;
 public interface ActionRowChildComponent extends Component {
     @Nonnull
     @Override
+    @CheckReturnValue
     ActionRowChildComponent withUniqueId(int uniqueId);
 }

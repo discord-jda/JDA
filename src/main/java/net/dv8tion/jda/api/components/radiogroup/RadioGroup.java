@@ -24,6 +24,7 @@ import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.*;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -43,6 +44,7 @@ public interface RadioGroup extends ICustomId, LabelChildComponent {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     RadioGroup withUniqueId(int uniqueId);
 
     @Nonnull

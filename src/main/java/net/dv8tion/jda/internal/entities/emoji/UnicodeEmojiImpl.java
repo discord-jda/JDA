@@ -58,7 +58,7 @@ public class UnicodeEmojiImpl implements UnicodeEmoji, EmojiUnion {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        return Objects.hashCode(name);
     }
 
     @Override

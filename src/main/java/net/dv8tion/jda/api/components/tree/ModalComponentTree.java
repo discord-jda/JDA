@@ -38,6 +38,7 @@ import javax.annotation.Nonnull;
 public interface ModalComponentTree extends ComponentTree<ModalTopLevelComponentUnion> {
     @Nonnull
     @Override
+    @CheckReturnValue
     ModalComponentTree replace(@Nonnull ComponentReplacer replacer);
 
     @Nonnull

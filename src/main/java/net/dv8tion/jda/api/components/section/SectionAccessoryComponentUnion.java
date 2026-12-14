@@ -23,6 +23,7 @@ import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenu;
 import net.dv8tion.jda.api.components.thumbnail.Thumbnail;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -103,5 +104,6 @@ public interface SectionAccessoryComponentUnion extends SectionAccessoryComponen
 
     @Nonnull
     @Override
+    @CheckReturnValue
     SectionAccessoryComponentUnion withUniqueId(int uniqueId);
 }

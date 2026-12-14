@@ -23,6 +23,7 @@ import net.dv8tion.jda.api.entities.channel.ChannelType;
 import net.dv8tion.jda.api.entities.channel.attribute.IPermissionContainer;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.entities.channel.concrete.VoiceChannel;
+import net.dv8tion.jda.api.entities.channel.unions.AudioChannelUnion;
 import net.dv8tion.jda.api.exceptions.DetachedEntityException;
 import net.dv8tion.jda.internal.entities.channel.concrete.detached.DetachedTextChannelImpl;
 import net.dv8tion.jda.internal.interactions.ChannelInteractionPermissions;
@@ -33,9 +34,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.EnumSet;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.*;
@@ -64,7 +63,7 @@ public class PermissionUtilTest extends IntegrationTest {
     @Mock
     private TextChannel textChannel;
 
-    @Mock
+    @Mock(extraInterfaces = {AudioChannelUnion.class})
     private VoiceChannel voiceChannel;
 
     @Mock
@@ -185,6 +184,35 @@ public class PermissionUtilTest extends IntegrationTest {
         assertThat(ALL_PERMISSIONS)
                 .allSatisfy(permission -> assertThat(PermissionUtil.checkPermission(textChannel, member, permission))
                         .isEqualTo(permission == Permission.VIEW_CHANNEL));
+    }
+
+    @Test
+    void testMemberHasImplicitPermissionsRulesWhileConnectedToVC() {
+        // denies permissions in voice channel, except VOICE_SET_STATUS when connected to it
+        when(publicRole.getPermissionsRaw())
+                .thenReturn(Permission.getRaw(Permission.VIEW_CHANNEL, Permission.VOICE_SET_STATUS));
+        when(publicRoleOverride.getDeniedRaw()).thenReturn(Permission.VOICE_CONNECT.getRawValue());
+
+        GuildVoiceState voiceState = mock(GuildVoiceState.class);
+        when(voiceState.getChannel()).thenReturn((AudioChannelUnion) voiceChannel);
+        when(member.getVoiceState()).thenReturn(voiceState);
+
+        Set<Permission> allButImplicitlyGiven = EnumSet.copyOf(ALL_PERMISSIONS);
+        allButImplicitlyGiven.remove(Permission.VOICE_SET_STATUS);
+
+        assertThat(PermissionUtil.getEffectivePermission(voiceChannel, member))
+                .isEqualTo(Permission.VOICE_SET_STATUS.getRawValue());
+        // Check all permissions are denied except the implicit special rules
+        assertThat(allButImplicitlyGiven)
+                .allSatisfy(permission -> assertThat(PermissionUtil.checkPermission(voiceChannel, member, permission))
+                        .isFalse());
+
+        // When disconnected, do not return VOICE_SET_STATUS
+        when(member.getVoiceState()).thenReturn(null);
+        assertThat(PermissionUtil.getEffectivePermission(voiceChannel, member)).isEqualTo(0L);
+        assertThat(ALL_PERMISSIONS)
+                .allSatisfy(permission -> assertThat(PermissionUtil.checkPermission(voiceChannel, member, permission))
+                        .isFalse());
     }
 
     @Test

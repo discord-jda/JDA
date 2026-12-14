@@ -22,7 +22,7 @@ import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenu;
 import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroup;
 import net.dv8tion.jda.api.components.section.Section;
-import net.dv8tion.jda.api.components.utils.ComponentIterator;
+import net.dv8tion.jda.api.components.section.SectionAccessoryComponentUnion;
 import net.dv8tion.jda.api.components.utils.ComponentPathIterator;
 import org.junit.jupiter.api.Test;
 
@@ -62,19 +62,27 @@ public class ComponentPathIteratorTests {
                         MENU_ACTION_ITEM -> {}
                 case ACTION_ROW -> {
                     ActionRow row = mock(ActionRow.class);
-                    ComponentIterator.createStream(Collections.singleton(row)).toList();
+                    when(row.getType()).thenReturn(type);
+                    ComponentPathIterator.createStream("root", Collections.singleton(row))
+                            .toList();
                     verify(row, times(1)).getComponents();
                 }
                 case SECTION -> {
                     Section section = mock(Section.class);
-                    ComponentIterator.createStream(Collections.singleton(section))
+                    when(section.getType()).thenReturn(type);
+
+                    SectionAccessoryComponentUnion accessory = mock(SectionAccessoryComponentUnion.class);
+                    when(section.getAccessory()).thenReturn(accessory);
+
+                    ComponentPathIterator.createStream("root", Collections.singleton(section))
                             .toList();
                     verify(section, times(1)).getContentComponents();
                     verify(section, times(1)).getAccessory();
                 }
                 case CONTAINER -> {
                     Container container = mock(Container.class);
-                    ComponentIterator.createStream(Collections.singleton(container))
+                    when(container.getType()).thenReturn(type);
+                    ComponentPathIterator.createStream("root", Collections.singleton(container))
                             .toList();
                     verify(container, times(1)).getComponents();
                 }
