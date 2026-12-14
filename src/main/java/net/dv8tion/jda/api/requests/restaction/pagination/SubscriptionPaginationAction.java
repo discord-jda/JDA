@@ -26,9 +26,10 @@ import javax.annotation.Nullable;
 
 /**
  * {@link PaginationAction PaginationAction} that paginates over {@link Subscription Subscriptions} for an SKU.
- * <br>This action allows retrieval of subscriptions for a specific SKU, optionally filtered by a user.
+ * <br>This action allows retrieval of subscriptions for a specific SKU, filtered by a user.
  *
  * <p>Use {@link #user(UserSnowflake)} to limit results to a specific user, or {@code null} to remove the filter.
+ * <br>Discord requires this filter for bots, it can only be omitted for queries using OAuth2.
  * <br>Results are ordered according to {@link PaginationOrder} and support typical pagination
  * parameters such as {@link #limit(int)} and {@link #cache(boolean)}.
  *

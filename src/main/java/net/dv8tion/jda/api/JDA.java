@@ -27,6 +27,7 @@ import net.dv8tion.jda.api.entities.emoji.ApplicationEmoji;
 import net.dv8tion.jda.api.entities.emoji.CustomEmoji;
 import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.entities.sticker.*;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.hooks.IEventManager;
 import net.dv8tion.jda.api.interactions.commands.Command;
@@ -43,7 +44,6 @@ import net.dv8tion.jda.api.requests.restaction.*;
 import net.dv8tion.jda.api.requests.restaction.pagination.EntitlementPaginationAction;
 import net.dv8tion.jda.api.requests.restaction.pagination.SubscriptionPaginationAction;
 import net.dv8tion.jda.api.sharding.ShardManager;
-import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.utils.MiscUtil;
 import net.dv8tion.jda.api.utils.Once;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
@@ -2031,11 +2031,13 @@ public interface JDA extends IGuildChannelContainer<Channel> {
 
     /**
      * Retrieves a List of {@link Subscription} by SKU id
+     * <br>Bots have to filter by user using {@link SubscriptionPaginationAction#user(UserSnowflake)}.
      *
      * @param skuId
      *        The SKU id of the List
      *
-     * @throws IllegalArgumentException if null is provided
+     * @throws IllegalArgumentException
+     *         If null is provided
      *
      * @return {@link SubscriptionPaginationAction}
      */
@@ -2051,7 +2053,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      * @param subscriptionId
      *        The String id of the subscription to retrieve
      *
-     * @throws IllegalArgumentException if null or and invalid snowflake is provided
+     * @throws IllegalArgumentException
+     *         If null or an invalid snowflake is provided
      *
      * @return {@link RestAction} - Type: {@link Subscription}
      *         <br> The Subscription with the provided id
@@ -2071,7 +2074,8 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      * @param subscriptionId
      *        The id of the subscription to retrieve
      *
-     * @throws IllegalArgumentException if null is provided
+     * @throws IllegalArgumentException
+     *         If null is provided
      *
      * @return {@link RestAction} - Type: {@link Subscription}
      *         <br> The Subscription with the provided id

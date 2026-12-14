@@ -48,6 +48,8 @@ import net.dv8tion.jda.api.entities.guild.SecurityIncidentDetections;
 import net.dv8tion.jda.api.entities.messages.MessagePoll;
 import net.dv8tion.jda.api.entities.messages.MessageSnapshot;
 import net.dv8tion.jda.api.entities.sticker.*;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
+import net.dv8tion.jda.api.entities.subscription.SubscriptionStatus;
 import net.dv8tion.jda.api.entities.templates.Template;
 import net.dv8tion.jda.api.entities.templates.TemplateChannel;
 import net.dv8tion.jda.api.entities.templates.TemplateGuild;
@@ -60,8 +62,6 @@ import net.dv8tion.jda.api.exceptions.ParsingException;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import net.dv8tion.jda.api.interactions.IntegrationOwners;
 import net.dv8tion.jda.api.interactions.IntegrationType;
-import net.dv8tion.jda.api.entities.subscription.Subscription;
-import net.dv8tion.jda.api.entities.subscription.SubscriptionStatus;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import net.dv8tion.jda.api.utils.cache.CacheView;
 import net.dv8tion.jda.api.utils.data.DataArray;
@@ -2812,13 +2812,12 @@ public class EntityBuilder extends AbstractEntityBuilder {
     public Subscription createSubscription(DataObject object) {
         DataArray skuIDs = object.getArray("sku_ids");
         DataArray entitlementsIDs = object.getArray("entitlement_ids");
-        DataArray renewalSkuIDs = object.optArray("renewal_sku_ids").orElse(null);
         OffsetDateTime canceledAt = object.getOffsetDateTime("canceled_at", null);
 
         List<Long> mappedSkuIds = mapToLongList(skuIDs);
         List<Long> mappedEntitlementsIds = mapToLongList(entitlementsIDs);
         List<Long> mappedRenewalSkuIds =
-                Optional.ofNullable(renewalSkuIDs).map(this::mapToLongList).orElse(new ArrayList<>());
+                object.optArray("renewal_sku_ids").map(this::mapToLongList).orElse(Collections.emptyList());
 
         return new SubscriptionImpl(
                 object.getUnsignedLong("id"),
@@ -2832,7 +2831,7 @@ public class EntityBuilder extends AbstractEntityBuilder {
                 SubscriptionStatus.fromId(object.getInt("status")));
     }
 
-    public List<Long> mapToLongList(DataArray dataArray) {
+    private List<Long> mapToLongList(DataArray dataArray) {
         return IntStream.range(0, dataArray.length())
                 .mapToObj(dataArray::getLong)
                 .collect(Collectors.toList());

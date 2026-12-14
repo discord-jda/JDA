@@ -12,7 +12,6 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
 
 package net.dv8tion.jda.api.entities.subscription;
@@ -59,6 +58,11 @@ public enum SubscriptionStatus {
         return UNKNOWN;
     }
 
+    /**
+     * The id Discord uses for this status.
+     *
+     * @return The id of this status, or {@code -1} for {@link #UNKNOWN}
+     */
     public int getId() {
         return value;
     }

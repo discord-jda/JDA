@@ -35,6 +35,7 @@ import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.entities.sticker.StickerPack;
 import net.dv8tion.jda.api.entities.sticker.StickerSnowflake;
 import net.dv8tion.jda.api.entities.sticker.StickerUnion;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.events.GatewayPingEvent;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.StatusChangeEvent;
@@ -55,7 +56,6 @@ import net.dv8tion.jda.api.requests.restaction.*;
 import net.dv8tion.jda.api.requests.restaction.pagination.EntitlementPaginationAction;
 import net.dv8tion.jda.api.requests.restaction.pagination.SubscriptionPaginationAction;
 import net.dv8tion.jda.api.sharding.ShardManager;
-import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.utils.*;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import net.dv8tion.jda.api.utils.cache.CacheView;
@@ -1171,7 +1171,7 @@ public class JDAImpl implements JDA {
 
     @Nonnull
     @Override
-    public RestAction<Entitlement> retrieveEntitlementById(@Nonnull long entitlementId) {
+    public RestAction<Entitlement> retrieveEntitlementById(long entitlementId) {
         return new RestActionImpl<>(
                 this,
                 Route.Applications.GET_ENTITLEMENT.compile(
@@ -1187,13 +1187,12 @@ public class JDAImpl implements JDA {
 
     @Nonnull
     @Override
-    public RestAction<Subscription> retrieveSubscriptionBySkuId(
-            @Nonnull SkuSnowflake skuId, long subscriptionId) {
+    public RestAction<Subscription> retrieveSubscriptionBySkuId(@Nonnull SkuSnowflake skuId, long subscriptionId) {
         Checks.notNull(skuId, "SKU id");
         return new RestActionImpl<>(
                 this,
-                Route.Sku.GET_SUBSCRIPTION.compile(
-                        skuId.getId(), Long.toUnsignedString(subscriptionId)));
+                Route.Sku.GET_SUBSCRIPTION.compile(skuId.getId(), Long.toUnsignedString(subscriptionId)),
+                (response, request) -> getEntityBuilder().createSubscription(response.getObject()));
     }
 
     @Nonnull

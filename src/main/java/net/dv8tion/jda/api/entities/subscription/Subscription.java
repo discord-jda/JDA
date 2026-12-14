@@ -12,7 +12,6 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
 
 package net.dv8tion.jda.api.entities.subscription;
@@ -38,7 +37,6 @@ public interface Subscription extends ISnowflake {
      *
      * @return The ID for the user who subscribed
      */
-    @Nonnull
     long getSubscriberIdLong();
 
     /**
@@ -57,6 +55,7 @@ public interface Subscription extends ISnowflake {
      * @return The list of sku id's related to this Subscription
      */
     @Nonnull
+    @Unmodifiable
     List<Long> getSkuIdsLong();
 
     /**
@@ -65,6 +64,7 @@ public interface Subscription extends ISnowflake {
      * @return The list sku id's related to this Subscription
      */
     @Nonnull
+    @Unmodifiable
     default List<String> getSkuIds() {
         return getSkuIdsLong().stream().map(Long::toUnsignedString).collect(Helpers.toUnmodifiableList());
     }
@@ -72,7 +72,7 @@ public interface Subscription extends ISnowflake {
     /**
      * The entitlements id's granted for this Subscription
      *
-     * @return The sku id's granted for this Subscription
+     * @return The entitlements id's granted for this Subscription
      */
     @Nonnull
     @Unmodifiable
@@ -90,20 +90,20 @@ public interface Subscription extends ISnowflake {
     }
 
     /**
-     * List of SKUs the user will be subsribed to on renewal
+     * List of SKUs the user will be subscribed to on renewal
      *
-     * @return The renewal sku IDs
+     * @return The renewal sku IDs, or an empty list if Discord provides none
      */
-    @Nullable
+    @Nonnull
     @Unmodifiable
     List<Long> getRenewalSkuIdsLong();
 
     /**
-     * List of SKUs the user will be subsribed to on renewal
+     * List of SKUs the user will be subscribed to on renewal
      *
-     * @return The renewal sku IDs
+     * @return The renewal sku IDs, or an empty list if Discord provides none
      */
-    @Nullable
+    @Nonnull
     @Unmodifiable
     default List<String> getRenewalSkuIds() {
         return getRenewalSkuIdsLong().stream().map(Long::toUnsignedString).collect(Helpers.toUnmodifiableList());

@@ -43,7 +43,7 @@ public class SubscriptionImpl implements Subscription {
             long subscriberId,
             @Nonnull List<Long> skuIDs,
             @Nonnull List<Long> entitlementIDs,
-            @Nullable List<Long> renewalSkuIDs,
+            @Nonnull List<Long> renewalSkuIDs,
             @Nonnull OffsetDateTime currentPeriodStart,
             @Nonnull OffsetDateTime currentPeriodEnd,
             @Nullable OffsetDateTime canceledAt,
@@ -61,13 +61,12 @@ public class SubscriptionImpl implements Subscription {
     }
 
     @Override
-    @Nonnull
     public long getIdLong() {
         return id;
     }
 
     @Override
-    public @Nonnull long getSubscriberIdLong() {
+    public long getSubscriberIdLong() {
         return subscriberId;
     }
 
@@ -82,7 +81,7 @@ public class SubscriptionImpl implements Subscription {
     }
 
     @Override
-    public @Nullable List<Long> getRenewalSkuIdsLong() {
+    public @Nonnull List<Long> getRenewalSkuIdsLong() {
         return renewalSkuIDs;
     }
 
