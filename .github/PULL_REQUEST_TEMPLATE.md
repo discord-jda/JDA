@@ -13,7 +13,7 @@
 
 <!-- Replace "NaN" with an issue number if this is a response to an issue -->
 
-Closes Issue: NaN
+Closes: NaN
 
 ## Description
 
