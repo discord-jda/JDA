@@ -16,6 +16,7 @@
 
 package net.dv8tion.jda.api.components;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -28,5 +29,6 @@ import javax.annotation.Nonnull;
 public interface ModalTopLevelComponent extends Component {
     @Nonnull
     @Override
+    @CheckReturnValue
     ModalTopLevelComponent withUniqueId(int uniqueId);
 }

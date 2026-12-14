@@ -35,14 +35,15 @@ public interface ISoundboardSoundChannel extends AudioChannel {
     /**
      * Sends this sound to this audio channel.
      * <br>The bot must be connected to the voice channel to use this method,
-     * as well as be {@linkplain GuildVoiceState#isMuted() unmuted} and {@linkplain GuildVoiceState#isDeafened() undefeaned}.
+     * as well as not be {@linkplain GuildVoiceState#isGuildMuted() guild-muted},
+     * not {@linkplain GuildVoiceState#isDeafened() defeaned} and not {@linkplain GuildVoiceState#isSuppressed() suppressed}.
      *
      * <p>The returned {@link RestAction} can encounter the following {@link ErrorResponse ErrorResponses}:
      * <ul>
      *     <li>{@link ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
      *     <br>The sound cannot be sent due to a permission discrepancy</li>
      *     <li>{@link ErrorResponse#CANNOT_SEND_VOICE_EFFECT CANNOT_SEND_VOICE_EFFECT}
-     *     <br>The sound cannot be sent as the bot is either muted, deafened or suppressed</li>
+     *     <br>The sound cannot be sent as the bot is either guild-muted, deafened or suppressed</li>
      *     <li>{@link ErrorResponse#UNKNOWN_SOUND UNKNOWN_SOUND}
      *     <br>The sound was deleted/does not exist</li>
      * </ul>
@@ -63,7 +64,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened, guild-muted or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
@@ -77,14 +78,15 @@ public interface ISoundboardSoundChannel extends AudioChannel {
     /**
      * Sends this sound to this audio channel.
      * <br>The bot must be connected to the voice channel to use this method,
-     * as well as be {@linkplain GuildVoiceState#isMuted() unmuted} and {@linkplain GuildVoiceState#isDeafened() undefeaned}.
+     * as well as not be {@linkplain GuildVoiceState#isGuildMuted() guild-muted},
+     * not {@linkplain GuildVoiceState#isDeafened() defeaned} and not {@linkplain GuildVoiceState#isSuppressed() suppressed}.
      *
      * <p>The returned {@link RestAction} can encounter the following {@link ErrorResponse ErrorResponses}:
      * <ul>
      *     <li>{@link ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
      *     <br>The sound cannot be sent due to a permission discrepancy</li>
      *     <li>{@link ErrorResponse#CANNOT_SEND_VOICE_EFFECT CANNOT_SEND_VOICE_EFFECT}
-     *     <br>The sound cannot be sent as the bot is either muted, deafened or suppressed</li>
+     *     <br>The sound cannot be sent as the bot is either guild-muted, deafened or suppressed</li>
      *     <li>{@link ErrorResponse#UNKNOWN_SOUND UNKNOWN_SOUND}
      *     <br>The sound was deleted/does not exist</li>
      * </ul>
@@ -105,7 +107,7 @@ public interface ISoundboardSoundChannel extends AudioChannel {
      * @throws IllegalStateException
      *         <ul>
      *             <li>If the bot is not connected to this channel</li>
-     *             <li>If the bot is deafened, muted or suppressed in this channel's guild</li>
+     *             <li>If the bot is deafened, guild-muted or suppressed in this channel's guild</li>
      *         </ul>
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}

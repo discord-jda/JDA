@@ -19,6 +19,7 @@ package net.dv8tion.jda.api.components.section;
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -30,5 +31,6 @@ import javax.annotation.Nonnull;
 public interface SectionContentComponent extends Component {
     @Nonnull
     @Override
+    @CheckReturnValue
     SectionContentComponent withUniqueId(int uniqueId);
 }

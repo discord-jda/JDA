@@ -16,6 +16,7 @@
 
 package net.dv8tion.jda.api.components;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -34,5 +35,6 @@ public interface UnknownComponent extends Component {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     UnknownComponent withUniqueId(int uniqueId);
 }

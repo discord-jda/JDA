@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.label.LabelChildComponent;
 import net.dv8tion.jda.internal.components.textinput.TextInputImpl;
 import net.dv8tion.jda.internal.utils.Checks;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -117,6 +118,7 @@ public interface TextInput extends ICustomId, LabelChildComponent {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     TextInput withUniqueId(int uniqueId);
 
     @Nonnull
