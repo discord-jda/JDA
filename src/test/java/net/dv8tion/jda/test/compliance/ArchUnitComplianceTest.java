@@ -258,10 +258,10 @@ public class ArchUnitComplianceTest {
 
                     events.add(SimpleConditionEvent.violated(
                             method,
-                            "%s: Inconsistent @CheckReturnValue status:\n\t- [base]: %s\n%s"
+                            "Inconsistent @CheckReturnValue status compared to base method: %s\n\t- %s: [base]\n%s"
                                     .formatted(
-                                            formatCRVStatus(baseHasAnnotation, baseHasAnnotation),
                                             formatMethod(method),
+                                            formatCRVStatus(baseHasAnnotation, baseHasAnnotation),
                                             overrideDetails)));
                 }
             }
