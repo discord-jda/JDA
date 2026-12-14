@@ -22,6 +22,7 @@ import net.dv8tion.jda.api.components.replacer.IReplaceable;
 import net.dv8tion.jda.api.components.tree.ComponentTree;
 import net.dv8tion.jda.api.interactions.components.ComponentInteraction;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -50,5 +51,6 @@ public interface ICustomId extends Component {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     ICustomId withUniqueId(int uniqueId);
 }

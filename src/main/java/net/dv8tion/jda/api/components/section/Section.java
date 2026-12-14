@@ -135,6 +135,7 @@ public interface Section
 
     @Nonnull
     @Override
+    @CheckReturnValue
     Section replace(@Nonnull ComponentReplacer replacer);
 
     @Nonnull

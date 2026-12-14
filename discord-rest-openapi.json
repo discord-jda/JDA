@@ -70,7 +70,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ApplicationFormPartial"
+                "$ref": "#/components/schemas/ApplicationUpdateFormPartial"
               }
             }
           },
@@ -178,7 +178,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ApplicationFormPartial"
+                "$ref": "#/components/schemas/ApplicationUpdateFormPartial"
               }
             }
           },
@@ -2782,6 +2782,9 @@
         "security": [
           {
             "BotToken": []
+          },
+          {
+            "OAuth2": []
           }
         ]
       },
@@ -3849,6 +3852,158 @@
         ]
       }
     },
+    "/channels/{channel_id}/permissions/member/{user_id}": {
+      "parameters": [
+        {
+          "name": "channel_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the channel",
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the member",
+          "required": true
+        }
+      ],
+      "get": {
+        "description": "Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites.",
+        "operationId": "get_channel_member_permissions",
+        "parameters": [
+          {
+            "name": "implicit",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Whether to apply implicit-permission computations. Defaults to true; pass false for the raw explicit permissions."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response for get_channel_member_permissions",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
+    "/channels/{channel_id}/permissions/role/{role_id}": {
+      "parameters": [
+        {
+          "name": "channel_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the channel",
+          "required": true
+        },
+        {
+          "name": "role_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the role",
+          "required": true
+        }
+      ],
+      "get": {
+        "description": "Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.",
+        "operationId": "get_channel_role_permissions",
+        "parameters": [
+          {
+            "name": "implicit",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Whether to apply implicit-permission computations. Defaults to true. Pass false for the raw explicit permissions."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response for get_channel_role_permissions",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
     "/channels/{channel_id}/permissions/{overwrite_id}": {
       "parameters": [
         {
@@ -4155,6 +4310,7 @@
             "maximum": 10,
             "format": "int32"
           },
+          "description": "The ID of the answer",
           "required": true
         }
       ],
@@ -6613,26 +6769,6 @@
               }
             }
           },
-          "204": {
-            "description": "204 response for bulk_ban_users_from_guild",
-            "headers": {
-              "X-RateLimit-Limit": {
-                "$ref": "#/components/headers/X-RateLimit-Limit"
-              },
-              "X-RateLimit-Remaining": {
-                "$ref": "#/components/headers/X-RateLimit-Remaining"
-              },
-              "X-RateLimit-Reset": {
-                "$ref": "#/components/headers/X-RateLimit-Reset"
-              },
-              "X-RateLimit-Reset-After": {
-                "$ref": "#/components/headers/X-RateLimit-Reset-After"
-              },
-              "X-RateLimit-Bucket": {
-                "$ref": "#/components/headers/X-RateLimit-Bucket"
-              }
-            }
-          },
           "429": {
             "$ref": "#/components/responses/ClientRatelimitedResponse"
           },
@@ -7194,6 +7330,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the guild",
           "required": true
         }
       ],
@@ -7480,8 +7617,7 @@
             "name": "after",
             "in": "query",
             "schema": {
-              "type": "integer",
-              "minimum": 0
+              "$ref": "#/components/schemas/SnowflakeType"
             }
           }
         ],
@@ -7568,7 +7704,7 @@
                       "string",
                       "null"
                     ],
-                    "maxLength": 190
+                    "maxLength": 300
                   },
                   "banner": {
                     "type": [
@@ -8145,7 +8281,8 @@
             "schema": {
               "type": "string",
               "maxLength": 1024
-            }
+            },
+            "description": "Text to search for. Matches messages containing these words within slop positions of each other."
           },
           {
             "name": "slop",
@@ -8154,7 +8291,8 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 100
-            }
+            },
+            "description": "How many positions apart or out of order the words in content can be and still match. 0 matches the exact phrase; higher values, up to 100, match words further apart."
           },
           {
             "name": "author_id",
@@ -8435,6 +8573,9 @@
         "security": [
           {
             "BotToken": []
+          },
+          {
+            "OAuth2": []
           }
         ]
       }
@@ -8604,6 +8745,138 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GuildOnboardingResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
+    "/guilds/{guild_id}/permissions/member/{user_id}": {
+      "parameters": [
+        {
+          "name": "guild_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the guild",
+          "required": true
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the member",
+          "required": true
+        }
+      ],
+      "get": {
+        "description": "Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's",
+        "operationId": "get_guild_member_permissions",
+        "responses": {
+          "200": {
+            "description": "200 response for get_guild_member_permissions",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
+    "/guilds/{guild_id}/permissions/role/{role_id}": {
+      "parameters": [
+        {
+          "name": "guild_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the guild",
+          "required": true
+        },
+        {
+          "name": "role_id",
+          "in": "path",
+          "schema": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "description": "The ID of the role",
+          "required": true
+        }
+      ],
+      "get": {
+        "description": "Returns the permissions a role grants at the guild level, combining the role's own permissions with @everyone's.",
+        "operationId": "get_guild_role_permissions",
+        "responses": {
+          "200": {
+            "description": "200 response for get_guild_role_permissions",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionsResponse"
                 }
               }
             }
@@ -8909,7 +9182,8 @@
                   "$ref": "#/components/schemas/GuildJoinRequestApplicationStatus"
                 }
               ]
-            }
+            },
+            "description": "Filter by application status. Defaults to SUBMITTED if omitted"
           },
           {
             "name": "limit",
@@ -8918,7 +9192,8 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 100
-            }
+            },
+            "description": "Maximum number of join requests to return"
           },
           {
             "name": "before",
@@ -9805,6 +10080,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the guild",
           "required": true
         },
         {
@@ -9813,6 +10089,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the scheduled event",
           "required": true
         }
       ],
@@ -9879,6 +10156,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the guild",
           "required": true
         },
         {
@@ -9887,6 +10165,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the scheduled event",
           "required": true
         },
         {
@@ -9895,6 +10174,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the event exception",
           "required": true
         }
       ],
@@ -10017,7 +10297,8 @@
             "in": "query",
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Include guild member data if it exists"
           },
           {
             "name": "limit",
@@ -10026,21 +10307,24 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 100
-            }
+            },
+            "description": "Number of users to return (up to maximum 100)"
           },
           {
             "name": "before",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "Consider only users before given user id"
           },
           {
             "name": "after",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "Consider only users after given user id"
           }
         ],
         "responses": {
@@ -10099,6 +10383,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the guild",
           "required": true
         },
         {
@@ -10107,6 +10392,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the scheduled event",
           "required": true
         }
       ],
@@ -10123,7 +10409,8 @@
                 "$ref": "#/components/schemas/SnowflakeType"
               },
               "maxItems": 10
-            }
+            },
+            "description": "List of scheduled event exception ids to get user counts for"
           }
         ],
         "responses": {
@@ -10176,6 +10463,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the guild",
           "required": true
         },
         {
@@ -10184,6 +10472,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the scheduled event",
           "required": true
         },
         {
@@ -10192,6 +10481,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the event exception",
           "required": true
         }
       ],
@@ -10204,7 +10494,8 @@
             "in": "query",
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Include guild member data if it exists"
           },
           {
             "name": "limit",
@@ -10213,21 +10504,24 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 100
-            }
+            },
+            "description": "Number of users to return (up to maximum 100)"
           },
           {
             "name": "before",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "Consider only users before given user id"
           },
           {
             "name": "after",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "Consider only users after given user id"
           }
         ],
         "responses": {
@@ -12111,6 +12405,20 @@
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
             }
+          },
+          {
+            "name": "target_channel_id",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SnowflakeType"
+            }
+          },
+          {
+            "name": "target_message_id",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SnowflakeType"
+            }
           }
         ],
         "responses": {
@@ -12334,6 +12642,154 @@
         ]
       }
     },
+    "/invites/{code}/target-users/bulk-add": {
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "maxLength": 152133
+          },
+          "required": true
+        }
+      ],
+      "post": {
+        "description": "Add multiple target users to an existing invite.",
+        "operationId": "bulk_add_invite_target_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_ids": {
+                    "type": "array",
+                    "description": "The IDs of the users to target.",
+                    "items": {
+                      "$ref": "#/components/schemas/SnowflakeType"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000
+                  }
+                },
+                "required": [
+                  "user_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "204 response for bulk_add_invite_target_users",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
+    "/invites/{code}/target-users/bulk-delete": {
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "maxLength": 152133
+          },
+          "required": true
+        }
+      ],
+      "post": {
+        "description": "Remove multiple target users from an existing invite.",
+        "operationId": "bulk_remove_invite_target_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_ids": {
+                    "type": "array",
+                    "description": "The IDs of the users to stop targeting.",
+                    "items": {
+                      "$ref": "#/components/schemas/SnowflakeType"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1000
+                  }
+                },
+                "required": [
+                  "user_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "204 response for bulk_remove_invite_target_users",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
     "/invites/{code}/target-users/job-status": {
       "parameters": [
         {
@@ -12374,6 +12830,122 @@
                 "schema": {
                   "$ref": "#/components/schemas/TargetUsersJobStatusResponse"
                 }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      }
+    },
+    "/invites/{code}/target-users/{user_id}": {
+      "put": {
+        "description": "Add a target user to an existing invite.",
+        "operationId": "add_invite_target_user",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "maxLength": 152133
+            },
+            "required": true
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/SnowflakeType"
+            },
+            "description": "The ID of the user to target",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204 response for add_invite_target_user",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ClientRatelimitedResponse"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ClientErrorResponse"
+          }
+        },
+        "security": [
+          {
+            "BotToken": []
+          }
+        ]
+      },
+      "delete": {
+        "description": "Remove a target user from an existing invite.",
+        "operationId": "remove_invite_target_user",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "maxLength": 152133
+            },
+            "required": true
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/SnowflakeType"
+            },
+            "description": "The ID of the user to stop targeting",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204 response for remove_invite_target_user",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "X-RateLimit-Reset-After": {
+                "$ref": "#/components/headers/X-RateLimit-Reset-After"
+              },
+              "X-RateLimit-Bucket": {
+                "$ref": "#/components/headers/X-RateLimit-Bucket"
               }
             }
           },
@@ -12447,6 +13019,14 @@
                         ]
                       }
                     ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 },
                 "required": [
@@ -12559,6 +13139,14 @@
                     ],
                     "maxLength": 512,
                     "format": "uri"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 }
               }
@@ -12757,6 +13345,14 @@
                     ],
                     "maxLength": 512,
                     "format": "uri"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 }
               }
@@ -13124,6 +13720,14 @@
                         ]
                       }
                     ]
+                  },
+                  "additional_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 80
                   }
                 }
               }
@@ -13421,6 +14025,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the lobby the message is in",
           "required": true
         },
         {
@@ -13429,6 +14034,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the message to update",
           "required": true
         }
       ],
@@ -13740,6 +14346,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the first user in the DM",
           "required": true
         },
         {
@@ -13748,6 +14355,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the second user in the DM",
           "required": true
         },
         {
@@ -13756,6 +14364,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "The ID of the message to update",
           "required": true
         }
       ],
@@ -13856,6 +14465,7 @@
                   },
                   "external_auth_token": {
                     "type": "string",
+                    "minLength": 1,
                     "maxLength": 10240
                   },
                   "external_auth_type": {
@@ -13919,6 +14529,7 @@
                 "properties": {
                   "external_user_id": {
                     "type": "string",
+                    "minLength": 1,
                     "maxLength": 1024
                   }
                 },
@@ -13986,6 +14597,7 @@
                   },
                   "external_auth_token": {
                     "type": "string",
+                    "minLength": 1,
                     "maxLength": 10240
                   },
                   "external_auth_type": {
@@ -14136,6 +14748,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "ID of SKU",
           "required": true
         }
       ],
@@ -14148,14 +14761,16 @@
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "List subscriptions before this ID"
           },
           {
             "name": "after",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "List subscriptions after this ID"
           },
           {
             "name": "limit",
@@ -14164,14 +14779,16 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 100
-            }
+            },
+            "description": "Number of results to return (1-100)"
           },
           {
             "name": "user_id",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "User ID for which to return subscriptions. Required except for OAuth queries."
           }
         ],
         "responses": {
@@ -14265,6 +14882,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "ID of SKU",
           "required": true
         },
         {
@@ -14273,6 +14891,7 @@
           "schema": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "description": "ID of the subscription",
           "required": true
         }
       ],
@@ -14285,7 +14904,8 @@
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/SnowflakeType"
-            }
+            },
+            "description": "User ID for which to return the subscription. Required except for OAuth queries."
           }
         ],
         "responses": {
@@ -15353,6 +15973,15 @@
               "minimum": 1,
               "maximum": 200
             }
+          },
+          {
+            "name": "shard",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Return the guilds contained within the specified shard. Required for applications that are sharded. Valid values are 0 to session_start_limit.max_concurrency - 1. Not the same as Gateway shard ids."
           },
           {
             "name": "with_counts",
@@ -17540,6 +18169,19 @@
               "boolean",
               "null"
             ]
+          },
+          "file_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16
+            },
+            "maxItems": 10,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -17595,6 +18237,14 @@
           },
           "required": {
             "type": "boolean"
+          },
+          "file_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "uniqueItems": true
           }
         },
         "required": [
@@ -20018,216 +20668,6 @@
         ],
         "format": "int32"
       },
-      "ApplicationFormPartial": {
-        "type": "object",
-        "properties": {
-          "description": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "default": {
-                "type": "string",
-                "maxLength": 400
-              },
-              "localizations": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "additionalProperties": {
-                  "type": "string",
-                  "maxLength": 400
-                }
-              }
-            },
-            "required": [
-              "default"
-            ]
-          },
-          "icon": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "contentEncoding": "base64"
-          },
-          "cover_image": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "contentEncoding": "base64"
-          },
-          "team_id": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/SnowflakeType"
-              }
-            ]
-          },
-          "flags": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "interactions_endpoint_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 2048,
-            "format": "uri"
-          },
-          "explicit_content_filter": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/ApplicationExplicitContentFilterTypes"
-              }
-            ]
-          },
-          "max_participants": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": -1,
-            "format": "int32"
-          },
-          "type": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/ApplicationTypes"
-              }
-            ]
-          },
-          "tags": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "string",
-              "maxLength": 20
-            },
-            "maxItems": 5,
-            "uniqueItems": true
-          },
-          "custom_install_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 2048,
-            "format": "uri"
-          },
-          "install_params": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/ApplicationOAuth2InstallParams"
-              }
-            ]
-          },
-          "role_connections_verification_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 2048,
-            "format": "uri"
-          },
-          "integration_types_config": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "additionalProperties": {
-              "oneOf": [
-                {
-                  "type": "null"
-                },
-                {
-                  "$ref": "#/components/schemas/ApplicationIntegrationTypeConfiguration"
-                }
-              ]
-            },
-            "minProperties": 1,
-            "maxProperties": 2
-          },
-          "event_webhooks_status": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "integer",
-                "enum": [
-                  1,
-                  2
-                ],
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/ApplicationEventWebhooksStatus"
-                  }
-                ],
-                "format": "int32"
-              }
-            ]
-          },
-          "event_webhooks_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Event webhooks URL for the app to receive webhook events",
-            "maxLength": 2048,
-            "format": "uri"
-          },
-          "event_webhooks_types": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "string",
-              "enum": [
-                "APPLICATION_AUTHORIZED",
-                "APPLICATION_DEAUTHORIZED",
-                "ENTITLEMENT_CREATE",
-                "ENTITLEMENT_DELETE",
-                "ENTITLEMENT_UPDATE",
-                "GAME_DIRECT_MESSAGE_CREATE",
-                "GAME_DIRECT_MESSAGE_DELETE",
-                "GAME_DIRECT_MESSAGE_UPDATE",
-                "LOBBY_MESSAGE_CREATE",
-                "LOBBY_MESSAGE_DELETE",
-                "LOBBY_MESSAGE_UPDATE",
-                "QUEST_USER_ENROLLMENT"
-              ],
-              "allOf": [
-                {
-                  "$ref": "#/components/schemas/ActionTypes"
-                }
-              ]
-            },
-            "uniqueItems": true
-          }
-        }
-      },
       "ApplicationIdentityProviderAuthType": {
         "type": "string",
         "oneOf": [
@@ -20469,11 +20909,24 @@
           "primary_sku_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flags_new": {
+            "type": "string"
+          },
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           },
           "slug": {
             "type": "string"
+          },
+          "conjure_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "vibegrations_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
           },
           "guild_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -20514,13 +20967,6 @@
           "verify_key": {
             "type": "string"
           },
-          "flags": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "flags_new": {
-            "type": "string"
-          },
           "max_participants": {
             "type": [
               "integer",
@@ -20542,9 +20988,9 @@
           "icon",
           "description",
           "type",
-          "verify_key",
           "flags",
-          "flags_new"
+          "flags_new",
+          "verify_key"
         ]
       },
       "ApplicationRoleConnectionsMetadataItemRequest": {
@@ -20656,6 +21102,216 @@
           }
         ],
         "format": "int32"
+      },
+      "ApplicationUpdateFormPartial": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "default": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "localizations": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              }
+            },
+            "required": [
+              "default"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "contentEncoding": "base64"
+          },
+          "cover_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "contentEncoding": "base64"
+          },
+          "team_id": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SnowflakeType"
+              }
+            ]
+          },
+          "flags": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "interactions_endpoint_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "explicit_content_filter": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ApplicationExplicitContentFilterTypes"
+              }
+            ]
+          },
+          "max_participants": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": -1,
+            "format": "int32"
+          },
+          "type": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ApplicationTypes"
+              }
+            ]
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "custom_install_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "install_params": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ApplicationOAuth2InstallParams"
+              }
+            ]
+          },
+          "role_connections_verification_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "integration_types_config": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/components/schemas/ApplicationIntegrationTypeConfiguration"
+                }
+              ]
+            },
+            "minProperties": 1,
+            "maxProperties": 2
+          },
+          "event_webhooks_status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ],
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApplicationEventWebhooksStatus"
+                  }
+                ],
+                "format": "int32"
+              }
+            ]
+          },
+          "event_webhooks_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Event webhooks URL for the app to receive webhook events",
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "event_webhooks_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "APPLICATION_AUTHORIZED",
+                "APPLICATION_DEAUTHORIZED",
+                "ENTITLEMENT_CREATE",
+                "ENTITLEMENT_DELETE",
+                "ENTITLEMENT_UPDATE",
+                "GAME_DIRECT_MESSAGE_CREATE",
+                "GAME_DIRECT_MESSAGE_DELETE",
+                "GAME_DIRECT_MESSAGE_UPDATE",
+                "LOBBY_MESSAGE_CREATE",
+                "LOBBY_MESSAGE_DELETE",
+                "LOBBY_MESSAGE_UPDATE",
+                "QUEST_USER_ENROLLMENT"
+              ],
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/ActionTypes"
+                }
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
       },
       "ApplicationUserRoleConnectionResponse": {
         "type": "object",
@@ -20793,6 +21449,11 @@
             "const": 15
           },
           {
+            "title": "CHANNEL_POSITION_UPDATE",
+            "description": "Channels were reordered",
+            "const": 16
+          },
+          {
             "title": "MEMBER_KICK",
             "const": 20
           },
@@ -20839,6 +21500,11 @@
           {
             "title": "ROLE_DELETE",
             "const": 32
+          },
+          {
+            "title": "ROLE_POSITION_UPDATE",
+            "description": "Roles were reordered",
+            "const": 33
           },
           {
             "title": "INVITE_CREATE",
@@ -21571,7 +22237,7 @@
           }
         }
       },
-      "BasicApplicationResponse": {
+      "BasicApplicationResponseWithBot": {
         "type": "object",
         "properties": {
           "id": {
@@ -21605,6 +22271,13 @@
           "primary_sku_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flags_new": {
+            "type": "string"
+          },
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           }
@@ -21614,7 +22287,9 @@
           "name",
           "icon",
           "description",
-          "type"
+          "type",
+          "flags",
+          "flags_new"
         ]
       },
       "BasicGuildMemberResponse": {
@@ -21835,7 +22510,7 @@
             "$ref": "#/components/schemas/MessageActivityResponse"
           },
           "application": {
-            "$ref": "#/components/schemas/BasicApplicationResponse"
+            "$ref": "#/components/schemas/BasicApplicationResponseWithBot"
           },
           "application_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -21910,6 +22585,12 @@
             "items": {
               "$ref": "#/components/schemas/MessageSnapshotResponse"
             }
+          },
+          "lobby_member": {
+            "$ref": "#/components/schemas/MessageLobbyMemberResponse"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/UserResponse"
           }
         },
         "required": [
@@ -22154,6 +22835,14 @@
                 ]
               }
             ]
+          },
+          "additional_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80
           },
           "remove_member": {
             "type": [
@@ -23146,10 +23835,6 @@
         "type": "string",
         "oneOf": [
           {
-            "title": "BATTLENET",
-            "const": "battlenet"
-          },
-          {
             "title": "BLUESKY",
             "const": "bluesky"
           },
@@ -23178,12 +23863,12 @@
             "const": "instagram"
           },
           {
-            "title": "MASTODON",
-            "const": "mastodon"
+            "title": "LETTERBOXD",
+            "const": "letterboxd"
           },
           {
-            "title": "LEAGUE_OF_LEGENDS",
-            "const": "leagueoflegends"
+            "title": "MASTODON",
+            "const": "mastodon"
           },
           {
             "title": "PAYPAL",
@@ -23196,10 +23881,6 @@
           {
             "title": "REDDIT",
             "const": "reddit"
-          },
-          {
-            "title": "RIOT_GAMES",
-            "const": "riotgames"
           },
           {
             "title": "ROBLOX",
@@ -23441,6 +24122,18 @@
           "spoiler"
         ]
       },
+      "ContentScanMetadataResponse": {
+        "type": "object",
+        "properties": {
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "flags"
+        ]
+      },
       "CreateEntitlementRequestData": {
         "type": "object",
         "properties": {
@@ -23487,7 +24180,8 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 21600
+            "maximum": 21600,
+            "format": "int32"
           },
           "applied_tags": {
             "type": [
@@ -23517,7 +24211,7 @@
               "null"
             ],
             "minimum": 1,
-            "maximum": 604800
+            "maximum": 2592000
           }
         }
       },
@@ -23786,6 +24480,43 @@
                 "format": "int32"
               }
             ]
+          },
+          "role_ids": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SnowflakeType"
+                },
+                "maxItems": 250,
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_user_ids": {
+            "description": "The IDs of the users to target with this invite.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SnowflakeType"
+                },
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -24008,7 +24739,8 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 21600
+            "maximum": 21600,
+            "format": "int32"
           }
         },
         "required": [
@@ -24039,7 +24771,8 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 21600
+            "maximum": 21600,
+            "format": "int32"
           },
           "type": {
             "oneOf": [
@@ -25489,6 +26222,19 @@
               "boolean",
               "null"
             ]
+          },
+          "file_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16
+            },
+            "maxItems": 10,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -26845,6 +27591,11 @@
             "const": "RAID_ALERTS_DISABLED"
           },
           {
+            "title": "PRUNE_REQUIRES_ADMIN",
+            "description": "guild has restricted member prune to administrators and the guild owner",
+            "const": "PRUNE_REQUIRES_ADMIN"
+          },
+          {
             "title": "ROLE_ICONS",
             "description": "guild is able to set role icons",
             "const": "ROLE_ICONS"
@@ -27109,6 +27860,12 @@
           },
           "guild_scheduled_event": {
             "$ref": "#/components/schemas/ScheduledEventResponse"
+          },
+          "target_channel_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "target_message_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
           },
           "uses": {
             "type": "integer",
@@ -29876,6 +30633,13 @@
           "primary_sku_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flags_new": {
+            "type": "string"
+          },
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           }
@@ -29885,7 +30649,9 @@
           "name",
           "icon",
           "description",
-          "type"
+          "type",
+          "flags",
+          "flags_new"
         ]
       },
       "IntegrationExpireBehaviorTypes": {
@@ -30215,11 +30981,24 @@
           "primary_sku_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flags_new": {
+            "type": "string"
+          },
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           },
           "slug": {
             "type": "string"
+          },
+          "conjure_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "vibegrations_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
           },
           "guild_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -30260,13 +31039,6 @@
           "verify_key": {
             "type": "string"
           },
-          "flags": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "flags_new": {
-            "type": "string"
-          },
           "max_participants": {
             "type": [
               "integer",
@@ -30288,20 +31060,31 @@
           "icon",
           "description",
           "type",
-          "verify_key",
           "flags",
-          "flags_new"
+          "flags_new",
+          "verify_key"
         ]
       },
       "InviteChannelRecipientResponse": {
         "type": "object",
         "properties": {
+          "id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
           "username": {
             "type": "string"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
-          "username"
+          "id",
+          "username",
+          "avatar"
         ]
       },
       "InviteChannelResponse": {
@@ -30321,6 +31104,9 @@
           },
           "icon": {
             "type": "string"
+          },
+          "nsfw": {
+            "type": "boolean"
           },
           "recipients": {
             "type": "array",
@@ -31028,6 +31814,14 @@
                 ]
               }
             ]
+          },
+          "additional_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 80
           }
         },
         "required": [
@@ -31052,6 +31846,9 @@
           "flags": {
             "type": "integer",
             "format": "int32"
+          },
+          "additional_name": {
+            "type": "string"
           }
         },
         "required": [
@@ -31080,6 +31877,9 @@
           },
           "author": {
             "$ref": "#/components/schemas/UserResponse"
+          },
+          "lobby_member": {
+            "$ref": "#/components/schemas/MessageLobbyMemberResponse"
           },
           "metadata": {
             "type": "object",
@@ -31451,7 +32251,7 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/MediaGalleryItemRequest"
+              "$ref": "#/components/schemas/MediaGalleryItemForMessageRequest"
             },
             "minItems": 1,
             "maxItems": 10
@@ -31494,7 +32294,7 @@
           "items"
         ]
       },
-      "MediaGalleryItemRequest": {
+      "MediaGalleryItemForMessageRequest": {
         "type": "object",
         "properties": {
           "description": {
@@ -32157,6 +32957,7 @@
               "string",
               "null"
             ],
+            "minLength": 1,
             "maxLength": 1024
           },
           "description": {
@@ -32189,7 +32990,7 @@
             ],
             "maxLength": 1024
           },
-          "is_remix": {
+          "is_spoiler": {
             "type": [
               "boolean",
               "null"
@@ -32709,6 +33510,24 @@
           }
         }
       },
+      "MessageEmbedAudioResponse": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "proxy_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
       "MessageEmbedAuthorResponse": {
         "type": "object",
         "properties": {
@@ -32860,6 +33679,9 @@
           "video": {
             "$ref": "#/components/schemas/MessageEmbedVideoResponse"
           },
+          "audio": {
+            "$ref": "#/components/schemas/MessageEmbedAudioResponse"
+          },
           "footer": {
             "$ref": "#/components/schemas/MessageEmbedFooterResponse"
           },
@@ -32937,6 +33759,17 @@
           "id",
           "type",
           "name"
+        ]
+      },
+      "MessageLobbyMemberResponse": {
+        "type": "object",
+        "properties": {
+          "additional_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "additional_name"
         ]
       },
       "MessageMentionChannelResponse": {
@@ -33242,7 +34075,7 @@
             "$ref": "#/components/schemas/MessageActivityResponse"
           },
           "application": {
-            "$ref": "#/components/schemas/BasicApplicationResponse"
+            "$ref": "#/components/schemas/BasicApplicationResponseWithBot"
           },
           "application_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -33317,6 +34150,12 @@
             "items": {
               "$ref": "#/components/schemas/MessageSnapshotResponse"
             }
+          },
+          "lobby_member": {
+            "$ref": "#/components/schemas/MessageLobbyMemberResponse"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/UserResponse"
           },
           "reactions": {
             "type": "array",
@@ -34705,6 +35544,18 @@
           "account"
         ]
       },
+      "PermissionsResponse": {
+        "type": "object",
+        "properties": {
+          "permissions": {
+            "type": "string",
+            "description": "The computed permissions, as a stringified bitfield"
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
       "PinnedMessageResponse": {
         "type": "object",
         "properties": {
@@ -35160,11 +36011,24 @@
           "primary_sku_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flags_new": {
+            "type": "string"
+          },
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           },
           "slug": {
             "type": "string"
+          },
+          "conjure_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "vibegrations_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
           },
           "guild_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -35203,13 +36067,6 @@
             }
           },
           "verify_key": {
-            "type": "string"
-          },
-          "flags": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "flags_new": {
             "type": "string"
           },
           "max_participants": {
@@ -35310,6 +36167,12 @@
                 "$ref": "#/components/schemas/TeamResponse"
               }
             ]
+          },
+          "eligible_oauth2_scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OAuth2Scopes"
+            }
           }
         },
         "required": [
@@ -35318,9 +36181,9 @@
           "icon",
           "description",
           "type",
-          "verify_key",
           "flags",
           "flags_new",
+          "verify_key",
           "redirect_uris",
           "interactions_endpoint_url",
           "role_connections_verification_url",
@@ -35329,7 +36192,8 @@
           "approximate_user_install_count",
           "approximate_user_authorization_count",
           "explicit_content_filter",
-          "team"
+          "team",
+          "eligible_oauth2_scopes"
         ]
       },
       "PrivateChannelLocation": {
@@ -36386,6 +37250,36 @@
                 "$ref": "#/components/schemas/RichEmbedVideo"
               }
             ]
+          },
+          "audio": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RichEmbedAudio"
+              }
+            ]
+          }
+        }
+      },
+      "RichEmbedAudio": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4096
           }
         }
       },
@@ -37446,7 +38340,7 @@
             "$ref": "#/components/schemas/MessageActivityResponse"
           },
           "application": {
-            "$ref": "#/components/schemas/BasicApplicationResponse"
+            "$ref": "#/components/schemas/BasicApplicationResponseWithBot"
           },
           "application_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -37522,6 +38416,12 @@
               "$ref": "#/components/schemas/MessageSnapshotResponse"
             }
           },
+          "lobby_member": {
+            "$ref": "#/components/schemas/MessageLobbyMemberResponse"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/UserResponse"
+          },
           "reactions": {
             "type": "array",
             "items": {
@@ -37540,6 +38440,21 @@
           },
           "hit": {
             "type": "boolean"
+          },
+          "restriction_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "author_restriction_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "source_author_restriction_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "forward_source_author_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
           }
         },
         "required": [
@@ -39998,11 +40913,31 @@
             ],
             "format": "int32"
           },
+          "placeholder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "placeholder_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "content_scan_metadata": {
+            "$ref": "#/components/schemas/ContentScanMetadataResponse"
+          },
           "content_type": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "flags": {
+            "type": "integer",
+            "format": "int32"
           },
           "attachment_id": {
             "$ref": "#/components/schemas/SnowflakeType"
@@ -40010,8 +40945,7 @@
         },
         "required": [
           "id",
-          "url",
-          "proxy_url"
+          "url"
         ]
       },
       "UpdateApplicationUserRoleConnectionRequest": {
@@ -40600,7 +41534,8 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 21600
+            "maximum": 21600,
+            "format": "int32"
           },
           "flags": {
             "type": [
