@@ -34,6 +34,8 @@ import javax.annotation.Nullable;
  * Groups up to {@value #MAX_COMPONENTS} {@link OverflowMenuGroupChildComponent} together,
  * with an optional label at the top. Groups also automatically have a separator between them.
  *
+ * <p>This does not count toward the component limit, but the contained components do.
+ *
  * @see OverflowMenu
  */
 public interface OverflowMenuGroup {

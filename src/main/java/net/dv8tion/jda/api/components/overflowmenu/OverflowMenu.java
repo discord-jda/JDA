@@ -41,7 +41,8 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Small button-looking component with three dots, displays a pop-up with items when clicked.
+ * Small button-looking component with three dots,
+ * when clicked, displays a pop-up with {@link net.dv8tion.jda.api.components.menu.MenuActionItem MenuActionItems} organized in {@link OverflowMenuGroup OverflowMenuGroups}.
  *
  * <p>They can be added in an {@link ActionRow}, or in a {@link Section} as an accessory.
  *
