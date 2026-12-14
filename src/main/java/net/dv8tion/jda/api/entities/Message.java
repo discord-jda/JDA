@@ -147,11 +147,11 @@ public interface Message extends ISnowflake, Formattable {
     String JUMP_URL = "https://discord.com/channels/%s/%s/%s";
 
     /**
-     * The maximum sendable file size (10 MiB)
+     * The maximum sendable file size (20 MiB)
      *
      *  @see MessageRequest#setFiles(Collection)
      */
-    int MAX_FILE_SIZE = 10 << 20;
+    int MAX_FILE_SIZE = 20 << 20;
 
     /**
      * The maximum amount of files sendable within a single message ({@value})
@@ -390,6 +390,22 @@ public interface Message extends ISnowflake, Formattable {
      */
     @Nullable
     Member getMember();
+
+    /**
+     * Returns the actor of this message. It is the user who triggered this message, but which is not the author.
+     *
+     * <p><b>Currently known contexts</b>
+     * <ul>
+     *     <li>{@link MessageType#GUILD_MEMBER_JOIN GUILD_MEMBER_JOIN}: For bots, the actor is the user who added the bot</li>
+     * </ul>
+     *
+     * Discord may support more contexts in the future, in which case the actor will be present,
+     * but the documentation need to be updated.
+     *
+     * @return Message actor, or {@code null} if unavailable
+     */
+    @Nullable
+    User getActor();
 
     /**
      * Returns the approximate position of this message in a {@link ThreadChannel}.
@@ -2717,7 +2733,7 @@ public interface Message extends ISnowflake, Formattable {
      */
     class Attachment implements ISnowflake, AttachedFile {
         private static final Set<String> IMAGE_EXTENSIONS =
-                new HashSet<>(Arrays.asList("jpg", "jpeg", "png", "gif", "webp", "tiff", "svg", "apng"));
+                new HashSet<>(Arrays.asList("jpg", "jpeg", "png", "gif", "webp", "avif", "tiff", "svg", "apng"));
         private static final Set<String> VIDEO_EXTENSIONS = new HashSet<>(
                 Arrays.asList("webm", "flv", "vob", "avi", "mov", "wmv", "amv", "mp4", "mpg", "mpeg", "gifv"));
         private final long id;
@@ -2932,7 +2948,10 @@ public interface Message extends ISnowflake, Formattable {
 
         /**
          * Whether or not this attachment is an Image,
-         * based on {@link #getWidth()}, {@link #getHeight()}, and {@link #getFileExtension()}.
+         * based on {@link #getWidth()}, {@link #getHeight()}, and {@link #getContentType()}.
+         *
+         * <p>If the content type is missing or does not identify the attachment as either an image or a video,
+         * such as {@code application/octet-stream}, this falls back to checking {@link #getFileExtension()}.
          *
          * @return True if this attachment is an image
          */
@@ -2940,13 +2959,22 @@ public interface Message extends ISnowflake, Formattable {
             if (width < 0) {
                 return false; // if width is -1, so is height
             }
+            if (hasMediaType("image")) {
+                return true;
+            }
+            if (hasMediaType("video")) {
+                return false;
+            }
             String extension = getFileExtension();
             return extension != null && IMAGE_EXTENSIONS.contains(extension.toLowerCase(Locale.ROOT));
         }
 
         /**
          * Whether or not this attachment is a video,
-         * based on {@link #getWidth()}, {@link #getHeight()}, and {@link #getFileExtension()}.
+         * based on {@link #getWidth()}, {@link #getHeight()}, and {@link #getContentType()}.
+         *
+         * <p>If the content type is missing or does not identify the attachment as either an image or a video,
+         * such as {@code application/octet-stream}, this falls back to checking {@link #getFileExtension()}.
          *
          * @return True if this attachment is a video
          */
@@ -2954,8 +2982,18 @@ public interface Message extends ISnowflake, Formattable {
             if (width < 0) {
                 return false; // if width is -1, so is height
             }
+            if (hasMediaType("video")) {
+                return true;
+            }
+            if (hasMediaType("image")) {
+                return false;
+            }
             String extension = getFileExtension();
             return extension != null && VIDEO_EXTENSIONS.contains(extension.toLowerCase(Locale.ROOT));
+        }
+
+        private boolean hasMediaType(String type) {
+            return contentType != null && contentType.toLowerCase(Locale.ROOT).startsWith(type + "/");
         }
 
         /**

@@ -21,6 +21,7 @@ import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionContentComponentUnion;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -51,5 +52,6 @@ public interface IComponentUnion extends Component {
 
     @Nonnull
     @Override
+    @CheckReturnValue
     IComponentUnion withUniqueId(int uniqueId);
 }

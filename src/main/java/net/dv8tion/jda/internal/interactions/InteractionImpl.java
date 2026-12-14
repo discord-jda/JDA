@@ -22,7 +22,6 @@ import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.channel.Channel;
 import net.dv8tion.jda.api.entities.channel.ChannelType;
-import net.dv8tion.jda.api.entities.channel.middleman.GuildChannel;
 import net.dv8tion.jda.api.interactions.DiscordLocale;
 import net.dv8tion.jda.api.interactions.IntegrationOwners;
 import net.dv8tion.jda.api.interactions.Interaction;
@@ -30,13 +29,12 @@ import net.dv8tion.jda.api.interactions.InteractionContextType;
 import net.dv8tion.jda.api.utils.data.DataArray;
 import net.dv8tion.jda.api.utils.data.DataObject;
 import net.dv8tion.jda.internal.JDAImpl;
-import net.dv8tion.jda.internal.entities.GuildImpl;
 import net.dv8tion.jda.internal.entities.InteractionEntityBuilder;
 import net.dv8tion.jda.internal.entities.MemberImpl;
-import net.dv8tion.jda.internal.entities.detached.DetachedGuildImpl;
 import net.dv8tion.jda.internal.utils.Helpers;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -85,40 +83,22 @@ public class InteractionImpl implements Interaction {
 
         DataObject channelJson = data.getObject("channel");
         ChannelType channelType = ChannelType.fromId(channelJson.getInt("type"));
-        if (guild instanceof GuildImpl) {
-            member = jda.getEntityBuilder().createMember((GuildImpl) guild, data.getObject("member"));
-            jda.getEntityBuilder().updateMemberCache((MemberImpl) member);
-            user = member.getUser();
 
-            GuildChannel channel = guild.getGuildChannelById(channelJson.getUnsignedLong("id"));
-            if (channel == null && channelType.isThread()) {
-                channel = api.getEntityBuilder()
-                        .createThreadChannel((GuildImpl) guild, channelJson, guild.getIdLong(), false);
-            }
-            if (channel == null) {
-                throw new IllegalStateException("Failed to create channel instance for interaction! Channel Type: "
-                        + channelJson.getInt("type"));
-            }
-            this.channel = channel;
-        } else if (guild instanceof DetachedGuildImpl) {
-            member = interactionEntityBuilder.createMember(guild, data.getObject("member"));
-            user = member.getUser();
+        if (this.guild != null) {
+            this.member = interactionEntityBuilder.createMember(guild, data.getObject("member"));
+            this.user = member.getUser();
 
-            if (channelType.isThread()) {
-                channel = interactionEntityBuilder.createThreadChannel(guild, channelJson);
-            } else {
-                channel = interactionEntityBuilder.createGuildChannel(guild, channelJson);
+            if (!this.guild.isDetached() && this.member instanceof MemberImpl) {
+                jda.getEntityBuilder().updateMemberCache((MemberImpl) this.member);
             }
-            if (channel == null) {
-                throw new IllegalStateException("Failed to create channel instance for interaction! Channel Type: "
-                        + channelJson.getInt("type"));
-            }
+
+            this.channel = channelType.isThread()
+                    ? interactionEntityBuilder.createThreadChannel(guild, channelJson)
+                    : interactionEntityBuilder.createGuildChannel(guild, channelJson);
         } else {
-            // (G)DMs
             user = jda.getEntityBuilder().createUser(userObj);
             member = null;
-            ChannelType type = channelType;
-            switch (type) {
+            switch (channelType) {
                 case PRIVATE:
                     this.channel = interactionEntityBuilder.createPrivateChannel(channelJson, user);
                     break;
@@ -126,9 +106,14 @@ public class InteractionImpl implements Interaction {
                     this.channel = interactionEntityBuilder.createGroupChannel(channelJson);
                     break;
                 default:
-                    throw new IllegalArgumentException(
-                            "Received interaction in unexpected channel type! Type " + type + " is not supported yet!");
+                    throw new IllegalArgumentException("Received interaction in unexpected channel type! Type "
+                            + channelType + " is not supported yet!");
             }
+        }
+
+        if (channel == null) {
+            throw new IllegalStateException(
+                    "Failed to create channel instance for interaction! Channel Type: " + channelJson.getInt("type"));
         }
 
         this.entitlements = data.optArray("entitlements").orElseGet(DataArray::empty).stream(DataArray::getObject)
@@ -141,10 +126,16 @@ public class InteractionImpl implements Interaction {
     public synchronized void releaseHook(boolean success) {}
 
     // Ensures that one cannot acknowledge an interaction twice
-    public synchronized boolean ack() {
-        boolean wasAck = isAck;
-        this.isAck = true;
-        return wasAck;
+    public synchronized <R> AckResult<R> tryAcknowledgeAfter(Supplier<R> action) {
+        if (!isAcknowledged()) {
+            R result = action.get();
+            // Ack after the request was validated (but before it is sent) so we don't ack on malformed messages
+            this.isAck = true;
+            return new AckResult<>(result);
+        }
+
+        // Failure
+        return new AckResult<>();
     }
 
     @Override
@@ -230,5 +221,33 @@ public class InteractionImpl implements Interaction {
     @Nonnull
     public InteractionEntityBuilder getInteractionEntityBuilder() {
         return interactionEntityBuilder;
+    }
+
+    public static class AckResult<R> {
+        private final R result;
+        private final boolean success;
+
+        public AckResult() {
+            this.result = null;
+            this.success = false;
+        }
+
+        public AckResult(R result) {
+            this.result = result;
+            this.success = true;
+        }
+
+        public boolean isSuccess() {
+            return success;
+        }
+
+        @Nonnull
+        @SuppressWarnings("DataFlowIssue")
+        public R getResult() {
+            if (!success) {
+                throw new IllegalStateException("Interaction was not successfully acknowledged!");
+            }
+            return result;
+        }
     }
 }

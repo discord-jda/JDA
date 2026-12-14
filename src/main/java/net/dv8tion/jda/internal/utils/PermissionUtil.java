@@ -26,6 +26,8 @@ import net.dv8tion.jda.api.entities.channel.middleman.MessageChannel;
 import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.exceptions.DetachedEntityException;
 import net.dv8tion.jda.api.exceptions.InsufficientPermissionException;
+import net.dv8tion.jda.internal.entities.channel.mixin.attribute.IInteractionPermissionMixin;
+import net.dv8tion.jda.internal.interactions.ChannelInteractionPermissions;
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.Arrays;
@@ -259,7 +261,7 @@ public class PermissionUtil {
 
     /**
      * Checks to see if the {@link net.dv8tion.jda.api.entities.Member Member} has the specified {@link net.dv8tion.jda.api.Permission Permissions}
-     * in the specified {@link IPermissionContainer GuildChannel}. This method properly deals with
+     * in the specified {@link GuildChannel}. This method properly deals with
      * {@link net.dv8tion.jda.api.entities.PermissionOverride PermissionOverrides} and Owner status.
      *
      * <p><b>Note:</b> this is based on effective permissions, not literal permissions. If a member has permissions that would
@@ -270,7 +272,7 @@ public class PermissionUtil {
      * @param  member
      *         The {@link net.dv8tion.jda.api.entities.Member Member} whose permissions are being checked.
      * @param  channel
-     *         The {@link IPermissionContainer GuildChannel} being checked.
+     *         The {@link GuildChannel} being checked.
      * @param  permissions
      *         The {@link net.dv8tion.jda.api.Permission Permissions} being checked for.
      *
@@ -281,7 +283,18 @@ public class PermissionUtil {
      * @return True -
      *         if the {@link net.dv8tion.jda.api.entities.Member Member} effectively has the specified {@link net.dv8tion.jda.api.Permission Permissions}.
      */
-    public static boolean checkPermission(IPermissionContainer channel, Member member, Permission... permissions) {
+    public static boolean checkPermission(GuildChannel channel, Member member, Permission... permissions) {
+        if (isInteractionPermissionOverride(channel)) {
+            IInteractionPermissionMixin<?> mixin = (IInteractionPermissionMixin<?>) channel;
+            long interactionPermissions = getInteractionPermissions(mixin, member);
+            long rawPermissions = Permission.getRaw(permissions);
+            return (interactionPermissions & rawPermissions) == rawPermissions;
+        }
+
+        return checkPermission(channel.getPermissionContainer(), member, permissions);
+    }
+
+    private static boolean checkPermission(IPermissionContainer channel, Member member, Permission... permissions) {
         Checks.notNull(channel, "Channel");
         Checks.notNull(member, "Member");
         Checks.notNull(permissions, "Permissions");
@@ -375,6 +388,9 @@ public class PermissionUtil {
      * {@link net.dv8tion.jda.api.Permission Permissions} that this member can use in this {@link IPermissionContainer GuildChannel}.
      * <br>This functions very similarly to how {@link net.dv8tion.jda.api.entities.Role#getPermissionsRaw() Role.getPermissionsRaw()}.
      *
+     * <p><b>Note:</b> For members connected to a voice channel but which had their access revoked,
+     * {@link Permission#VOICE_SET_STATUS} will not be included if {@link net.dv8tion.jda.api.utils.cache.CacheFlag#VOICE_STATE CacheFlag.VOICE_STATE} is not enabled. (except for {@linkplain Guild#getSelfMember() self-members})
+     *
      * @param  channel
      *         The {@link IPermissionContainer GuildChannel} being checked.
      * @param  member
@@ -392,6 +408,14 @@ public class PermissionUtil {
     public static long getEffectivePermission(GuildChannel channel, Member member) {
         Checks.notNull(channel, "Channel");
         Checks.notNull(member, "Member");
+
+        if (isInteractionPermissionOverride(channel)) {
+            return getInteractionPermissions(((IInteractionPermissionMixin<?>) channel), member);
+        }
+
+        if (isInheritingPermissionsFromContainer(channel)) {
+            return getEffectivePermission(channel.getPermissionContainer(), member);
+        }
 
         Checks.check(
                 channel.getGuild().equals(member.getGuild()),
@@ -443,7 +467,22 @@ public class PermissionUtil {
             permission &= viewChannel | Permission.MESSAGE_HISTORY.getRawValue();
         }
 
-        return hasAccess ? permission : 0;
+        if (hasAccess) {
+            return permission;
+        } else {
+            // https://docs.discord.com/developers/topics/permissions#implicit-permissions
+            long implicitPermissions = 0;
+
+            // One exception is SET_VOICE_CHANNEL_STATUS: a user who is already connected to a voice channel
+            // can still set its status without the CONNECT permission.
+            GuildVoiceState voiceState = member.getVoiceState();
+            if (voiceState != null && channel.equals(voiceState.getChannel())) {
+                implicitPermissions |= Permission.VOICE_SET_STATUS.getRawValue();
+            }
+
+            // Return only implicit permissions the member would have had.
+            return permission & implicitPermissions;
+        }
     }
 
     /**
@@ -467,9 +506,14 @@ public class PermissionUtil {
     public static long getEffectivePermission(GuildChannel channel, Role role) {
         Checks.notNull(channel, "Channel");
         Checks.notNull(role, "Role");
+        checkGuild(channel.getGuild(), role.getGuild(), "Role");
 
-        if (!channel.getGuild().equals(role.getGuild())) {
-            throw new IllegalArgumentException("Provided channel and role are not of the same guild!");
+        if (channel.isDetached()) {
+            return 0L;
+        }
+
+        if (isInheritingPermissionsFromContainer(channel)) {
+            return getEffectivePermission(channel.getPermissionContainer(), role);
         }
 
         long permissions = getExplicitPermission(channel, role);
@@ -584,6 +628,10 @@ public class PermissionUtil {
                     + "Instead, please use the Member methods while supplying a GuildChannel");
         }
 
+        if (isInteractionPermissionOverride(channel)) {
+            return getInteractionPermissions((IInteractionPermissionMixin<?>) channel, member);
+        }
+
         long permission = includeRoles ? getExplicitPermission(member) : 0L;
 
         AtomicLong allow = new AtomicLong(0);
@@ -655,10 +703,15 @@ public class PermissionUtil {
             throw new DetachedEntityException("Cannot get the explicit permissions of a detached role");
         }
 
+        checkGuild(channel.getGuild(), role.getGuild(), "Role");
+
+        if (channel.isDetached()) {
+            return 0L;
+        }
+
         IPermissionContainer permsChannel = channel.getPermissionContainer();
 
         Guild guild = role.getGuild();
-        checkGuild(channel.getGuild(), guild, "Role");
 
         long permission =
                 includeRoles ? role.getPermissionsRaw() | guild.getPublicRole().getPermissionsRaw() : 0;
@@ -673,6 +726,44 @@ public class PermissionUtil {
         override = permsChannel.getPermissionOverride(role);
 
         return override == null ? permission : apply(permission, override.getAllowedRaw(), override.getDeniedRaw());
+    }
+
+    @SuppressWarnings("ReferenceEquality")
+    private static boolean isInheritingPermissionsFromContainer(GuildChannel channel) {
+        // Intentionally checking reference equality to handle "return this;" implementation
+        return channel.getPermissionContainer() != channel;
+    }
+
+    private static boolean isInteractionPermissionOverride(GuildChannel channel) {
+        return channel instanceof IInteractionPermissionMixin<?>;
+    }
+
+    private static long getInteractionPermissions(IInteractionPermissionMixin<?> channel, Member member) {
+        Checks.notNull(member, "Member");
+        checkGuild(channel.getGuild(), member.getGuild(), "Member");
+
+        if (member.isOwner()) {
+            return ALL_PERMISSIONS;
+        }
+
+        ChannelInteractionPermissions interactionPermissions = channel.getInteractionPermissions();
+        if (interactionPermissions.getMemberId() == member.getIdLong()) {
+            return interactionPermissions.getPermissions();
+        }
+
+        if (channel.isObfuscated()) {
+            if (member.getIdLong() == channel.getJDA().getSelfUser().getIdLong()) {
+                // We know if the channel is obfuscated, the self-user has no permissions to see it
+                return 0L;
+            }
+
+            throw new DetachedEntityException(Helpers.format(
+                    "The requested member %s is not the interacting user (%s). "
+                            + "Since the used channel is obfuscated the permissions of other members cannot be determined.",
+                    member.getId(), Long.toUnsignedString(interactionPermissions.getMemberId())));
+        }
+
+        return 0L;
     }
 
     private static void getExplicitOverrides(GuildChannel channel, Member member, AtomicLong allow, AtomicLong deny) {
@@ -731,6 +822,7 @@ public class PermissionUtil {
     }
 
     private static void checkGuild(Guild o1, Guild o2, String name) {
-        Checks.check(o1.equals(o2), "Specified %s is not in the same guild! (%s / %s)", name, o1, o2);
+        Checks.check(
+                o1.getIdLong() == o2.getIdLong(), "Specified %s is not in the same guild! (%s / %s)", name, o1, o2);
     }
 }

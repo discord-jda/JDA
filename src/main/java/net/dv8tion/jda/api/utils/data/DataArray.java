@@ -780,6 +780,6 @@ public class DataArray implements Iterable<Object>, SerializableArray {
 
     @Override
     public int hashCode() {
-        return Objects.hash(data);
+        return Objects.hashCode(data);
     }
 }

@@ -2857,7 +2857,8 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      * </ul>
      *
      * @throws net.dv8tion.jda.api.exceptions.InsufficientPermissionException
-     *         If the logged in account does not have the {@link net.dv8tion.jda.api.Permission#BAN_MEMBERS} permission.
+     *         If the logged in account does not have the {@link net.dv8tion.jda.api.Permission#BAN_MEMBERS BAN_MEMBERS}
+     *         or {@link net.dv8tion.jda.api.Permission#VIEW_AUDIT_LOGS VIEW_AUDIT_LOGS} permission.
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
      *
@@ -2886,7 +2887,8 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      *         This can be a user instance or {@link User#fromId(long)}.
      *
      * @throws net.dv8tion.jda.api.exceptions.InsufficientPermissionException
-     *         If the logged in account does not have the {@link net.dv8tion.jda.api.Permission#BAN_MEMBERS} permission.
+     *         If the logged in account does not have the {@link net.dv8tion.jda.api.Permission#BAN_MEMBERS BAN_MEMBERS}
+     *         or {@link net.dv8tion.jda.api.Permission#VIEW_AUDIT_LOGS VIEW_AUDIT_LOGS} permission.
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
      *         If this entity is {@link #isDetached() detached}
      *
@@ -2912,7 +2914,15 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      *         Minimum number of days since a member has been offline to get affected.
      *
      * @throws net.dv8tion.jda.api.exceptions.InsufficientPermissionException
-     *         If the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBER} Permission.
+     *         <ul>
+     *             <li>If the server has the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#ADMINISTRATOR ADMINISTRATOR} Permission
+     *             </li>
+     *             <li>If the server <b>does not</b> have the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBERS}
+     *                 and {@link net.dv8tion.jda.api.Permission#MANAGE_SERVER MANAGE_SERVER} Permission
+     *             </li>
+     *         </ul>
      * @throws IllegalArgumentException
      *         If the provided days are less than {@code 1} or more than {@code 30}
      * @throws net.dv8tion.jda.api.exceptions.DetachedEntityException
@@ -4229,7 +4239,7 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      * the returned {@link RestAction RestAction} include the following:
      * <ul>
      *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
-     *     <br>The prune cannot finished due to a permission discrepancy</li>
+     *     <br>The prune cannot be finished due to a permission discrepancy</li>
      * </ul>
      *
      * @param  days
@@ -4238,7 +4248,15 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      *         Optional roles to include in prune filter
      *
      * @throws net.dv8tion.jda.api.exceptions.InsufficientPermissionException
-     *         If the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBER} Permission.
+     *         <ul>
+     *             <li>If the server has the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#ADMINISTRATOR ADMINISTRATOR} Permission
+     *             </li>
+     *             <li>If the server <b>does not</b> have the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBERS}
+     *                 and {@link net.dv8tion.jda.api.Permission#MANAGE_SERVER MANAGE_SERVER} Permission
+     *             </li>
+     *         </ul>
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If the provided days are not in the range from 1 to 30 (inclusive)</li>
@@ -4269,7 +4287,7 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      * the returned {@link RestAction RestAction} include the following:
      * <ul>
      *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#MISSING_PERMISSIONS MISSING_PERMISSIONS}
-     *     <br>The prune cannot finished due to a permission discrepancy</li>
+     *     <br>The prune cannot be finished due to a permission discrepancy</li>
      * </ul>
      *
      * @param  days
@@ -4280,7 +4298,15 @@ public interface Guild extends IGuildChannelContainer<GuildChannel>, ISnowflake,
      *         Optional roles to include in prune filter
      *
      * @throws net.dv8tion.jda.api.exceptions.InsufficientPermissionException
-     *         If the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBER} Permission.
+     *         <ul>
+     *             <li>If the server has the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#ADMINISTRATOR ADMINISTRATOR} Permission
+     *             </li>
+     *             <li>If the server <b>does not</b> have the {@code PRUNE_REQUIRES_ADMIN} feature enabled,
+     *                 and the account doesn't have {@link net.dv8tion.jda.api.Permission#KICK_MEMBERS KICK_MEMBERS}
+     *                 and {@link net.dv8tion.jda.api.Permission#MANAGE_SERVER MANAGE_SERVER} Permission
+     *             </li>
+     *         </ul>
      * @throws IllegalArgumentException
      *         <ul>
      *             <li>If the provided days are not in the range from 1 to 30 (inclusive)</li>

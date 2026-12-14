@@ -133,12 +133,18 @@ public class SectionImpl extends AbstractComponentImpl
 
         List<SectionContentComponentUnion> newContent = ComponentsUtil.doReplace(
                 SectionContentComponent.class, getContentComponents(), replacer, Function.identity());
+        if (newContent.isEmpty()) {
+            throw new IllegalArgumentException("Cannot make a new section with no content components!");
+        }
 
         SectionAccessoryComponentUnion newAccessory = ComponentsUtil.doReplace(
                 SectionAccessoryComponent.class,
                 Collections.singletonList(accessory),
                 replacer,
                 newAccessories -> newAccessories.isEmpty() ? null : newAccessories.get(0));
+        if (newAccessory == null) {
+            throw new IllegalArgumentException("Cannot remove a section's accessory!");
+        }
 
         return validated(newAccessory, newContent, uniqueId);
     }
