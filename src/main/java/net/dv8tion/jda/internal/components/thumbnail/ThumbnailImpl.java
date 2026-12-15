@@ -44,6 +44,7 @@ public class ThumbnailImpl extends AbstractComponentImpl
     private final ResolvedMedia media;
     private final String description;
     private final boolean spoiler;
+    private final Size size;
 
     public ThumbnailImpl(DataObject data) {
         this(
@@ -51,19 +52,22 @@ public class ThumbnailImpl extends AbstractComponentImpl
                 data.getObject("media").getString("url"),
                 data.getObject("media").isNull("proxy_url") ? null : new ResolvedMediaImpl(data.getObject("media")),
                 data.getString("description", null),
-                data.getBoolean("spoiler", false));
+                data.getBoolean("spoiler", false),
+                Size.fromKey(data.getInt("size", 0)));
     }
 
     public ThumbnailImpl(String url) {
-        this(-1, url, null, null, false);
+        this(-1, url, null, null, false, Size.LARGE_RESPONSIVE);
     }
 
-    private ThumbnailImpl(int uniqueId, String url, ResolvedMedia media, String description, boolean spoiler) {
+    private ThumbnailImpl(
+            int uniqueId, String url, ResolvedMedia media, String description, boolean spoiler, Size size) {
         this.uniqueId = uniqueId;
         this.url = url;
         this.media = media;
         this.description = description;
         this.spoiler = spoiler;
+        this.size = size;
     }
 
     @Nonnull
@@ -76,7 +80,7 @@ public class ThumbnailImpl extends AbstractComponentImpl
     @Override
     public ThumbnailImpl withUniqueId(int uniqueId) {
         Checks.positive(uniqueId, "Unique ID");
-        return new ThumbnailImpl(uniqueId, url, media, description, spoiler);
+        return new ThumbnailImpl(uniqueId, url, media, description, spoiler, size);
     }
 
     @Nonnull
@@ -86,13 +90,20 @@ public class ThumbnailImpl extends AbstractComponentImpl
             Checks.notBlank(description, "Description");
             Checks.notLonger(description, MAX_DESCRIPTION_LENGTH, "Description");
         }
-        return new ThumbnailImpl(uniqueId, url, media, description, spoiler);
+        return new ThumbnailImpl(uniqueId, url, media, description, spoiler, size);
     }
 
     @Nonnull
     @Override
     public Thumbnail withSpoiler(boolean spoiler) {
-        return new ThumbnailImpl(uniqueId, url, media, description, spoiler);
+        return new ThumbnailImpl(uniqueId, url, media, description, spoiler, size);
+    }
+
+    @Nonnull
+    @Override
+    public Thumbnail withSize(@Nonnull Size size) {
+        Checks.notNull(size, "Size");
+        return new ThumbnailImpl(uniqueId, url, media, description, spoiler, size);
     }
 
     @Override
@@ -130,12 +141,19 @@ public class ThumbnailImpl extends AbstractComponentImpl
 
     @Nonnull
     @Override
+    public Size getSize() {
+        return size;
+    }
+
+    @Nonnull
+    @Override
     public DataObject toData() {
         String outputUrl = ComponentsUtil.getMediaUrl(media, url);
         DataObject json = DataObject.empty()
                 .put("type", getType().getKey())
                 .put("media", DataObject.empty().put("url", outputUrl))
-                .put("spoiler", spoiler);
+                .put("spoiler", spoiler)
+                .put("size", size.getKey());
         if (uniqueId >= 0) {
             json.put("id", uniqueId);
         }
@@ -157,12 +175,13 @@ public class ThumbnailImpl extends AbstractComponentImpl
         return uniqueId == thumbnail.uniqueId
                 && spoiler == thumbnail.spoiler
                 && Objects.equals(url, thumbnail.url)
-                && Objects.equals(description, thumbnail.description);
+                && Objects.equals(description, thumbnail.description)
+                && size == thumbnail.size;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uniqueId, url, description, spoiler);
+        return Objects.hash(uniqueId, url, description, spoiler, size);
     }
 
     @Override
@@ -173,6 +192,7 @@ public class ThumbnailImpl extends AbstractComponentImpl
                 .addMetadata("media", media)
                 .addMetadata("spoiler", spoiler)
                 .addMetadata("description", description)
+                .addMetadata("size", size)
                 .toString();
     }
 }

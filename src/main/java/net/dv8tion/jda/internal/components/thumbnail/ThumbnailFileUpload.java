@@ -38,16 +38,18 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
     private final FileUpload file;
     private final String description;
     private final boolean spoiler;
+    private final Size size;
 
     public ThumbnailFileUpload(FileUpload file) {
-        this(-1, file, null, false);
+        this(-1, file, null, false, Size.LARGE_RESPONSIVE);
     }
 
-    public ThumbnailFileUpload(int uniqueId, FileUpload file, String description, boolean spoiler) {
+    public ThumbnailFileUpload(int uniqueId, FileUpload file, String description, boolean spoiler, Size size) {
         this.uniqueId = uniqueId;
         this.file = file;
         this.description = description;
         this.spoiler = spoiler;
+        this.size = size;
     }
 
     @Nonnull
@@ -60,7 +62,7 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
     @Override
     public ThumbnailFileUpload withUniqueId(int uniqueId) {
         Checks.positive(uniqueId, "Unique ID");
-        return new ThumbnailFileUpload(uniqueId, file, description, spoiler);
+        return new ThumbnailFileUpload(uniqueId, file, description, spoiler, size);
     }
 
     @Nonnull
@@ -70,13 +72,20 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
             Checks.notBlank(description, "Description");
             Checks.notLonger(description, MAX_DESCRIPTION_LENGTH, "Description");
         }
-        return new ThumbnailFileUpload(uniqueId, file, description, spoiler);
+        return new ThumbnailFileUpload(uniqueId, file, description, spoiler, size);
     }
 
     @Nonnull
     @Override
     public Thumbnail withSpoiler(boolean spoiler) {
-        return new ThumbnailFileUpload(uniqueId, file, description, spoiler);
+        return new ThumbnailFileUpload(uniqueId, file, description, spoiler, size);
+    }
+
+    @Nonnull
+    @Override
+    public Thumbnail withSize(@Nonnull Size size) {
+        Checks.notNull(size, "Size");
+        return new ThumbnailFileUpload(uniqueId, file, description, spoiler, size);
     }
 
     @Override
@@ -117,11 +126,18 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
 
     @Nonnull
     @Override
+    public Size getSize() {
+        return size;
+    }
+
+    @Nonnull
+    @Override
     public DataObject toData() {
         DataObject json = DataObject.empty()
                 .put("type", getType().getKey())
                 .put("media", DataObject.empty().put("url", getUrl()))
-                .put("spoiler", spoiler);
+                .put("spoiler", spoiler)
+                .put("size", size.getKey());
         if (uniqueId >= 0) {
             json.put("id", uniqueId);
         }
@@ -143,12 +159,13 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
         return uniqueId == thumbnail.uniqueId
                 && spoiler == thumbnail.spoiler
                 && Objects.equals(file, thumbnail.file)
-                && Objects.equals(description, thumbnail.description);
+                && Objects.equals(description, thumbnail.description)
+                && size == thumbnail.size;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uniqueId, file, description, spoiler);
+        return Objects.hash(uniqueId, file, description, spoiler, size);
     }
 
     @Override
@@ -158,6 +175,7 @@ public class ThumbnailFileUpload extends AbstractComponentImpl
                 .addMetadata("file", file)
                 .addMetadata("spoiler", spoiler)
                 .addMetadata("description", description)
+                .addMetadata("size", size)
                 .toString();
     }
 }

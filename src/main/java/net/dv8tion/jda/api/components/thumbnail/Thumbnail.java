@@ -175,6 +175,21 @@ public interface Thumbnail extends SectionAccessoryComponent {
     Thumbnail withSpoiler(boolean spoiler);
 
     /**
+     * Creates a new {@link Thumbnail} with the provided size.
+     *
+     * @param  size
+     *         The new size
+     *
+     * @throws IllegalArgumentException
+     *         If {@code null} is passed
+     *
+     * @return The new {@link Thumbnail}
+     */
+    @Nonnull
+    @CheckReturnValue
+    Thumbnail withSize(@Nonnull Size size);
+
+    /**
      * The URL of this thumbnail, this is always where the file originally came from.
      * <br>This can be either {@code attachment://filename.extension} or an actual URL.
      *
@@ -208,4 +223,76 @@ public interface Thumbnail extends SectionAccessoryComponent {
      * @return {@code true} if this is hidden by default, {@code false} otherwise
      */
     boolean isSpoiler();
+
+    /**
+     * The size of the thumbnail.
+     *
+     * @return Size of the thumbnail
+     */
+    @Nonnull
+    Size getSize();
+
+    /**
+     * The size at which a thumbnail should be rendered at.
+     */
+    enum Size {
+        /**
+         * Placeholder for unknown sizes that haven't been added yet.
+         */
+        UNKNOWN(-1),
+        /**
+         * Large on larger screens, medium on small screens. This is the default.
+         */
+        LARGE_RESPONSIVE(0),
+        /**
+         * Large no matter the screen.
+         */
+        LARGE(1),
+        /**
+         * Medium on larger screens, small on small screens.
+         */
+        MEDIUM_RESPONSIVE(2),
+        /**
+         * Medium no matter the screen.
+         */
+        MEDIUM(3),
+        /**
+         * Small.
+         */
+        SMALL(4),
+        ;
+
+        private final int key;
+
+        Size(int key) {
+            this.key = key;
+        }
+
+        /**
+         * The raw API key used to indicate this type.
+         *
+         * @return The int key
+         */
+        public int getKey() {
+            return key;
+        }
+
+        /**
+         * The {@link Size} that matches the provided key.
+         *
+         * @param  key
+         *         The key to match
+         *
+         * @return The matching {@link Size} or {@link #UNKNOWN}
+         */
+        @Nonnull
+        public static Size fromKey(int key) {
+            for (Size size : values()) {
+                if (size.key == key) {
+                    return size;
+                }
+            }
+            return UNKNOWN;
+        }
+    }
 }

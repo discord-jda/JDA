@@ -314,7 +314,8 @@ public class ComponentDeserializer {
                     data.getInt("id", -1),
                     getFileByUri(url),
                     data.getString("description", null),
-                    data.getBoolean("spoiler"));
+                    data.getBoolean("spoiler"),
+                    Thumbnail.Size.fromKey(data.getInt("size", 0)));
         }
 
         if (features.contains(DeserializerFeature.REQUIRE_MEDIA_PROXY_URL)) {
