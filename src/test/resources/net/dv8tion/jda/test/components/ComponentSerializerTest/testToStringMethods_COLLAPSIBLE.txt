@@ -1,0 +1,1 @@
+Collapsible(id=-1, items=[CollapsibleItem(label=label, description=null, expanded=false, components=[TextDisplay(id=-1, content=Hello, World!)])])

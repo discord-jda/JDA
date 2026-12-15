@@ -17,6 +17,7 @@
 package net.dv8tion.jda.internal.components.separator;
 
 import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.separator.Separator;
 import net.dv8tion.jda.api.utils.data.DataObject;
@@ -29,7 +30,10 @@ import java.util.Objects;
 import javax.annotation.Nonnull;
 
 public class SeparatorImpl extends AbstractComponentImpl
-        implements Separator, MessageTopLevelComponentUnion, ContainerChildComponentUnion {
+        implements Separator,
+                MessageTopLevelComponentUnion,
+                ContainerChildComponentUnion,
+                CollapsibleItemChildComponentUnion {
     private final int uniqueId;
     private final Spacing spacing;
     private final boolean isDivider;

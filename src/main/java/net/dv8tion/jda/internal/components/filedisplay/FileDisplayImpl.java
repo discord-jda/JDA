@@ -18,6 +18,7 @@ package net.dv8tion.jda.internal.components.filedisplay;
 
 import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
 import net.dv8tion.jda.api.components.ResolvedMedia;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.filedisplay.FileDisplay;
 import net.dv8tion.jda.api.utils.FileUpload;
@@ -39,7 +40,11 @@ import javax.annotation.Nullable;
  * Represents either an attachment:// link, or a deserialized file component
  */
 public class FileDisplayImpl extends AbstractComponentImpl
-        implements FileDisplay, MessageTopLevelComponentUnion, ContainerChildComponentUnion, FileContainerMixin {
+        implements FileDisplay,
+                MessageTopLevelComponentUnion,
+                ContainerChildComponentUnion,
+                CollapsibleItemChildComponentUnion,
+                FileContainerMixin {
     private final int uniqueId;
     private final String url;
     private final ResolvedMedia media;

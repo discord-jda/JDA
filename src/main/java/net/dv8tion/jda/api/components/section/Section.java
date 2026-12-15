@@ -20,6 +20,7 @@ import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.IComponentUnion;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.attribute.IDisableable;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponent;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.components.replacer.ComponentReplacer;
 import net.dv8tion.jda.api.components.replacer.IReplaceable;
@@ -48,7 +49,12 @@ import javax.annotation.Nonnull;
  * @see SectionAccessoryComponent
  * @see SectionAccessoryComponentUnion
  */
-public interface Section extends MessageTopLevelComponent, ContainerChildComponent, IReplaceable, IDisableable {
+public interface Section
+        extends MessageTopLevelComponent,
+                ContainerChildComponent,
+                CollapsibleItemChildComponent,
+                IReplaceable,
+                IDisableable {
     /**
      * How many {@link SectionContentComponent} can be in this section. ({@value})
      */

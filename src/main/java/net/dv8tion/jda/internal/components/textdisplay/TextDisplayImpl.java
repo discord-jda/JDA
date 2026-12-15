@@ -18,6 +18,7 @@ package net.dv8tion.jda.internal.components.textdisplay;
 
 import net.dv8tion.jda.api.components.MessageTopLevelComponentUnion;
 import net.dv8tion.jda.api.components.ModalTopLevelComponentUnion;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionContentComponentUnion;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
@@ -35,7 +36,8 @@ public class TextDisplayImpl extends AbstractComponentImpl
                 MessageTopLevelComponentUnion,
                 ModalTopLevelComponentUnion,
                 ContainerChildComponentUnion,
-                SectionContentComponentUnion {
+                SectionContentComponentUnion,
+                CollapsibleItemChildComponentUnion {
     private final int uniqueId;
     private final String content;
 

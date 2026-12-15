@@ -38,6 +38,7 @@ import net.dv8tion.jda.internal.components.attachmentupload.AttachmentUploadImpl
 import net.dv8tion.jda.internal.components.buttons.ButtonImpl;
 import net.dv8tion.jda.internal.components.checkbox.CheckboxImpl;
 import net.dv8tion.jda.internal.components.checkboxgroup.CheckboxGroupImpl;
+import net.dv8tion.jda.internal.components.collapsible.CollapsibleImpl;
 import net.dv8tion.jda.internal.components.container.ContainerImpl;
 import net.dv8tion.jda.internal.components.filedisplay.FileDisplayFileUpload;
 import net.dv8tion.jda.internal.components.filedisplay.FileDisplayImpl;
@@ -300,6 +301,8 @@ public class ComponentDeserializer {
                 return new CheckboxGroupImpl(data);
             case CHECKBOX:
                 return new CheckboxImpl(data);
+            case COLLAPSIBLE:
+                return new CollapsibleImpl(this, data);
             default:
                 return new UnknownComponentImpl(data);
         }

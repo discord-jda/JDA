@@ -18,6 +18,8 @@ package net.dv8tion.jda.api.components.utils;
 
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.collapsible.Collapsible;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItem;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.label.Label;
 import net.dv8tion.jda.api.components.section.Section;
@@ -102,6 +104,13 @@ public class ComponentPathIterator implements Iterator<ComponentPathIterator.Com
         } else if (component instanceof Label) {
             Label label = (Label) component;
             stack.push(singleAttributeIterator(componentWithPath.path, "component", label.getChild()));
+        } else if (component instanceof Collapsible) {
+            Collapsible collapsible = (Collapsible) component;
+            int index = 0;
+            for (CollapsibleItem item : collapsible.getItems()) {
+                stack.push(new CollectionAttributeIterator(
+                        componentWithPath.path, "items[" + index++ + "].components", item.getComponents()));
+            }
         }
 
         return componentWithPath;

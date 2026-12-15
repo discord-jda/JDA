@@ -19,6 +19,7 @@ package net.dv8tion.jda.api.components.filedisplay;
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.ResolvedMedia;
+import net.dv8tion.jda.api.components.collapsible.CollapsibleItemChildComponent;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.utils.FileUpload;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
@@ -42,7 +43,8 @@ import javax.annotation.Nullable;
  *
  * <p><b>Requirements:</b> {@linkplain MessageRequest#useComponentsV2() Components V2} needs to be enabled!
  */
-public interface FileDisplay extends Component, MessageTopLevelComponent, ContainerChildComponent {
+public interface FileDisplay
+        extends Component, MessageTopLevelComponent, ContainerChildComponent, CollapsibleItemChildComponent {
     /**
      * Constructs a new {@link FileDisplay} from the {@link FileUpload}.
      *
