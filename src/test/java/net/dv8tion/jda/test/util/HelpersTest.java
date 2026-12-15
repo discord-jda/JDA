@@ -17,6 +17,7 @@
 package net.dv8tion.jda.test.util;
 
 import net.dv8tion.jda.internal.utils.Helpers;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -110,5 +111,16 @@ public class HelpersTest {
         assertThat(Helpers.deepEquals(a, b)).isFalse();
         assertThat(Helpers.deepEquals(a, c)).isFalse();
         assertThat(Helpers.deepEqualsUnordered(b, c)).isFalse();
+    }
+
+    @Test
+    void testLastPathSegment() {
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(Helpers.getLastPathSegment("https://localhost/test.txt"))
+                .isEqualTo("test.txt");
+        softly.assertThat(Helpers.getLastPathSegment("https://localhost/test/hello%20world.txt"))
+                .isEqualTo("hello%20world.txt");
+        softly.assertThatIllegalArgumentException().isThrownBy(() -> Helpers.getLastPathSegment("https://localhost"));
+        softly.assertAll();
     }
 }

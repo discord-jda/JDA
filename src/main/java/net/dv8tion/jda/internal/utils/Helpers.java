@@ -393,7 +393,14 @@ public final class Helpers {
         HttpUrl parsedUrl = HttpUrl.parse(url);
         Checks.check(parsedUrl != null, "URL '%s' is invalid", url);
 
-        List<String> segments = parsedUrl.pathSegments();
-        return segments.get(segments.size() - 1);
+        List<String> segments = parsedUrl.encodedPathSegments();
+        if (segments.isEmpty()) {
+            throw new IllegalArgumentException("URL '" + url + "' has no path segments");
+        }
+        String last = segments.get(segments.size() - 1);
+        if (last.isEmpty()) {
+            throw new IllegalArgumentException("URL '" + url + "' has no path segments");
+        }
+        return last;
     }
 }
