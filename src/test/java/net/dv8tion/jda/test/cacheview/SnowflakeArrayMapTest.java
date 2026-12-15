@@ -24,6 +24,7 @@ import net.dv8tion.jda.internal.utils.cache.SnowflakeArrayMap;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -122,6 +123,70 @@ class SnowflakeArrayMapTest {
             }
         }
         assertThat(map.keys()).containsExactly(1L, 3L);
+    }
+
+    @Test
+    void testIteratorSetValue() {
+        SnowflakeArrayMap<Entry> map = new SnowflakeArrayMap<>();
+        Entry original = new Entry(2L, "value2");
+        map.put(1L, new Entry(1L, "value1"));
+        map.put(2L, original);
+        map.put(3L, new Entry(3L, "value3"));
+
+        TLongObjectIterator<Entry> iterator = map.iterator();
+        iterator.advance();
+        iterator.advance();
+        Entry replacement = new Entry(2L, "replacement");
+        assertThat(iterator.setValue(replacement)).isSameAs(original);
+        assertThat(iterator.value()).isSameAs(replacement);
+        assertThat(map.get(2L)).isSameAs(replacement);
+
+        iterator.advance();
+        assertThat(iterator.value()).hasToString("value3");
+    }
+
+    @Test
+    void testIteratorRejectsRepeatedRemove() {
+        SnowflakeArrayMap<Entry> map = new SnowflakeArrayMap<>();
+        map.put(1L, new Entry(1L, "value1"));
+        map.put(2L, new Entry(2L, "value2"));
+
+        TLongObjectIterator<Entry> iterator = map.iterator();
+        iterator.advance();
+        iterator.remove();
+        Entry reinserted = new Entry(1L, "reinserted");
+        map.put(1L, reinserted);
+
+        assertThatIllegalStateException().isThrownBy(iterator::remove);
+        assertThatIllegalStateException().isThrownBy(() -> iterator.setValue(new Entry(1L, "value1")));
+        assertThat(map.get(1L)).isSameAs(reinserted);
+
+        iterator.advance();
+        iterator.remove();
+        assertThat(map.keys()).containsExactly(1L);
+
+        Iterator<Entry> values = map.valueCollection().iterator();
+        assertThatIllegalStateException().isThrownBy(values::remove);
+        values.next();
+        values.remove();
+        assertThatIllegalStateException().isThrownBy(values::remove);
+        assertThat(map.isEmpty()).isTrue();
+    }
+
+    @Test
+    void testValueCollectionIsLive() {
+        SnowflakeArrayMap<Entry> map = new SnowflakeArrayMap<>();
+        Entry first = new Entry(1L, "value1");
+        map.put(1L, first);
+        map.put(2L, new Entry(2L, "value2"));
+
+        Collection<Entry> view = map.valueCollection();
+        assertThat(view.remove(first)).isTrue();
+        assertThat(view).hasSize(1).doesNotContain(first);
+        assertThat(view.remove(first)).isFalse();
+
+        map.put(3L, new Entry(3L, "value3"));
+        assertThat(view).hasSize(2).extracting(Entry::toString).containsExactly("value2", "value3");
     }
 
     @Test

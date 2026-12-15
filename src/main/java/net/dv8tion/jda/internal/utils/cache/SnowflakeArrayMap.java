@@ -40,9 +40,9 @@ import java.util.function.Predicate;
  * overrides of a channel. Reads never lock and always see a consistent snapshot, writes are serialized.
  * It is not suited to large maps that are written often, since every write copies the array.
  *
- * <p>Unlike the trove implementation, {@link #keySet()} returns a snapshot instead of a live view, and
- * {@link #valueCollection()} iterates a snapshot whose removals ({@code remove}, {@code removeIf},
- * {@code Iterator.remove}) write through to the map.
+ * <p>Unlike the trove implementation, {@link #keySet()} returns a snapshot instead of a live view.
+ * {@link #valueCollection()} is a live view, but each of its iterators, like {@link #iterator()}, walks the
+ * entries present when it was created. Removals through the view or an iterator write through to the map.
  *
  * @param <V> the type of the values, which must be keyed by their own id
  */
@@ -177,7 +177,7 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
 
     @Override
     public Collection<V> valueCollection() {
-        return new ValueView(values);
+        return new ValueView();
     }
 
     @Override
@@ -365,15 +365,9 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
     }
 
     private final class ValueView extends AbstractCollection<V> {
-        private final ISnowflake[] snapshot;
-
-        private ValueView(ISnowflake[] snapshot) {
-            this.snapshot = snapshot;
-        }
-
         @Override
         public Iterator<V> iterator() {
-            SnapshotIterator iterator = new SnapshotIterator(snapshot);
+            SnapshotIterator iterator = new SnapshotIterator(values);
             return new Iterator<V>() {
                 @Override
                 public boolean hasNext() {
@@ -395,7 +389,7 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
 
         @Override
         public int size() {
-            return snapshot.length;
+            return values.length;
         }
 
         @Override
@@ -408,6 +402,8 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
     private class SnapshotIterator implements TLongObjectIterator<V> {
         private final ISnowflake[] snapshot;
         private int index = -1;
+        private V replacement;
+        private boolean removed;
 
         private SnapshotIterator(ISnowflake[] snapshot) {
             this.snapshot = snapshot;
@@ -424,6 +420,8 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
                 throw new NoSuchElementException();
             }
             index++;
+            replacement = null;
+            removed = false;
         }
 
         @Override
@@ -434,17 +432,28 @@ public class SnowflakeArrayMap<V extends ISnowflake> implements TLongObjectMap<V
         @Override
         @SuppressWarnings("unchecked")
         public V value() {
-            return (V) current();
+            return replacement != null ? replacement : (V) current();
         }
 
         @Override
         public V setValue(V value) {
-            return put(key(), value);
+            checkNotRemoved();
+            V previous = put(key(), value);
+            replacement = value;
+            return previous;
         }
 
         @Override
         public void remove() {
+            checkNotRemoved();
             SnowflakeArrayMap.this.remove(key());
+            removed = true;
+        }
+
+        private void checkNotRemoved() {
+            if (removed) {
+                throw new IllegalStateException("The current entry was already removed");
+            }
         }
 
         private ISnowflake current() {
