@@ -27,6 +27,7 @@ import net.dv8tion.jda.api.entities.emoji.ApplicationEmoji;
 import net.dv8tion.jda.api.entities.emoji.CustomEmoji;
 import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.entities.sticker.*;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.hooks.IEventManager;
 import net.dv8tion.jda.api.interactions.commands.Command;
@@ -41,6 +42,7 @@ import net.dv8tion.jda.api.requests.RestAction;
 import net.dv8tion.jda.api.requests.Route;
 import net.dv8tion.jda.api.requests.restaction.*;
 import net.dv8tion.jda.api.requests.restaction.pagination.EntitlementPaginationAction;
+import net.dv8tion.jda.api.requests.restaction.pagination.SubscriptionPaginationAction;
 import net.dv8tion.jda.api.sharding.ShardManager;
 import net.dv8tion.jda.api.utils.MiscUtil;
 import net.dv8tion.jda.api.utils.Once;
@@ -2026,6 +2028,66 @@ public interface JDA extends IGuildChannelContainer<Channel> {
     @Nonnull
     @CheckReturnValue
     RestAction<Void> deleteTestEntitlement(long entitlementId);
+
+    /**
+     * Retrieves a List of {@link Subscription} by SKU id
+     * <br>Bots have to filter by user using {@link SubscriptionPaginationAction#user(UserSnowflake)}.
+     *
+     * @param skuId
+     *        The SKU id of the List
+     *
+     * @throws IllegalArgumentException
+     *         If null is provided
+     *
+     * @return {@link SubscriptionPaginationAction}
+     */
+    @Nonnull
+    @CheckReturnValue
+    SubscriptionPaginationAction retrieveSubscriptionsBySkuId(@Nonnull SkuSnowflake skuId);
+
+    /**
+     * Retrieves a {@link Subscription} by its id and SKU id
+     *
+     * @param skuId
+     *        The SKU id of the List where to find subscription
+     * @param subscriptionId
+     *        The String id of the subscription to retrieve
+     * @param user
+     *        The subscriber, Discord requires this for bots
+     *
+     * @throws IllegalArgumentException
+     *         If null or an invalid snowflake is provided
+     *
+     * @return {@link RestAction} - Type: {@link Subscription}
+     *         <br> The Subscription with the provided id
+     */
+    @Nonnull
+    @CheckReturnValue
+    default RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, @Nonnull String subscriptionId, @Nonnull UserSnowflake user) {
+        return retrieveSubscriptionBySkuId(skuId, MiscUtil.parseSnowflake(subscriptionId), user);
+    }
+
+    /**
+     * Retrieves a {@link Subscription} by its id and SKU id
+     *
+     * @param skuId
+     *        The SKU id of the List where to find subscription
+     * @param subscriptionId
+     *        The id of the subscription to retrieve
+     * @param user
+     *        The subscriber, Discord requires this for bots
+     *
+     * @throws IllegalArgumentException
+     *         If null is provided
+     *
+     * @return {@link RestAction} - Type: {@link Subscription}
+     *         <br> The Subscription with the provided id
+     */
+    @Nonnull
+    @CheckReturnValue
+    RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, long subscriptionId, @Nonnull UserSnowflake user);
 
     /**
      * Configures the required scopes applied to the {@link #getInviteUrl(Permission...)} and similar methods.

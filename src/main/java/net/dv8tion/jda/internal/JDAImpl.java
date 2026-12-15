@@ -35,6 +35,7 @@ import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.entities.sticker.StickerPack;
 import net.dv8tion.jda.api.entities.sticker.StickerSnowflake;
 import net.dv8tion.jda.api.entities.sticker.StickerUnion;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.events.GatewayPingEvent;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.StatusChangeEvent;
@@ -53,6 +54,7 @@ import net.dv8tion.jda.api.managers.Presence;
 import net.dv8tion.jda.api.requests.*;
 import net.dv8tion.jda.api.requests.restaction.*;
 import net.dv8tion.jda.api.requests.restaction.pagination.EntitlementPaginationAction;
+import net.dv8tion.jda.api.requests.restaction.pagination.SubscriptionPaginationAction;
 import net.dv8tion.jda.api.sharding.ShardManager;
 import net.dv8tion.jda.api.utils.*;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
@@ -78,6 +80,7 @@ import net.dv8tion.jda.internal.requests.restaction.CommandEditActionImpl;
 import net.dv8tion.jda.internal.requests.restaction.CommandListUpdateActionImpl;
 import net.dv8tion.jda.internal.requests.restaction.TestEntitlementCreateActionImpl;
 import net.dv8tion.jda.internal.requests.restaction.pagination.EntitlementPaginationActionImpl;
+import net.dv8tion.jda.internal.requests.restaction.pagination.SubscriptionPaginationActionImpl;
 import net.dv8tion.jda.internal.utils.*;
 import net.dv8tion.jda.internal.utils.Helpers;
 import net.dv8tion.jda.internal.utils.cache.AbstractCacheView;
@@ -1173,6 +1176,26 @@ public class JDAImpl implements JDA {
                 this,
                 Route.Applications.GET_ENTITLEMENT.compile(
                         getSelfUser().getApplicationId(), Long.toUnsignedString(entitlementId)));
+    }
+
+    @Nonnull
+    @Override
+    public SubscriptionPaginationAction retrieveSubscriptionsBySkuId(@Nonnull SkuSnowflake skuId) {
+        Checks.notNull(skuId, "SKU id");
+        return new SubscriptionPaginationActionImpl(this, skuId.getId());
+    }
+
+    @Nonnull
+    @Override
+    public RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, long subscriptionId, @Nonnull UserSnowflake user) {
+        Checks.notNull(skuId, "SKU id");
+        Checks.notNull(user, "User");
+        Route.CompiledRoute route = Route.Sku.GET_SUBSCRIPTION
+                .compile(skuId.getId(), Long.toUnsignedString(subscriptionId))
+                .withQueryParams("user_id", user.getId());
+        return new RestActionImpl<>(
+                this, route, (response, request) -> getEntityBuilder().createSubscription(response.getObject()));
     }
 
     @Nonnull
