@@ -22,6 +22,7 @@ import net.dv8tion.jda.api.components.UnknownComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRowChildComponentUnion;
 import net.dv8tion.jda.api.components.container.ContainerChildComponentUnion;
 import net.dv8tion.jda.api.components.label.LabelChildComponentUnion;
+import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroupChildComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponentUnion;
 import net.dv8tion.jda.api.components.section.SectionContentComponentUnion;
 import net.dv8tion.jda.api.utils.data.DataObject;
@@ -38,7 +39,8 @@ public class UnknownComponentImpl extends AbstractComponentImpl
                 SectionContentComponentUnion,
                 SectionAccessoryComponentUnion,
                 ContainerChildComponentUnion,
-                LabelChildComponentUnion {
+                LabelChildComponentUnion,
+                OverflowMenuGroupChildComponentUnion {
     private final DataObject data;
 
     public UnknownComponentImpl(DataObject data) {

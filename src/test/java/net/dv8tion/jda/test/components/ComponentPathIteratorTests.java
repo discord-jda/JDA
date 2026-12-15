@@ -19,6 +19,8 @@ package net.dv8tion.jda.test.components;
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
 import net.dv8tion.jda.api.components.container.Container;
+import net.dv8tion.jda.api.components.overflowmenu.OverflowMenu;
+import net.dv8tion.jda.api.components.overflowmenu.OverflowMenuGroup;
 import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.section.SectionAccessoryComponentUnion;
 import net.dv8tion.jda.api.components.utils.ComponentPathIterator;
@@ -56,7 +58,8 @@ public class ComponentPathIteratorTests {
                         FILE_UPLOAD,
                         RADIO_GROUP,
                         CHECKBOX_GROUP,
-                        CHECKBOX -> {}
+                        CHECKBOX,
+                        MENU_ACTION_ITEM -> {}
                 case ACTION_ROW -> {
                     ActionRow row = mock(ActionRow.class);
                     when(row.getType()).thenReturn(type);
@@ -82,6 +85,14 @@ public class ComponentPathIteratorTests {
                     ComponentPathIterator.createStream("root", Collections.singleton(container))
                             .toList();
                     verify(container, times(1)).getComponents();
+                }
+                case OVERFLOW_MENU -> {
+                    var group = mock(OverflowMenuGroup.class);
+                    var overflowMenu = spy(OverflowMenu.of(group));
+                    ComponentPathIterator.createStream("root", Collections.singleton(overflowMenu))
+                            .toList();
+                    verify(overflowMenu, times(1)).getGroups();
+                    verify(group, times(1)).getComponents();
                 }
                 default ->
                     fail(
