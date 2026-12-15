@@ -28,6 +28,7 @@ import net.dv8tion.jda.internal.interactions.InteractionImpl;
 import net.dv8tion.jda.internal.utils.EntityString;
 import net.dv8tion.jda.internal.utils.Helpers;
 
+import java.awt.Color;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -308,6 +309,30 @@ public class ModalMapping {
         return value.getArray("values").stream(DataArray::getString)
                 .map(id -> entityBuilder.createMessageAttachment(attachments.getObject(id)))
                 .collect(Helpers.toUnmodifiableList());
+    }
+
+    /**
+     * The {@link Color} representation of this component.
+     * <br>This will return {@code null} if no value was required and the user did not select one.
+     *
+     * <p>You can check if {@link #getType()} is equal to {@link Component.Type#COLOR_PICKER COLOR_PICKER} to see if this method can be used safely!
+     *
+     * @throws IllegalStateException
+     *         If this ModalMapping cannot be represented as a Color
+     *
+     * @return The {@link Color} representation of this component, or {@code null}.
+     */
+    @Nullable
+    public Color getAsColor() {
+        if (type != Component.Type.COLOR_PICKER) {
+            typeError("Color");
+        }
+
+        if (value.isNull("value")) {
+            return null;
+        } else {
+            return new Color(value.getInt("value"));
+        }
     }
 
     @Override

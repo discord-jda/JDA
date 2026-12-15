@@ -56,7 +56,8 @@ public class ComponentPathIteratorTests {
                         FILE_UPLOAD,
                         RADIO_GROUP,
                         CHECKBOX_GROUP,
-                        CHECKBOX -> {}
+                        CHECKBOX,
+                        COLOR_PICKER -> {}
                 case ACTION_ROW -> {
                     ActionRow row = mock(ActionRow.class);
                     when(row.getType()).thenReturn(type);
