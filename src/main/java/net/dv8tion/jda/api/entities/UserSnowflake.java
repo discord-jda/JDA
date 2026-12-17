@@ -102,4 +102,14 @@ public interface UserSnowflake extends IMentionable // Make this a value type wh
     default ImageProxy getDefaultAvatar() {
         return DiscordAssets.userDefaultAvatar(ImageFormat.PNG, getDefaultAvatarId());
     }
+
+    /**
+     * The URL for the user's profile.
+     *
+     * @return Never-null String containing the user's profile url.
+     */
+    @Nonnull
+    default String getProfileUrl() {
+        return "https://discord.com/users/" + getId();
+    }
 }
