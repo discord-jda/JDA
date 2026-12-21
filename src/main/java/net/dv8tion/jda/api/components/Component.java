@@ -176,6 +176,15 @@ public interface Component {
         }
 
         /**
+         * Whether this component requires the {@linkplain net.dv8tion.jda.api.utils.messages.MessageRequest#useComponentsV2() Components V2} message flag.
+         *
+         * @return {@code true} if this requires using {@link net.dv8tion.jda.api.utils.messages.MessageRequest#useComponentsV2() useComponentsV2()}, {@code false} if not
+         */
+        public boolean requiresCV2MessageFlag() {
+            return this != ACTION_ROW && this != BUTTON && this != STRING_SELECT && !isEntitySelectMenu();
+        }
+
+        /**
          * Whether this component is an {@link net.dv8tion.jda.api.components.selections.EntitySelectMenu EntitySelectMenu}
          *
          * @return {@code true} is this is a type of {@link net.dv8tion.jda.api.components.selections.EntitySelectMenu EntitySelectMenu}

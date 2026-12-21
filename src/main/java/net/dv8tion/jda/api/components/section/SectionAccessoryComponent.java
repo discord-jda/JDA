@@ -20,6 +20,7 @@ import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.components.thumbnail.Thumbnail;
 
+import javax.annotation.CheckReturnValue;
 import javax.annotation.Nonnull;
 
 /**
@@ -32,5 +33,6 @@ import javax.annotation.Nonnull;
 public interface SectionAccessoryComponent extends Component {
     @Nonnull
     @Override
+    @CheckReturnValue
     SectionAccessoryComponent withUniqueId(int uniqueId);
 }

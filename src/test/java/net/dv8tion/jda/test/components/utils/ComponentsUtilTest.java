@@ -28,8 +28,11 @@ import net.dv8tion.jda.api.modals.Modal;
 import net.dv8tion.jda.api.utils.data.DataObject;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageEditBuilder;
+import net.dv8tion.jda.internal.components.ResolvedMediaImpl;
 import net.dv8tion.jda.internal.components.UnknownComponentImpl;
+import net.dv8tion.jda.internal.components.utils.ComponentsUtil;
 import org.assertj.core.api.Assertions;
+import org.assertj.core.api.SoftAssertions;
 import org.assertj.core.api.ThrowableAssert;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -76,5 +79,21 @@ public class ComponentsUtilTest {
         ActionRow row = newTree.getComponents().getFirst().asActionRow();
         assertThat(row.getComponents()).hasSize(1);
         assertThat(row.getComponents()).contains((ActionRowChildComponentUnion) button2);
+    }
+
+    @Test
+    void testAttachmentNameForMedia() {
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(getMediaUrl("https://localhost/deep/path/index.html?withQuery=true#fragmented"))
+                .isEqualTo("attachment://index.html");
+        softly.assertThat(getMediaUrl("https://localhost/hello+world.html")).isEqualTo("attachment://hello+world.html");
+        softly.assertThat(getMediaUrl("https://localhost/hello%20world.html"))
+                .isEqualTo("attachment://hello%20world.html");
+        softly.assertThatIllegalArgumentException().isThrownBy(() -> getMediaUrl("https://localhost"));
+        softly.assertAll();
+    }
+
+    private static String getMediaUrl(String url) {
+        return ComponentsUtil.getMediaUrl(new ResolvedMediaImpl("12345", url, null, 1, 1, "text/html", 0, null), url);
     }
 }

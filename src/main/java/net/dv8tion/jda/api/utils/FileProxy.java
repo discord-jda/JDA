@@ -22,9 +22,9 @@ import net.dv8tion.jda.api.requests.RestConfig;
 import net.dv8tion.jda.internal.requests.FunctionalCallback;
 import net.dv8tion.jda.internal.utils.Checks;
 import net.dv8tion.jda.internal.utils.FutureUtil;
+import net.dv8tion.jda.internal.utils.Helpers;
 import net.dv8tion.jda.internal.utils.IOUtil;
 import okhttp3.Call;
-import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 
@@ -33,7 +33,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.*;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
@@ -193,14 +192,10 @@ public class FileProxy {
     @Nonnull
     @CheckReturnValue
     protected CompletableFuture<Path> downloadToPath(String url) {
-        HttpUrl parsedUrl = HttpUrl.parse(url);
-        Checks.check(parsedUrl != null, "URL '%s' is invalid", url);
-
-        List<String> segments = parsedUrl.pathSegments();
-        String fileName = segments.get(segments.size() - 1);
-
+        String fileName = Helpers.getLastPathSegment(url);
         // Download to a file named the same as the last segment of the URL
-        return downloadToPath(Paths.get(fileName));
+        Path downloadPath = Paths.get(fileName);
+        return downloadToPath(downloadPath);
     }
 
     @Nonnull

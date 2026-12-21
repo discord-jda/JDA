@@ -16,7 +16,6 @@
 
 import com.diffplug.spotless.LineEnding
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import de.undercouch.gradle.tasks.download.Download
 import net.dv8tion.jda.gradle.Version
 import net.dv8tion.jda.gradle.plugins.applyAudioExclusions
 import net.dv8tion.jda.gradle.plugins.applyOpusExclusions
@@ -60,7 +59,7 @@ val exampleJavaVersion = JavaLanguageVersion.of(25)
 val libraryJavaVersion = JavaLanguageVersion.of(8)
 
 projectEnvironment {
-    version = Version(major = "6", minor = "6", revision = "0", classifier = null)
+    version = Version(major = "6", minor = "8", revision = "0", classifier = null)
 }
 
 artifactFilters {
@@ -521,18 +520,6 @@ tasks.build.configure {
 //       Test Configuration       //
 //                                //
 ////////////////////////////////////
-
-
-val downloadRecipeClasspath = tasks.register<Download>("downloadRecipeClasspath") {
-    val targetVersion = "5.6.1"
-    src("https://repo.maven.apache.org/maven2/net/dv8tion/JDA/$targetVersion/JDA-$targetVersion.jar")
-    dest("src/test/resources/META-INF/rewrite/classpath/JDA-$targetVersion.jar")
-    overwrite(false)
-}
-
-tasks.named("processTestResources").configure {
-    dependsOn(downloadRecipeClasspath)
-}
 
 
 tasks.register<Test>("updateTestSnapshots") {

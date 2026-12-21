@@ -157,6 +157,10 @@ public class LabelImpl extends AbstractComponentImpl implements Label, ModalTopL
                 replacer,
                 newChildren -> newChildren.isEmpty() ? null : newChildren.get(0));
 
+        if (newChild == null) {
+            throw new IllegalArgumentException("Cannot remove a label's child!");
+        }
+
         return validated(label, description, newChild);
     }
 

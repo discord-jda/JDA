@@ -63,22 +63,26 @@ public interface SelectMenu extends ActionComponent, ActionRowChildComponent, La
 
     @Nonnull
     @Override
+    @CheckReturnValue
     SelectMenu withDisabled(boolean disabled);
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default SelectMenu asDisabled() {
         return (SelectMenu) ActionComponent.super.asDisabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     default SelectMenu asEnabled() {
         return (SelectMenu) ActionComponent.super.asEnabled();
     }
 
     @Nonnull
     @Override
+    @CheckReturnValue
     SelectMenu withUniqueId(int uniqueId);
 
     @Nonnull

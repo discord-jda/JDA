@@ -120,10 +120,10 @@ public class VoiceChannelImpl extends AbstractStandardGuildChannelImpl<VoiceChan
     @Override
     public AuditableRestAction<Void> modifyStatus(@Nonnull String status) {
         Checks.notLonger(status, MAX_STATUS_LENGTH, "Voice Status");
-        checkCanAccess();
         if (this.equals(getGuild().getSelfMember().getVoiceState().getChannel())) {
             checkPermission(Permission.VOICE_SET_STATUS);
         } else {
+            checkCanAccess();
             checkCanManage();
         }
 
