@@ -59,6 +59,25 @@ public class CryptoAdapterTest {
         doRoundTripAndAssertPayload(adapter, original);
     }
 
+    @EnumSource
+    @ParameterizedTest
+    void testPadding(AudioEncryption encryption) {
+        CryptoAdapter adapter = getAdapter(encryption, getKey());
+        ResizingByteBuffer decryptBuffer = new ResizingByteBuffer(ByteBuffer.allocateDirect(512));
+        byte[] plaintext = TEST_PAYLOAD.getBytes(StandardCharsets.UTF_8);
+
+        for (int paddingLength : new int[] {4, 200}) {
+            byte[] rawPacket = encryptPacketWithPadding(adapter, plaintext, paddingLength);
+            decryptAndAssert(adapter, rawPacket, decryptBuffer, TEST_PAYLOAD);
+        }
+
+        byte[] emptyPacket = encryptPacketWithPadding(adapter, new byte[0], 0);
+        decryptAndAssert(adapter, emptyPacket, decryptBuffer, "");
+
+        byte[] oversizedPacket = encryptPacketWithPadding(adapter, new byte[] {1, 2, 10}, 0);
+        decryptAndAssert(adapter, oversizedPacket, decryptBuffer, "");
+    }
+
     private CryptoAdapter getAdapter(AudioEncryption encryption, byte[] key) {
         return new DaveCryptoAdapter(
                 CryptoAdapter.getAdapter(encryption, key),
@@ -76,14 +95,44 @@ public class CryptoAdapterTest {
         byte[] rawPacket = new byte[buffer.buffer().remaining()];
         buffer.buffer().get(rawPacket);
 
+        decryptAndAssert(adapter, rawPacket, decryptBuffer, TEST_PAYLOAD);
+    }
+
+    private byte[] encryptPacketWithPadding(CryptoAdapter adapter, byte[] plaintext, int paddingLength) {
+        ResizingByteBuffer buffer = new ResizingByteBuffer(ByteBuffer.allocateDirect(512));
+        buffer.prepareWrite(12);
+        buffer.buffer().put((byte) (AudioPacket.RTP_VERSION_PAD_EXTEND | 0x20));
+        buffer.buffer().put(AudioPacket.RTP_PAYLOAD_TYPE);
+        buffer.buffer().putChar(TEST_SEQ);
+        buffer.buffer().putInt(TEST_TIMESTAMP);
+        buffer.buffer().putInt(TEST_SSRC);
+
+        ByteBuffer payload = ByteBuffer.allocate(plaintext.length + paddingLength);
+        payload.put(plaintext);
+        if (paddingLength > 0) {
+            payload.position(payload.capacity() - 1);
+            payload.put((byte) paddingLength);
+        }
+        payload.flip();
+
+        adapter.encrypt(buffer, payload);
+
+        byte[] rawPacket = new byte[buffer.buffer().remaining()];
+        buffer.buffer().get(rawPacket);
+        return rawPacket;
+    }
+
+    private void decryptAndAssert(
+            CryptoAdapter adapter, byte[] rawPacket, ResizingByteBuffer decryptBuffer, String expectedPayload) {
         AudioPacket decrypted =
                 new AudioPacket(rawPacket).asDecryptAudioPacket(adapter, Constants.MINN_USER_ID, decryptBuffer);
         assertThat(decrypted).isNotNull();
 
-        byte[] payload = new byte[4];
-        decrypted.getEncodedAudio().get(payload);
+        ByteBuffer encodedAudio = decrypted.getEncodedAudio();
+        byte[] payload = new byte[encodedAudio.remaining()];
+        encodedAudio.get(payload);
 
-        assertThat(new String(payload, StandardCharsets.UTF_8)).isEqualTo(TEST_PAYLOAD);
+        assertThat(new String(payload, StandardCharsets.UTF_8)).isEqualTo(expectedPayload);
 
         assertThat(decrypted.getSequence()).isEqualTo(TEST_SEQ);
         assertThat(decrypted.getTimestamp()).isEqualTo(TEST_TIMESTAMP);
