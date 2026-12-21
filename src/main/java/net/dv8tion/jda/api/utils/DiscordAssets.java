@@ -139,9 +139,18 @@ public final class DiscordAssets {
 
     /**
      * Returns an {@link ImageProxy} of an avatar decoration's asset.
-     * <br>This returns {@code null} if the icon ID is {@code null}.
+     * <br>This returns {@code null} if the decoration ID is {@code null}.
      *
-     * <p>At the time of writing, the only supported format is an {@linkplain ImageFormat#PNG animated PNG}.
+     * <p>At the time of writing, the supported formats are:
+     * <ul>
+     *     <li>{@link ImageFormat#PNG PNG}</li>
+     *     <li>{@link ImageFormat#JPG JPG}</li>
+     *     <li>{@link ImageFormat#STATIC_WEBP STATIC_WEBP}</li>
+     *     <li>{@link ImageFormat#ANIMATED_WEBP ANIMATED_WEBP}</li>
+     *     <li>{@link ImageFormat#STATIC_AVIF STATIC_AVIF}</li>
+     *     <li>{@link ImageFormat#ANIMATED_AVIF ANIMATED_AVIF}</li>
+     *     <li>{@link ImageFormat#GIF GIF}</li>
+     * </ul>
      *
      * @param  format
      *         The image format to request the image as
