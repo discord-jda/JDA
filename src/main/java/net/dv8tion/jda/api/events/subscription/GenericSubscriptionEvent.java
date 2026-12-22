@@ -23,7 +23,7 @@ import net.dv8tion.jda.api.events.Event;
 import javax.annotation.Nonnull;
 
 /**
- * Indicates that a {@link Subscription Subscription} was either created, updated, or deleted
+ * Indicates that a {@link Subscription} was either created, updated, or deleted
  *
  * @see SubscriptionCreateEvent
  * @see SubscriptionUpdateEvent

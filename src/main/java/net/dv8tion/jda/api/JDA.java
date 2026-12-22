@@ -2031,6 +2031,7 @@ public interface JDA extends IGuildChannelContainer<Channel> {
 
     /**
      * Retrieves the {@link Subscription Subscriptions} of a user for the provided SKU, from newest to oldest.
+     * <br>An unknown user does not cause an error, the result is empty.
      *
      * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
      * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
@@ -2063,7 +2064,7 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      *     <br>The provided SKU does not exist</li>
      *
      *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
-     *     <br>The subscription does not exist or does not belong to the provided user</li>
+     *     <br>The subscription does not exist or does not belong to the provided user, which includes unknown users</li>
      * </ul>
      *
      * @param  skuId
@@ -2096,7 +2097,7 @@ public interface JDA extends IGuildChannelContainer<Channel> {
      *     <br>The provided SKU does not exist</li>
      *
      *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
-     *     <br>The subscription does not exist or does not belong to the provided user</li>
+     *     <br>The subscription does not exist or does not belong to the provided user, which includes unknown users</li>
      * </ul>
      *
      * @param  skuId

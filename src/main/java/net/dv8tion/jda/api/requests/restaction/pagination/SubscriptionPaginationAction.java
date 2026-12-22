@@ -19,12 +19,11 @@ package net.dv8tion.jda.api.requests.restaction.pagination;
 import net.dv8tion.jda.api.entities.subscription.Subscription;
 
 /**
- * {@link PaginationAction PaginationAction} that paginates over the {@link Subscription Subscriptions} of a user for a SKU.
+ * {@link PaginationAction} that paginates over the {@link Subscription Subscriptions} of a user for a SKU.
  * <br>Results are ordered from newest to oldest and support typical pagination
  * parameters such as {@link #limit(int)} and {@link #cache(boolean)}.
  *
- * <p>Only {@link PaginationOrder#BACKWARD} is supported,
- * Discord returns the newest subscriptions even when paginating forward.
+ * <p>Only {@link PaginationOrder#BACKWARD BACKWARD} pagination is supported.
  *
  * <p><b>Limits:</b><br>
  * Minimum - 1
