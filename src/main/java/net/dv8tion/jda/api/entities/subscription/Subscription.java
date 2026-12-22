@@ -16,6 +16,7 @@
 
 package net.dv8tion.jda.api.entities.subscription;
 
+import net.dv8tion.jda.api.entities.Entitlement;
 import net.dv8tion.jda.api.entities.ISnowflake;
 import net.dv8tion.jda.internal.utils.Helpers;
 import org.jetbrains.annotations.Unmodifiable;
@@ -27,22 +28,47 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Representation of a Discord Subscription
+ * Representation of a Discord Subscription, a recurring payment for at least one SKU over an ongoing period.
+ *
+ * <p>Successful payments grant the subscriber {@link Entitlement entitlements} to the SKUs.
+ * <br>Use entitlements to decide whether a user or guild has access to a SKU, not the subscription.
+ * Subscriptions are meant for reporting and lifecycle management, such as noticing renewals and cancellations.
+ *
+ * <p><b>Lifecycle</b>
+ * <ul>
+ *     <li><b>Purchase:</b> A subscription and an entitlement are created.
+ *         The subscription is {@link SubscriptionStatus#ACTIVE ACTIVE} once the entitlement has been granted.</li>
+ *     <li><b>Renewal:</b> The current period of the subscription moves forward.
+ *         The entitlement has no end date and is not updated.</li>
+ *     <li><b>Cancellation:</b> The subscription becomes {@link SubscriptionStatus#ENDING ENDING}
+ *         and {@link #getCanceledAt()} is set, without any entitlement event.
+ *         Access remains until {@link #getCurrentPeriodEnd()}, and until then the user can resume the subscription.</li>
+ *     <li><b>End:</b> The entitlement is updated with an end date, and the subscription becomes
+ *         {@link SubscriptionStatus#INACTIVE INACTIVE}, which may not happen immediately.</li>
+ *     <li><b>Upgrade:</b> The old entitlement ends and a new one is created,
+ *         the subscription gets the new SKUs and a new period.</li>
+ *     <li><b>Downgrade:</b> The new SKU is listed in {@link #getRenewalSkuIds()}
+ *         and replaces the old one with a new entitlement once the current period ends.</li>
+ * </ul>
+ *
+ * <p>The {@link #getStatus() status} does not strictly follow the current period, see {@link SubscriptionStatus}.
+ * <br>For guild subscriptions, the entitlement names the guild while the subscription only names the paying user.
  *
  * @see <a href="https://discord.com/developers/docs/resources/subscription" target="_blank">Discord Docs about Subscriptions</a>
+ * @see <a href="https://discord.com/developers/docs/monetization/implementing-app-subscriptions" target="_blank">Discord Docs about Implementing App Subscriptions</a>
  */
 public interface Subscription extends ISnowflake {
     /**
-     * The ID for the user who subscribed
+     * The ID of the user who subscribed
      *
-     * @return The ID for the user who subscribed
+     * @return The ID of the user who subscribed
      */
     long getSubscriberIdLong();
 
     /**
-     * The ID for the user who subscribed
+     * The ID of the user who subscribed
      *
-     * @return The ID for the user who subscribed
+     * @return The ID of the user who subscribed
      */
     @Nonnull
     default String getSubscriberId() {
@@ -50,18 +76,18 @@ public interface Subscription extends ISnowflake {
     }
 
     /**
-     * The SKU id's related to this Subscription
+     * The IDs of the SKUs related to this Subscription
      *
-     * @return The list of sku id's related to this Subscription
+     * @return The SKU IDs related to this Subscription
      */
     @Nonnull
     @Unmodifiable
     List<Long> getSkuIdsLong();
 
     /**
-     * The SKU id's related to this Subscription
+     * The IDs of the SKUs related to this Subscription
      *
-     * @return The list sku id's related to this Subscription
+     * @return The SKU IDs related to this Subscription
      */
     @Nonnull
     @Unmodifiable
@@ -70,18 +96,18 @@ public interface Subscription extends ISnowflake {
     }
 
     /**
-     * The entitlements id's granted for this Subscription
+     * The IDs of the entitlements granted for this Subscription
      *
-     * @return The entitlements id's granted for this Subscription
+     * @return The entitlement IDs granted for this Subscription
      */
     @Nonnull
     @Unmodifiable
     List<Long> getEntitlementIdsLong();
 
     /**
-     * The entitlements id's granted for this Subscription
+     * The IDs of the entitlements granted for this Subscription
      *
-     * @return The entitlements id's granted for this Subscription
+     * @return The entitlement IDs granted for this Subscription
      */
     @Nonnull
     @Unmodifiable
@@ -90,18 +116,26 @@ public interface Subscription extends ISnowflake {
     }
 
     /**
-     * List of SKUs the user will be subscribed to on renewal
+     * The IDs of the SKUs the user will be subscribed to on renewal.
+     * <br>Discord only provides these in some cases, such as after a downgrade,
+     * which takes effect at {@link #getCurrentPeriodEnd()}.
      *
-     * @return The renewal sku IDs, or an empty list if Discord provides none
+     * <p>An empty list does not mean that the subscription will not renew, use {@link #getStatus()} for that.
+     *
+     * @return The renewal SKU IDs, or an empty list if Discord provides none
      */
     @Nonnull
     @Unmodifiable
     List<Long> getRenewalSkuIdsLong();
 
     /**
-     * List of SKUs the user will be subscribed to on renewal
+     * The IDs of the SKUs the user will be subscribed to on renewal.
+     * <br>Discord only provides these in some cases, such as after a downgrade,
+     * which takes effect at {@link #getCurrentPeriodEnd()}.
      *
-     * @return The renewal sku IDs, or an empty list if Discord provides none
+     * <p>An empty list does not mean that the subscription will not renew, use {@link #getStatus()} for that.
+     *
+     * @return The renewal SKU IDs, or an empty list if Discord provides none
      */
     @Nonnull
     @Unmodifiable
@@ -110,17 +144,27 @@ public interface Subscription extends ISnowflake {
     }
 
     /**
-     * Start of the current subscription period
+     * When the latest subscription period started. This changes every time the subscription is renewed.
      *
-     * @return Start of the current subscription period
+     * <p>"latest" means the current period or the last one before the subscription became inactive.
+     *
+     * <p>Even if the current time is between this and {@link #getCurrentPeriodEnd()},
+     * the subscription might be inactive in certain cases, see the overview on {@link Subscription}.
+     *
+     * @return {@link OffsetDateTime} of when the latest subscription period started
      */
     @Nonnull
     OffsetDateTime getCurrentPeriodStart();
 
     /**
-     * End of the current subscription period
+     * When the latest subscription period will end or has ended. This changes every time the subscription is renewed.
      *
-     * @return End of the current subscription period
+     * <p>"latest" means the current period or the last one before the subscription became inactive.
+     *
+     * <p>Even if the returned value is in the past,
+     * the subscription might be active in certain cases, see the overview on {@link Subscription}.
+     *
+     * @return {@link OffsetDateTime} of when the latest subscription period will end or has ended
      */
     @Nonnull
     OffsetDateTime getCurrentPeriodEnd();

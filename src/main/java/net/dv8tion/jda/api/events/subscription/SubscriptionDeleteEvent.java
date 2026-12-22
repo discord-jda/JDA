@@ -22,7 +22,7 @@ import net.dv8tion.jda.api.entities.subscription.Subscription;
 import javax.annotation.Nonnull;
 
 /**
- * Indicate that a Subscription for Premium app was deleted
+ * Indicates that a Subscription for Premium app was deleted
  */
 public class SubscriptionDeleteEvent extends GenericSubscriptionEvent {
     public SubscriptionDeleteEvent(@Nonnull JDA api, long responseNumber, @Nonnull Subscription subscription) {

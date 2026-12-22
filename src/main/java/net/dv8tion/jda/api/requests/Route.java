@@ -126,8 +126,8 @@ public class Route {
     }
 
     public static class Sku {
-        public static final Route GET_SUBSCRIPTIONS = new Route(GET, "skus/{sku.id}/subscriptions");
-        public static final Route GET_SUBSCRIPTION = new Route(GET, "skus/{sku.id}/subscriptions/{subscription_id}");
+        public static final Route GET_SUBSCRIPTIONS = new Route(GET, "skus/{sku_id}/subscriptions");
+        public static final Route GET_SUBSCRIPTION = new Route(GET, "skus/{sku_id}/subscriptions/{subscription_id}");
     }
 
     public static class Guilds {

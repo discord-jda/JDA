@@ -21,6 +21,19 @@ import javax.annotation.Nonnull;
 /**
  * Representation of a Discord Subscription Status
  *
+ * <p>The status should not be used to grant perks. Use {@link net.dv8tion.jda.api.entities.Entitlement entitlements}
+ * as an indication of whether a user should have access to a specific SKU.
+ *
+ * <p>Subscriptions can start and change between any of these statuses within the current period.
+ * A subscription can be {@link #ACTIVE} outside its current period or {@link #INACTIVE} within its current period.
+ * <br>Some examples of this behavior include:
+ * <ul>
+ *     <li>While a failed payment is being retried, the subscription remains {@code ACTIVE}
+ *         until it succeeds or Discord determines the payment is not recoverable.</li>
+ *     <li>A refund or chargeback during the current period makes the subscription {@code INACTIVE}.</li>
+ * </ul>
+ *
+ * @see Subscription
  * @see <a href="https://discord.com/developers/docs/resources/subscription#subscription-statuses" target="_blank">Discord Docs about Subscription Statuses</a>
  */
 public enum SubscriptionStatus {
@@ -41,17 +54,18 @@ public enum SubscriptionStatus {
     }
 
     /**
-     * Gets the Subscription status related to the provided id.
+     * Gets the Subscription status related to the provided value.
+     * <br>If an unknown value is provided, this returns {@link #UNKNOWN}.
      *
-     * @param  id
-     *         The Discord id referencing a Subscription status.
+     * @param  value
+     *         The Discord value referencing a Subscription status.
      *
-     * @return The Subscription status that has the id provided
+     * @return The Subscription status that has the value provided, or {@link #UNKNOWN} for unknown values
      */
     @Nonnull
-    public static SubscriptionStatus fromId(int id) {
+    public static SubscriptionStatus fromValue(int value) {
         for (SubscriptionStatus status : values()) {
-            if (id == status.getId()) {
+            if (status.getValue() == value) {
                 return status;
             }
         }
@@ -59,11 +73,11 @@ public enum SubscriptionStatus {
     }
 
     /**
-     * The id Discord uses for this status.
+     * The value Discord uses for this status.
      *
-     * @return The id of this status, or {@code -1} for {@link #UNKNOWN}
+     * @return The value of this status, or {@code -1} for {@link #UNKNOWN}
      */
-    public int getId() {
+    public int getValue() {
         return value;
     }
 }

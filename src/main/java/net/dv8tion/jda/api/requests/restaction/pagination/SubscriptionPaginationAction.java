@@ -16,22 +16,15 @@
 
 package net.dv8tion.jda.api.requests.restaction.pagination;
 
-import net.dv8tion.jda.api.entities.User;
-import net.dv8tion.jda.api.entities.UserSnowflake;
 import net.dv8tion.jda.api.entities.subscription.Subscription;
 
-import javax.annotation.CheckReturnValue;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
 /**
- * {@link PaginationAction PaginationAction} that paginates over {@link Subscription Subscriptions} for an SKU.
- * <br>This action allows retrieval of subscriptions for a specific SKU, filtered by a user.
- *
- * <p>Use {@link #user(UserSnowflake)} to limit results to a specific user, or {@code null} to remove the filter.
- * <br>Discord requires this filter for bots, it can only be omitted for queries using OAuth2.
- * <br>Results are ordered according to {@link PaginationOrder} and support typical pagination
+ * {@link PaginationAction PaginationAction} that paginates over the {@link Subscription Subscriptions} of a user for a SKU.
+ * <br>Results are ordered from newest to oldest and support typical pagination
  * parameters such as {@link #limit(int)} and {@link #cache(boolean)}.
+ *
+ * <p>Only {@link PaginationOrder#BACKWARD} is supported,
+ * Discord returns the newest subscriptions even when paginating forward.
  *
  * <p><b>Limits:</b><br>
  * Minimum - 1
@@ -40,18 +33,4 @@ import javax.annotation.Nullable;
  * @see PaginationAction
  * @see Subscription
  */
-public interface SubscriptionPaginationAction extends PaginationAction<Subscription, SubscriptionPaginationAction> {
-
-    /**
-     * Filter {@link Subscription Subscription}s to retrieve by the given user ID
-     *
-     * @param user
-     *        The {@link UserSnowflake UserSnowflake} used to filter or {@code null} to remove user filtering.
-     *        This can be a member or user instance of {@link User#fromId(long)}
-     *
-     * @return The current {@link SubscriptionPaginationAction SubscriptionPaginationAction} for chaining convenience
-     */
-    @Nonnull
-    @CheckReturnValue
-    SubscriptionPaginationAction user(@Nullable UserSnowflake user);
-}
+public interface SubscriptionPaginationAction extends PaginationAction<Subscription, SubscriptionPaginationAction> {}

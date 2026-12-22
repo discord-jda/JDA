@@ -2810,12 +2810,12 @@ public class EntityBuilder extends AbstractEntityBuilder {
     }
 
     public Subscription createSubscription(DataObject object) {
-        DataArray skuIDs = object.getArray("sku_ids");
-        DataArray entitlementsIDs = object.getArray("entitlement_ids");
+        DataArray skuIds = object.getArray("sku_ids");
+        DataArray entitlementIdArray = object.getArray("entitlement_ids");
         OffsetDateTime canceledAt = object.getOffsetDateTime("canceled_at", null);
 
-        List<Long> mappedSkuIds = mapToLongList(skuIDs);
-        List<Long> mappedEntitlementsIds = mapToLongList(entitlementsIDs);
+        List<Long> mappedSkuIds = mapToLongList(skuIds);
+        List<Long> mappedEntitlementIds = mapToLongList(entitlementIdArray);
         List<Long> mappedRenewalSkuIds =
                 object.optArray("renewal_sku_ids").map(this::mapToLongList).orElse(Collections.emptyList());
 
@@ -2823,12 +2823,12 @@ public class EntityBuilder extends AbstractEntityBuilder {
                 object.getUnsignedLong("id"),
                 object.getUnsignedLong("user_id"),
                 mappedSkuIds,
-                mappedEntitlementsIds,
+                mappedEntitlementIds,
                 mappedRenewalSkuIds,
                 object.getOffsetDateTime("current_period_start"),
                 object.getOffsetDateTime("current_period_end"),
                 canceledAt,
-                SubscriptionStatus.fromId(object.getInt("status")));
+                SubscriptionStatus.fromValue(object.getInt("status")));
     }
 
     private List<Long> mapToLongList(DataArray dataArray) {

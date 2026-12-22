@@ -2030,36 +2030,54 @@ public interface JDA extends IGuildChannelContainer<Channel> {
     RestAction<Void> deleteTestEntitlement(long entitlementId);
 
     /**
-     * Retrieves a List of {@link Subscription} by SKU id
-     * <br>Bots have to filter by user using {@link SubscriptionPaginationAction#user(UserSnowflake)}.
+     * Retrieves the {@link Subscription Subscriptions} of a user for the provided SKU, from newest to oldest.
      *
-     * @param skuId
-     *        The SKU id of the List
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  user
+     *         The subscriber
      *
      * @throws IllegalArgumentException
-     *         If null is provided
+     *         If {@code null} is provided
      *
      * @return {@link SubscriptionPaginationAction}
      */
     @Nonnull
     @CheckReturnValue
-    SubscriptionPaginationAction retrieveSubscriptionsBySkuId(@Nonnull SkuSnowflake skuId);
+    SubscriptionPaginationAction retrieveSubscriptionsBySkuId(@Nonnull SkuSnowflake skuId, @Nonnull UserSnowflake user);
 
     /**
-     * Retrieves a {@link Subscription} by its id and SKU id
+     * Retrieves a {@link Subscription} by its ID and SKU ID.
      *
-     * @param skuId
-     *        The SKU id of the List where to find subscription
-     * @param subscriptionId
-     *        The String id of the subscription to retrieve
-     * @param user
-     *        The subscriber, Discord requires this for bots
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     *
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
+     *     <br>The subscription does not exist or does not belong to the provided user</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  subscriptionId
+     *         The subscription ID
+     * @param  user
+     *         The subscriber
      *
      * @throws IllegalArgumentException
-     *         If null or an invalid snowflake is provided
+     *         If {@code null} or an invalid snowflake is provided
      *
      * @return {@link RestAction} - Type: {@link Subscription}
-     *         <br> The Subscription with the provided id
+     *         <br>The Subscription with the provided ID
      */
     @Nonnull
     @CheckReturnValue
@@ -2069,20 +2087,30 @@ public interface JDA extends IGuildChannelContainer<Channel> {
     }
 
     /**
-     * Retrieves a {@link Subscription} by its id and SKU id
+     * Retrieves a {@link Subscription} by its ID and SKU ID.
      *
-     * @param skuId
-     *        The SKU id of the List where to find subscription
-     * @param subscriptionId
-     *        The id of the subscription to retrieve
-     * @param user
-     *        The subscriber, Discord requires this for bots
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     *
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
+     *     <br>The subscription does not exist or does not belong to the provided user</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  subscriptionId
+     *         The subscription ID
+     * @param  user
+     *         The subscriber
      *
      * @throws IllegalArgumentException
-     *         If null is provided
+     *         If {@code null} is provided
      *
      * @return {@link RestAction} - Type: {@link Subscription}
-     *         <br> The Subscription with the provided id
+     *         <br>The Subscription with the provided ID
      */
     @Nonnull
     @CheckReturnValue

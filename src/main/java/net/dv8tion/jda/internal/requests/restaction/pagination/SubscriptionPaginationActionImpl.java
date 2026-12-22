@@ -17,7 +17,6 @@
 package net.dv8tion.jda.internal.requests.restaction.pagination;
 
 import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.entities.UserSnowflake;
 import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.exceptions.ParsingException;
 import net.dv8tion.jda.api.requests.Request;
@@ -33,43 +32,17 @@ import java.util.EnumSet;
 import java.util.List;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 public class SubscriptionPaginationActionImpl extends PaginationActionImpl<Subscription, SubscriptionPaginationAction>
         implements SubscriptionPaginationAction {
-    protected long userId;
-
-    public SubscriptionPaginationActionImpl(JDA api, String skuId) {
-        super(api, Route.Sku.GET_SUBSCRIPTIONS.compile(skuId), 1, 100, 100);
-        this.userId = 0;
+    public SubscriptionPaginationActionImpl(JDA api, String skuId, String userId) {
+        super(api, Route.Sku.GET_SUBSCRIPTIONS.compile(skuId).withQueryParams("user_id", userId), 1, 100, 100);
     }
 
     @Nonnull
     @Override
     public EnumSet<PaginationOrder> getSupportedOrders() {
-        return EnumSet.of(PaginationOrder.BACKWARD, PaginationOrder.FORWARD);
-    }
-
-    @Nonnull
-    @Override
-    public SubscriptionPaginationAction user(@Nullable UserSnowflake user) {
-        if (user == null) {
-            userId = 0;
-        } else {
-            userId = user.getIdLong();
-        }
-        return this;
-    }
-
-    @Override
-    protected Route.CompiledRoute finalizeRoute() {
-        Route.CompiledRoute route = super.finalizeRoute();
-
-        if (userId != 0) {
-            route = route.withQueryParams("user_id", Long.toUnsignedString(userId));
-        }
-
-        return route;
+        return EnumSet.of(PaginationOrder.BACKWARD);
     }
 
     @Override

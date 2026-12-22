@@ -30,9 +30,9 @@ import javax.annotation.Nullable;
 public class SubscriptionImpl implements Subscription {
     private final long id;
     private final long subscriberId;
-    private final List<Long> skuIDs;
-    private final List<Long> entitlementIDs;
-    private final List<Long> renewalSkuIDs;
+    private final List<Long> skuIds;
+    private final List<Long> entitlementIds;
+    private final List<Long> renewalSkuIds;
     private final OffsetDateTime currentPeriodStart;
     private final OffsetDateTime currentPeriodEnd;
     private final OffsetDateTime canceledAt;
@@ -41,9 +41,9 @@ public class SubscriptionImpl implements Subscription {
     public SubscriptionImpl(
             long id,
             long subscriberId,
-            @Nonnull List<Long> skuIDs,
-            @Nonnull List<Long> entitlementIDs,
-            @Nonnull List<Long> renewalSkuIDs,
+            @Nonnull List<Long> skuIds,
+            @Nonnull List<Long> entitlementIds,
+            @Nonnull List<Long> renewalSkuIds,
             @Nonnull OffsetDateTime currentPeriodStart,
             @Nonnull OffsetDateTime currentPeriodEnd,
             @Nullable OffsetDateTime canceledAt,
@@ -51,9 +51,9 @@ public class SubscriptionImpl implements Subscription {
 
         this.id = id;
         this.subscriberId = subscriberId;
-        this.skuIDs = Collections.unmodifiableList(skuIDs);
-        this.entitlementIDs = Collections.unmodifiableList(entitlementIDs);
-        this.renewalSkuIDs = Collections.unmodifiableList(renewalSkuIDs);
+        this.skuIds = Collections.unmodifiableList(skuIds);
+        this.entitlementIds = Collections.unmodifiableList(entitlementIds);
+        this.renewalSkuIds = Collections.unmodifiableList(renewalSkuIds);
         this.currentPeriodStart = currentPeriodStart;
         this.currentPeriodEnd = currentPeriodEnd;
         this.canceledAt = canceledAt;
@@ -70,38 +70,45 @@ public class SubscriptionImpl implements Subscription {
         return subscriberId;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull List<Long> getSkuIdsLong() {
-        return skuIDs;
+    public List<Long> getSkuIdsLong() {
+        return skuIds;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull List<Long> getEntitlementIdsLong() {
-        return entitlementIDs;
+    public List<Long> getEntitlementIdsLong() {
+        return entitlementIds;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull List<Long> getRenewalSkuIdsLong() {
-        return renewalSkuIDs;
+    public List<Long> getRenewalSkuIdsLong() {
+        return renewalSkuIds;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull OffsetDateTime getCurrentPeriodStart() {
+    public OffsetDateTime getCurrentPeriodStart() {
         return currentPeriodStart;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull OffsetDateTime getCurrentPeriodEnd() {
+    public OffsetDateTime getCurrentPeriodEnd() {
         return currentPeriodEnd;
     }
 
+    @Nullable
     @Override
-    public @Nullable OffsetDateTime getCanceledAt() {
+    public OffsetDateTime getCanceledAt() {
         return canceledAt;
     }
 
+    @Nonnull
     @Override
-    public @Nonnull SubscriptionStatus getStatus() {
+    public SubscriptionStatus getStatus() {
         return status;
     }
 
@@ -125,6 +132,11 @@ public class SubscriptionImpl implements Subscription {
 
     @Override
     public String toString() {
-        return new EntityString(this).toString();
+        return new EntityString(this)
+                .addMetadata("subscriber", getSubscriberId())
+                .addMetadata("status", getStatus())
+                .addMetadata("skus", getSkuIds())
+                .addMetadata("periodEndsAt", getCurrentPeriodEnd())
+                .toString();
     }
 }
