@@ -231,6 +231,7 @@ public enum ErrorResponse {
     NO_USER_WITH_TAG_EXISTS(80004, "No users with DiscordTag exist"),
     REACTION_BLOCKED(90001, "Reaction Blocked"),
     CANNOT_SEND_SUPER_REACTION(90002, "User cannot use burst reactions"),
+    INVALID_SUBSCRIPTION(100003, "Invalid subscription"),
     APPLICATION_NOT_AVAILABLE(110001, "Application not yet available. Try again later"),
     RESOURCES_OVERLOADED(130000, "Resource overloaded"),
     STAGE_ALREADY_OPEN(150006, "The Stage is already open"),

@@ -27,6 +27,7 @@ import net.dv8tion.jda.api.entities.emoji.ApplicationEmoji;
 import net.dv8tion.jda.api.entities.emoji.CustomEmoji;
 import net.dv8tion.jda.api.entities.emoji.RichCustomEmoji;
 import net.dv8tion.jda.api.entities.sticker.*;
+import net.dv8tion.jda.api.entities.subscription.Subscription;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.hooks.IEventManager;
 import net.dv8tion.jda.api.interactions.commands.Command;
@@ -41,6 +42,7 @@ import net.dv8tion.jda.api.requests.RestAction;
 import net.dv8tion.jda.api.requests.Route;
 import net.dv8tion.jda.api.requests.restaction.*;
 import net.dv8tion.jda.api.requests.restaction.pagination.EntitlementPaginationAction;
+import net.dv8tion.jda.api.requests.restaction.pagination.SubscriptionPaginationAction;
 import net.dv8tion.jda.api.sharding.ShardManager;
 import net.dv8tion.jda.api.utils.MiscUtil;
 import net.dv8tion.jda.api.utils.Once;
@@ -2026,6 +2028,95 @@ public interface JDA extends IGuildChannelContainer<Channel> {
     @Nonnull
     @CheckReturnValue
     RestAction<Void> deleteTestEntitlement(long entitlementId);
+
+    /**
+     * Retrieves the {@link Subscription Subscriptions} of a user for the provided SKU, from newest to oldest.
+     * <br>An unknown user does not cause an error, the result is empty.
+     *
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  user
+     *         The subscriber
+     *
+     * @throws IllegalArgumentException
+     *         If {@code null} is provided
+     *
+     * @return {@link SubscriptionPaginationAction}
+     */
+    @Nonnull
+    @CheckReturnValue
+    SubscriptionPaginationAction retrieveSubscriptionsBySkuId(@Nonnull SkuSnowflake skuId, @Nonnull UserSnowflake user);
+
+    /**
+     * Retrieves a {@link Subscription} by its ID and SKU ID.
+     *
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     *
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
+     *     <br>The subscription does not exist or does not belong to the provided user, which includes unknown users</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  subscriptionId
+     *         The subscription ID
+     * @param  user
+     *         The subscriber
+     *
+     * @throws IllegalArgumentException
+     *         If {@code null} or an invalid snowflake is provided
+     *
+     * @return {@link RestAction} - Type: {@link Subscription}
+     *         <br>The Subscription with the provided ID
+     */
+    @Nonnull
+    @CheckReturnValue
+    default RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, @Nonnull String subscriptionId, @Nonnull UserSnowflake user) {
+        return retrieveSubscriptionBySkuId(skuId, MiscUtil.parseSnowflake(subscriptionId), user);
+    }
+
+    /**
+     * Retrieves a {@link Subscription} by its ID and SKU ID.
+     *
+     * <p>Possible {@link net.dv8tion.jda.api.requests.ErrorResponse ErrorResponses} caused by
+     * the returned {@link net.dv8tion.jda.api.requests.RestAction RestAction} include the following:
+     * <ul>
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#UNKNOWN_SKU UNKNOWN_SKU}
+     *     <br>The provided SKU does not exist</li>
+     *
+     *     <li>{@link net.dv8tion.jda.api.requests.ErrorResponse#INVALID_SUBSCRIPTION INVALID_SUBSCRIPTION}
+     *     <br>The subscription does not exist or does not belong to the provided user, which includes unknown users</li>
+     * </ul>
+     *
+     * @param  skuId
+     *         The SKU ID
+     * @param  subscriptionId
+     *         The subscription ID
+     * @param  user
+     *         The subscriber
+     *
+     * @throws IllegalArgumentException
+     *         If {@code null} is provided
+     *
+     * @return {@link RestAction} - Type: {@link Subscription}
+     *         <br>The Subscription with the provided ID
+     */
+    @Nonnull
+    @CheckReturnValue
+    RestAction<Subscription> retrieveSubscriptionBySkuId(
+            @Nonnull SkuSnowflake skuId, long subscriptionId, @Nonnull UserSnowflake user);
 
     /**
      * Configures the required scopes applied to the {@link #getInviteUrl(Permission...)} and similar methods.
