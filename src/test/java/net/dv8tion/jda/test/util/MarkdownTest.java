@@ -19,6 +19,8 @@ package net.dv8tion.jda.test.util;
 import net.dv8tion.jda.api.utils.MarkdownSanitizer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -130,6 +132,12 @@ class MarkdownTest {
         assertThat(markdown.compute("\\```Hello `to` World```")).isEqualTo("\\```Hello to World```");
 
         assertThat(markdown.compute("```java\nTest```")).isEqualTo("Test");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"**", "*", "_", "***", "__", "~~", "||", "`", "``"})
+    void testFirstLineIsOnlyRemovedFromBlock(String token) {
+        assertThat(markdown.compute(token + "Hello\nWorld" + token)).isEqualTo("Hello\nWorld");
     }
 
     @Test
