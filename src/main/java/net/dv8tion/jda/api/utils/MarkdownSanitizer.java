@@ -463,7 +463,7 @@ public class MarkdownSanitizer {
 
     private void applyStrategy(int region, @Nonnull String seq, @Nonnull StringBuilder builder) {
         if (strategy == SanitizationStrategy.REMOVE) {
-            if (codeLanguage.matcher(seq).matches()) {
+            if (region == BLOCK && codeLanguage.matcher(seq).matches()) {
                 builder.append(seq.substring(seq.indexOf("\n") + 1));
             } else {
                 builder.append(seq);
