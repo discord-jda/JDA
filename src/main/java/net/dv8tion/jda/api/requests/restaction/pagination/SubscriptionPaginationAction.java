@@ -23,8 +23,7 @@ import net.dv8tion.jda.api.entities.subscription.Subscription;
  * <br>Results are ordered from newest to oldest and support typical pagination
  * parameters such as {@link #limit(int)} and {@link #cache(boolean)}.
  *
- * <p>Only {@link PaginationOrder#BACKWARD BACKWARD} pagination is supported,
- * Discord currently skips subscriptions when paginating forward.
+ * <p>Only {@link PaginationOrder#BACKWARD BACKWARD} pagination is supported.
  *
  * <p><b>Limits:</b><br>
  * Minimum - 1
