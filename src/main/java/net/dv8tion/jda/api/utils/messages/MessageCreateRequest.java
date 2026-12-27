@@ -391,6 +391,9 @@ public interface MessageCreateRequest<R extends MessageCreateRequest<R>> extends
         if (data.isSet(MessageEditBuilder.ATTACHMENTS)) {
             setFiles(data.getFiles());
         }
+        if (data.isSet(MessageEditBuilder.FLAGS)) {
+            setSuppressEmbeds(data.isSuppressEmbeds());
+        }
         if (data.isSet(MessageEditBuilder.MENTIONS)) {
             setAllowedMentions(data.getAllowedMentions());
             mentionUsers(data.getMentionedUsers());

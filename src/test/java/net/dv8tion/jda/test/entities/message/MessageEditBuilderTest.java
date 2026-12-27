@@ -19,8 +19,11 @@ package net.dv8tion.jda.test.entities.message;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.components.Component;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.MessageType;
+import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
+import net.dv8tion.jda.api.utils.messages.MessageCreateData;
 import net.dv8tion.jda.api.utils.messages.MessageEditBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageEditData;
 import net.dv8tion.jda.test.AbstractSnapshotTest;
@@ -38,6 +41,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 public class MessageEditBuilderTest extends AbstractSnapshotTest {
+    @Test
+    void testSuppressEmbeds() {
+        try (MessageEditData data =
+                new MessageEditBuilder().setSuppressEmbeds(true).build()) {
+            assertThat(data.isSuppressEmbeds()).isTrue();
+        }
+    }
+
+    @Test
+    void testComponentsDoNotSuppressEmbeds() {
+        try (MessageEditData data = new MessageEditBuilder()
+                .setComponents(ActionRow.of(Button.primary("id", "Button")))
+                .build()) {
+            assertThat(data.isSuppressEmbeds()).isFalse();
+        }
+    }
+
+    @Test
+    void testSuppressEmbeds_fromCreateData() {
+        try (MessageCreateData create = new MessageCreateBuilder()
+                        .setContent("Test content")
+                        .setSuppressEmbeds(true)
+                        .build();
+                MessageEditData edit = MessageEditData.fromCreateData(create)) {
+            assertThat(edit.toData().getInt("flags")).isEqualTo(Message.MessageFlag.EMBEDS_SUPPRESSED.getValue());
+        }
+    }
+
     @Test
     void testEmptyBuilder_fromMessage() {
         Message message = mock(Message.class);

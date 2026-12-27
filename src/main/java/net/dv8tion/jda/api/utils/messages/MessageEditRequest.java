@@ -210,6 +210,7 @@ public interface MessageEditRequest<R extends MessageEditRequest<R>> extends Mes
                 .mentionRepliedUser(data.isMentionRepliedUser())
                 .setComponents(data.getComponents())
                 .useComponentsV2(data.isUsingComponentsV2())
+                .setSuppressEmbeds(data.isSuppressEmbeds())
                 .setEmbeds(data.getEmbeds())
                 .setFiles(data.getFiles());
     }
