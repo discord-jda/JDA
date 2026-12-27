@@ -23,6 +23,8 @@ import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.MessageType;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageCreateData;
+import net.dv8tion.jda.api.utils.messages.MessageEditBuilder;
+import net.dv8tion.jda.api.utils.messages.MessageEditData;
 import net.dv8tion.jda.api.utils.messages.MessagePollData;
 import net.dv8tion.jda.test.AbstractSnapshotTest;
 import net.dv8tion.jda.test.Resources;
@@ -41,6 +43,35 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.mockito.Mockito.*;
 
 public class MessageCreateBuilderTest extends AbstractSnapshotTest {
+    @Test
+    void testSuppressEmbeds_fromEditData() {
+        try (MessageEditData edit = new MessageEditBuilder()
+                        .setContent("Test content")
+                        .setSuppressEmbeds(true)
+                        .build();
+                MessageCreateData create = MessageCreateData.fromEditData(edit)) {
+            assertThat(create.toData().getInt("flags")).isEqualTo(Message.MessageFlag.EMBEDS_SUPPRESSED.getValue());
+        }
+    }
+
+    @Test
+    void testApplyEditData_preservesSuppressEmbedsWhenUnset() {
+        MessageCreateBuilder builder = new MessageCreateBuilder().setSuppressEmbeds(true);
+        try (MessageEditData edit =
+                new MessageEditBuilder().setContent("Test content").build()) {
+            assertThat(builder.applyEditData(edit).isSuppressEmbeds()).isTrue();
+        }
+    }
+
+    @Test
+    void testApplyEditData_clearsSuppressEmbedsWhenFalse() {
+        MessageCreateBuilder builder = new MessageCreateBuilder().setSuppressEmbeds(true);
+        try (MessageEditData edit =
+                new MessageEditBuilder().setSuppressEmbeds(false).build()) {
+            assertThat(builder.applyEditData(edit).isSuppressEmbeds()).isFalse();
+        }
+    }
+
     @Test
     void testEmptyBuilder_fromMessage() {
         Message message = mock(Message.class);

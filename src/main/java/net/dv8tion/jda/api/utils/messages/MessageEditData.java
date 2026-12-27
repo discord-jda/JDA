@@ -266,7 +266,7 @@ public class MessageEditData implements MessageData, AutoCloseable, Serializable
 
     @Override
     public boolean isSuppressEmbeds() {
-        return isSet(Message.MessageFlag.EMBEDS_SUPPRESSED.getValue());
+        return (messageFlags & Message.MessageFlag.EMBEDS_SUPPRESSED.getValue()) != 0;
     }
 
     /**
